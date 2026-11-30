@@ -1,39 +1,37 @@
-# AMERICA Act Multi‑Year Projection (2026–2033) — Phased Cost Control + MOE Phase‑In
+# AMERICA Act Multi-Year Projection (2026–2033), Closing Package
 
-**Outlay growth cap (phased, per Section 5(d)(1)):**
-- Plan Years 1–2 (2026–2027): Core CPI + 2.5 pp (~4.7%/yr) — transition and infrastructure build
-- Plan Years 3–5 (2028–2030): Core CPI + 1.5 pp (~3.7%/yr) — initial implementation
-- Plan Years 6+ (2031+): Core CPI + 1.0 pp (~3.2%/yr) — maturing system
-- Long-run target (Year 11+): Core CPI + 0.5 pp (~2.9%/yr)
+> **Status: modeled estimate, not an official score.** This table replaces the earlier projection (2026 balance +$62B, ten-year +$5.1T), which assumed Plan Year 1 = 2026, an employer rate below the sourced figure, and no repricing or induced demand. The earlier numbers are retained as Scenario A in `Review/Excel/HTF_Model.xlsx`. In this model 2026 is Plan Year 2, the first full-scope year. Source: Scenario D, "Closing Package", Summary sheet.
 
-**Employer MOE phase-in (per Section 7(a)(2)–(3)):**
-- Plan Year 2 (2026): 5.0% of payroll → $665B
-- Plan Year 3 (2027): 6.25% of payroll → $869B
-- Plan Year 4+ (2028+): 7.5% of payroll → full rate
+**Dollars:** nominal billions. **Outlay growth:** capped per §5(j) at prior-year outlays × (1 + Core CPI + the phased increment); the cap is a ceiling, not a target.
 
-**Other inflow growth:** Payroll base 4.5%/yr. Medicare B/D and Medicaid MOE 2.9%/yr. Co-pays 2.0%/yr.
+## HTF finances
+| Year | Inflows ($B) | Outlays ($B) | Balance ($B) | Cumulative ($B) | Reserves ($B) | Months of outlays |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2026 | 5,379 | 5,405 | -26 | -26 | 249 | 0.55 |
+| 2027 | 5,452 | 5,418 | 34 | 8 | 283 | 0.63 |
+| 2028 | 5,622 | 5,566 | 56 | 64 | 340 | 0.73 |
+| 2029 | 5,771 | 5,759 | 12 | 76 | 352 | 0.73 |
+| 2030 | 5,952 | 5,947 | 4 | 81 | 356 | 0.72 |
+| 2031 | 6,227 | 6,141 | 86 | 167 | 443 | 0.87 |
+| 2032 | 6,503 | 6,341 | 162 | 329 | 605 | 1.14 |
+| 2033 | 6,807 | 6,548 | 258 | 587 | 863 | 1.58 |
 
-**Year 1 (2026) base reflects:** (a) partial reform savings realization (~$130B of eventual $430B), and (b) Employer MOE at 5%, producing lean but positive first-year operations. HTF opening reserves are supplemented by the Medicare HI Trust Fund balance transfer (~$225B) per Section 7(f). Figures in **billions**.
+Full line-by-line inflows and outlays are in `AMERICA_Act_projection_2026_2033_coreCPI.csv`.
 
-| Year | Inflows | Outlays | Balance | Cumulative |
-|---:|---:|---:|---:|---:|
-| 2026 | $5,451B | $5,389B | **$62B** | $62B |
-| 2027 | $5,841B | $5,642B | **$199B** | $261B |
-| 2028 | $6,256B | $5,851B | **$405B** | $666B |
-| 2029 | $6,507B | $6,068B | **$440B** | $1,106B |
-| 2030 | $6,769B | $6,292B | **$477B** | $1,583B |
-| 2031 | $7,042B | $6,493B | **$548B** | $2,131B |
-| 2032 | $7,326B | $6,701B | **$625B** | $2,756B |
-| 2033 | $7,622B | $6,916B | **$706B** | $3,462B |
+![Inflows vs outlays](./images/UHAA_projection_lines.png)
 
-**HTF reserve adequacy:**
-- End of Year 1: $62B operating surplus + ~$225B HI Trust Fund transfer = ~$287B reserves (~0.6 months of outlays)
-- End of Year 2: ~$261B cumulative surplus + HI reserves = well above 1-month floor
-- End of Year 3: ~$666B cumulative surplus; minimum reserve floor (Section 5(g)(5)) comfortably met
+![2026 inflow stack](./images/UHAA_inflow_stack_2026.png) ![2033 inflow stack](./images/UHAA_inflow_stack_2033.png)
 
-> **vs. prior models:**
-> - Original (flat CPI+0.5pp, Day 1 savings, full MOE from Year 1): 8-yr surplus ~$8.2T, Year 1 balance +$694B
-> - After phased growth cap only: 8-yr surplus ~$4.0T, Year 1 balance +$394B
-> - **This model (phased cap + MOE phase-in):** 8-yr surplus ~$3.5T, Year 1 balance +$62B
->
-> The progression reflects honest transition economics. Year 1 is lean by design — matching how Medicare (1966), Part D (2006), and comparable international single-payer launches operated in their first years.
+## What drives the path
+- **Contributions:** payer share 10.58 / 17.25 / 21.25 / 25.25% by bracket; individual share 0 / 8 / 9.5 / 12 / 15%; retiree contribution at [6%] to $100k, phased in 2026–2030 (about $60B in 2030, $73B by 2035); self-employed qualified-plan contributions are excluded from net earnings.
+- **Employer MOE (credited, not stacked):** glide 100/90/75/50/25/0% over Plan Years 2–7, counted above the payer share only as a transition floor: $184B in 2026, $138B in 2027, $77B in 2028, $16B in 2029, about zero from 2030.
+- **Medicare premiums phase out** by Plan Year 6 (inflows from that line fall from $263B to $92B by 2030); State clawback and the HI benefit tax continue.
+- **Co-pays:** a chronic-condition exemption (§4(d)(7)(D)) waives an assumed 10% of co-pay inflow from Plan Year 3 (unsourced analyst assumption), so co-pays are $75B in 2026 and $69B in 2027.
+- **Startup:** $20B one-time, non-repayable, counted in opening reserves.
+
+**Read these with the caveats:**
+- The balance is slightly negative in 2026 only (−$26B) and positive from 2027, but thin in 2029–2030 (+$12B, +$4B). Reserves stay at or above the bill's floor in every year (0.4 month in Plan Years 2–6, 0.75 in Plan Year 7, 1.0 from Plan Year 8) but run only about 0.55–0.73 month through 2030, below a flat one-month standard until 2032.
+- The result depends on the **enforced Aggregate Outlay Cap** (§5(j)), which cuts provider updates by $34B in 2030, rising to $832B in 2035 ($2.3T cumulative). Without an enforced cap the ten-year balance is about **−$908B**.
+- Range across the model's low/high input bounds: **−$17.3T to +$14.0T** over ten years. The largest uncertainties are repricing and induced demand, the employer MOE residual, Medicaid redirection and savings realization.
+- Analyst assumptions without a public source: the MOE residual and its dispersion, the retiree 10%-of-Social-Security cap haircut, the IRA/pension overlap, the 1.16 retiree scale factor, the rural-adjustment size, the overlap haircut, the chronic-condition co-pay waiver share (10%), and cohort timing of coverage (not modeled).
+- Not modeled (upside or allocation only): the Drug and Device Safeguard payback (§5(h)(4)), PBM and e-prescribing savings (§5(h)(5)) and sector-target reallocation (§5(e)(6)).

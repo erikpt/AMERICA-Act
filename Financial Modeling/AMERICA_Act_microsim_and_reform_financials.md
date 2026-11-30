@@ -1,36 +1,27 @@
-# Microsimulation Results (Co-pays by Income Tier)
-Assumptions: ~130M tax units; AGI distribution {60%,30%,8%,2%} with average AGIs {$45k,$120k,$280k,$1.2M}. Utilization and co-pay schedules per Section 4(d); 5% of AGI annual OOP cap applied per unit; partial preventive exemption for primary care and labs.
+# Co-pay Microsimulation and Reform Financials
 
-| AGI Tier    | Tax Units   | Avg AGI    | Gross Co-pays / Unit   | 5% AGI Cap / Unit   | Net Co-pays / Unit   |   Total Co-pays (B) |
-|:------------|:------------|:-----------|:-----------------------|:--------------------|:---------------------|--------------------:|
-| <= $75k     | 78,000,000  | $45,000    | $228                   | $2,250              | $228                 |                17.8 |
-| $75k–$200k  | 39,000,000  | $120,000   | $536                   | $6,000              | $536                 |                20.9 |
-| $200k–$500k | 10,400,000  | $280,000   | $1,136                 | $14,000             | $1,136               |                11.8 |
-| >$500k      | 2,600,000   | $1,200,000 | $1,822                 | $60,000             | $1,822               |                 4.7 |
+> **Status: modeled estimate, not an official score and not independent.** Built from public data (CMS, BEA, SSA, IRS SOI, CBO, MedPAC, KFF). Calendar: 2026 = Plan Year 2, the first full-scope year. The earlier version of this note (2026 balance +$62B, ten-year +$5.1T) is retained as Scenario A in `Review/Excel/HTF_Model.xlsx`; it assumed Plan Year 1 = 2026, an employer rate below the sourced figure, and no repricing or induced demand.
 
-**Total net co-pays (microsim): ~$55.2B**
+## Co-pay revenue
+The bill's co-pays (§4(d)) key on **Co-Pay Income**, not AGI. Tiers: Low up to $75k single / $150k joint; Mid to $200k / $400k; High to $500k / $1M; Very High above (co-pays tripled). Annual co-pays are capped at 5% of Co-Pay Income, and the NHP assigns each person's tier.
 
----
-# Re-modeled Financials (revised — phased cost controls)
-- Indexation updated to **core CPI** with a **phased growth cap** (per Section 5(d)(1) revised): CPI+2.5pp Years 1–2; CPI+1.5pp Years 3–5; CPI+1.0pp Years 6–10; CPI+0.5pp Year 11+ long-run target.
-- Added inflows: **Medicare Parts B/D general revenues** (≈$750B), **Medicaid Fed+State MOE** (≈$950B), **Employer MOE** (≈7.5% of payroll ≈ $998B).
-- **Reform savings phased in over 5 years** per Section 7(a)(6) milestones. Year 1 achieves ~$130B of eventual $430B/yr in savings. Full savings reached by Year 5.
-- Year 1 outlays reflect partial savings realization: **$5,389B** (vs. $5,089B in prior model).
+| Estimate | 2026 co-pays ($B) | Basis |
+|---|---:|---|
+| Earlier repo estimate | 55.2 | 130M tax units, undocumented per-unit co-pays |
+| Sourced bottom-up, unadjusted | 90.6 | Bill schedules × MEPS 2024 utilization × IRS SOI TY2023 tax units (high case) |
+| **Central used in the model, 2026** | **74.7** | Bottom-up less a prescription "price if lower" haircut and joint-return reclassification |
+| Central after chronic-condition exemption, 2027 | 69.0 | 10% of co-pay inflow waived from Plan Year 3 (§4(d)(7)(D)); the 10% is an unsourced analyst assumption (5% / 20% bounds) |
 
-## Inflows vs Outflows (billions) — central employee rate 7%
-- **Inflows (mid, MOE at 5%): ~$5,451B**
-- **Outlays (Year 1 reformed, phased savings): ~$5,389B**
-- **Operating Balance (Year 1): ~$62B**
-- **HI Trust Fund opening reserves (§7(f)): ~$225B**
-- **Total Year 1 HTF reserves: ~$287B**
+The 2026 central estimate is an adjustment of the bottom-up figure using analyst shares, not a sourced number. Known simplifications: MEPS averages by income group, no behavioral response, ambulance and vision excluded (understates), the $500 hospital-day cap ignored (overstates). Co-pays count as provider revenue, so the model treats them as an offset to outlays.
 
-> **vs. prior model:** Balance was +$693B assuming Day 1 savings and full MOE from Year 1. The corrected +$62B operating balance reflects (a) partial savings realization and (b) Employer MOE phased in at 5% per the bill's own transition timeline. The HI Trust Fund transfer provides the reserve buffer that makes Year 1 operations viable. This matches how Medicare (1966) and Part D (2006) both launched with thin initial operating margins supported by opening reserves or appropriations.
+## Financials
+Inflows, outlays and balance are in `Financials.md` and `Staff Budget Scoring/`. In short: balance −$26B in 2026, +$4B in 2030, +$1,446B over ten years (modeled central case), which depends on the enforced Aggregate Outlay Cap.
 
-![Inflows vs Outlays Chart](./images/AMERICA Act_reform_inflows_outflows.png)
+## Read this with the caveats
+- The balance is slightly negative in 2026 only (−$26B) and positive from 2027, but thin in 2029–2030 (+$12B, +$4B). Reserves meet the bill's floor (0.4 month in Plan Years 2–6, 0.75 in Plan Year 7, one month from Plan Year 8) but run about 0.55–0.73 month through 2030.
+- The central case depends on the **enforced Aggregate Outlay Cap** (§5(j)). The cap cuts provider updates by $34B in 2030, rising to $832B in 2035 ($2.3T cumulative). Without an enforced cap the ten-year balance is about **−$908B**.
+- Across the model's low/high input bounds the ten-year balance ranges from **−$17.3T to +$14.0T**. The biggest uncertainties are repricing and induced demand, the employer MOE residual, Medicaid redirection and savings realization.
+- Several inputs are analyst assumptions with no public source: the MOE residual and its dispersion, the retiree 10%-of-Social-Security cap haircut, the IRA/pension overlap, the 1.16 retiree scale factor, the rural-adjustment size, the overlap haircut, the chronic-condition co-pay waiver share (10%). Cohort timing of coverage is not modeled.
+- Not modeled (upside or allocation only): the Drug and Device Safeguard payback (§5(h)(4)), PBM and e-prescribing savings (§5(h)(5)) and sector-target reallocation (§5(e)(6)).
 
-### Range with employee rate at 5% and 9.5% (Year 1, MOE at 5%)
-- **Inflows (employee 5%): ~$5,185B** → Year 1 Balance **~-$204B** *(HI Trust Fund reserves provide cover)*
-- **Inflows (employee 9.5%): ~$5,784B** → Year 1 Balance **~$395B**
-
-### Multi-year trajectory
-Operating surpluses grow from $62B (Year 1) to $886B (Year 10) as Employer MOE phases to 7.5%, phased savings fully materialize, and the growth cap steps down. 10-year cumulative HTF surplus: **~$5.1T**. See `Staff Budget Scoring` for full year-by-year table.
+Workbook: `Review/Excel/HTF_Model.xlsx`, sheet *Copay_Microsim*.

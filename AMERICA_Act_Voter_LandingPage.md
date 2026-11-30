@@ -14,7 +14,7 @@ No networks. No referrals. No prior authorization. Walk into any licensed provid
 Change jobs, start a business, lose work, retire early — your coverage never lapses. It's yours.
 
 **Mental health, dental, vision, and hearing included.**
-Not as add-ons. Not as extras. Built in from day one.
+Not as add-ons. Not as extras. Built into essential care (dental, hearing, and vision start in the third year).
 
 **No surprise bills.**
 Providers are paid by the program. Balance billing is illegal. You pay your co-pay and nothing more.
@@ -25,13 +25,13 @@ Providers are paid by the program. Balance billing is illegal. You pay your co-p
 
 Co-pays are based on your income — and capped at **5% of what you earn per year**, no matter what.
 
-| Your income | Doctor visit | Prescription | ER |
+| Your income (single / joint) | Doctor visit | Prescription | ER |
 |---|---|---|---|
-| Under $75,000 | $0 | $10 | $50 |
-| $75k – $200k | $20 | $20 | $100 |
-| Over $200k | $40+ | $40+ | $200+ |
+| Up to $75k / $150k | $0 | $10 | $50 |
+| $75k – $200k / $150k – $400k | $20 | $20 | $100 |
+| Over $200k / $400k | $40+ | $40+ | $200+ |
 
-**Preventive care, vaccines, and kids' visits are always $0.**
+**Preventive care, vaccines, and kids' visits are always $0**, and from year three so is standard care for a short list of chronic conditions.
 
 ---
 
@@ -46,7 +46,7 @@ Co-pays are based on your income — and capped at **5% of what you earn per yea
 
 ## How it's paid for
 
-The U.S. already spends more on healthcare than any country on Earth. This act stops wasting that money on insurance company overhead and redirects it to actual care — backed by a new payroll contribution shared between employers and workers.
+The U.S. already spends more on healthcare than any country on Earth. This act stops wasting that money on insurance company overhead and redirects it to actual care — backed by a new contribution on pay shared between employers and workers, and on retirement-account income. Costs and savings are modeled estimates; the model is public.
 
 ---
 

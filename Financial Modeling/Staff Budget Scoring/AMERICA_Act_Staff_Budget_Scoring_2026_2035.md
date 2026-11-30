@@ -1,53 +1,87 @@
-# AMERICA Act — Staff-Level Budget Scoring (Illustrative), 2026–2035
-> Transparent model using phased cost controls and corrected Employer MOE phase-in. Two views: **(A) HTF finances**, **(B) Federal budget impact vs. baseline**. Figures in **billions**; 10-year totals shown. Not an official CBO score.
->
-> **Key assumptions:**
-> - Outlay growth cap: Core CPI+2.5pp (Years 1–2) → CPI+1.5pp (Years 3–5) → CPI+1.0pp (Years 6–10) → CPI+0.5pp (Year 11+)
-> - Employer MOE: 5.0% Year 2 (2026), 6.25% Year 3 (2027), 7.5% Year 4+ (2028+)
-> - Year 1 (2026) base: $5,389B reflects ~$130B of eventual $430B/yr reform savings
-> - HTF opening reserves: ~$225B HI Trust Fund balance transfer (Section 7(f)); not counted as annual inflow
+# AMERICA Act: Staff-Level Budget Scoring (Modeled), 2026–2035
 
-## A) Consolidated HTF Finances
-- **10-year inflows:** $68,993B
-- **10-year outlays:** $63,854B
-- **10-year balance:** **$5,140B**
+> **Status: modeled estimate, not an official score.** This table replaces the earlier projection (2026 balance +$62B, ten-year +$5.1T), which assumed Plan Year 1 = 2026, an employer rate below the sourced figure, and no repricing or induced demand. The earlier numbers are retained as Scenario A in `Review/Excel/HTF_Model.xlsx`. In this model 2026 is Plan Year 2, the first full-scope year. Source: Scenario D, "Closing Package", Summary sheet.
 
-| Year | Inflows | Outlays | Balance | Cumulative |
-|---:|---:|---:|---:|---:|
-| 2026 | $5,451B | $5,389B | $62B | $62B |
-| 2027 | $5,841B | $5,642B | $199B | $261B |
-| 2028 | $6,256B | $5,851B | $405B | $666B |
-| 2029 | $6,507B | $6,068B | $440B | $1,106B |
-| 2030 | $6,769B | $6,292B | $477B | $1,583B |
-| 2031 | $7,042B | $6,493B | $548B | $2,131B |
-| 2032 | $7,326B | $6,701B | $625B | $2,756B |
-| 2033 | $7,622B | $6,916B | $706B | $3,462B |
-| 2034 | $7,930B | $7,137B | $793B | $4,255B |
-| 2035 | $8,251B | $7,365B | $886B | $5,141B |
+Figures are nominal billions. This is an analyst model built from public data, **not a CBO score**.
 
-## B) Federal Budget Impact (vs. Baseline Medicare + Medicaid + ACA)
-- **10-year baseline federal health outlays (no AMERICA Act):** $29,004B
-- **10-year AMERICA Act receipts (payroll + employer MOE + HI + copays):** $49,594B
-- **10-year AMERICA Act outlays (HTF):** $63,854B
-- **10-year net federal fiscal improvement (AMERICA Act vs baseline):** **$14,744B**
+## Ten-year totals (central case)
+- **Inflows:** $62,284B
+- **Outlays:** $60,838B (includes $135B of surge-fund top-ups)
+- **Balance:** **+$1,446B**
 
-| Year | AMERICA Act Receipts | AMERICA Act Outlays | Baseline Fed Outlays | **Δ Surplus (AMERICA Act – Baseline)** | **Cumulative Δ** |
-|---:|---:|---:|---:|---:|---:|
-| 2026 | $3,751B | $5,389B | $2,306B | $668B | $668B |
-| 2027 | $4,092B | $5,642B | $2,421B | $871B | $1,539B |
-| 2028 | $4,456B | $5,851B | $2,542B | $1,147B | $2,686B |
-| 2029 | $4,655B | $6,068B | $2,670B | $1,257B | $3,943B |
-| 2030 | $4,863B | $6,292B | $2,803B | $1,374B | $5,317B |
-| 2031 | $5,081B | $6,493B | $2,943B | $1,531B | $6,848B |
-| 2032 | $5,308B | $6,701B | $3,090B | $1,697B | $8,545B |
-| 2033 | $5,545B | $6,916B | $3,245B | $1,874B | $10,419B |
-| 2034 | $5,793B | $7,137B | $3,407B | $2,063B | $12,482B |
-| 2035 | $6,052B | $7,365B | $3,577B | $2,264B | $14,746B |
+## Year by year
+| Year | Inflows ($B) | Outlays ($B) | Balance ($B) | Cumulative ($B) | Reserves ($B) | Months of outlays |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2026 | 5,379 | 5,405 | -26 | -26 | 249 | 0.55 |
+| 2027 | 5,452 | 5,418 | 34 | 8 | 283 | 0.63 |
+| 2028 | 5,622 | 5,566 | 56 | 64 | 340 | 0.73 |
+| 2029 | 5,771 | 5,759 | 12 | 76 | 352 | 0.73 |
+| 2030 | 5,952 | 5,947 | 4 | 81 | 356 | 0.72 |
+| 2031 | 6,227 | 6,141 | 86 | 167 | 443 | 0.87 |
+| 2032 | 6,503 | 6,341 | 162 | 329 | 605 | 1.14 |
+| 2033 | 6,807 | 6,548 | 258 | 587 | 863 | 1.58 |
+| 2034 | 7,124 | 6,762 | 361 | 949 | 1,224 | 2.17 |
+| 2035 | 7,447 | 6,950 | 497 | 1,446 | 1,722 | 2.97 |
 
-### Notes & Accounting Conventions
-- **Receipts (budget view):** AMERICA Act payroll (employee + employer), Employer MOE (at phased rates), Medicare HI payroll, co-pays. Excludes Medicaid MOE and Medicare B/D redirections (existing federal outlays reclassified, not new revenue).
-- **Δ Surplus** = AMERICA Act Receipts + Baseline Fed Outlays eliminated − AMERICA Act Outlays. Positive = federal government's net health position improves vs. status quo by that amount.
-- **HI Trust Fund opening balance** (~$225B) counted as initial HTF reserves, not annual flow. Adds ~0.5 months of buffer to Year 1 reserve adequacy.
-- **Baseline** includes Medicare, Medicaid, ACA subsidies growing at 5%/yr; VA/TRICARE/IHS remain outside AMERICA Act.
-- **Static, not dynamic** — no macro feedbacks. Classification could vary under formal CBO scoring.
-- **Model history:** Original (all savings Day 1, flat CPI+0.5pp, full MOE Year 1) showed 10-yr surplus $11.4T and federal improvement $21.0T. Current model applies three corrections: phased outlay growth cap, phased reform savings, and corrected MOE phase-in. Each correction improves credibility at the cost of headline surplus size. The system remains solvent throughout all 10 years.
+![Operating balance and reserves](./images/UHAA_staff_HTF_balance.png)
+
+![Cumulative balance](./images/UHAA_staff_budget_delta.png)
+
+## Inflows by line
+| Year | Payer share | Individual share | 1% non-wage | Self-employed | Retiree | Employer MOE above payer share |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2026 | 1,532 | 892 | 26 | 119 | 0 | 184 |
+| 2027 | 1,598 | 931 | 27 | 124 | 13 | 138 |
+| 2028 | 1,664 | 969 | 28 | 129 | 28 | 77 |
+| 2029 | 1,731 | 1,008 | 29 | 134 | 44 | 16 |
+| 2030 | 1,799 | 1,048 | 30 | 139 | 60 | 0 |
+| 2031 | 1,868 | 1,088 | 32 | 145 | 63 | 0 |
+| 2032 | 1,939 | 1,129 | 33 | 150 | 65 | 0 |
+| 2033 | 2,011 | 1,171 | 34 | 156 | 68 | 0 |
+| 2034 | 2,085 | 1,214 | 35 | 161 | 70 | 0 |
+| 2035 | 2,162 | 1,259 | 37 | 167 | 73 | 0 |
+
+| Year | Medicare HI | Parts B/D gen. rev. | Premiums, clawback, HI benefit tax | Medicaid + CHIP | ACA credits | Co-pays |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2026 | 420 | 662 | 262 | 1,095 | 112 | 75 |
+| 2027 | 442 | 667 | 232 | 1,120 | 93 | 69 |
+| 2028 | 464 | 751 | 197 | 1,155 | 88 | 71 |
+| 2029 | 488 | 806 | 149 | 1,202 | 93 | 72 |
+| 2030 | 513 | 847 | 92 | 1,248 | 100 | 74 |
+| 2031 | 538 | 907 | 98 | 1,301 | 111 | 76 |
+| 2032 | 564 | 965 | 105 | 1,357 | 120 | 77 |
+| 2033 | 592 | 1,043 | 111 | 1,418 | 125 | 79 |
+| 2034 | 617 | 1,126 | 118 | 1,485 | 132 | 81 |
+| 2035 | 644 | 1,202 | 124 | 1,556 | 140 | 83 |
+
+**Outlays:** the lines are in the CSV (outlays within the cap, cap reduction, surge top-up). The cap reduction is included inside "outlays within the cap".
+
+## Sensitivities (ten-year balance, $B)
+| Change from central | Ten-year |
+|---|---:|
+| Central (payer 10.58/17.25/21.25/25.25; retiree [6%]; chronic-condition waiver 10%) | +1,446 |
+| Payer brackets −0.5 pt (the earlier closing package) | +675 |
+| Payer brackets +0.5 pt | +2,221 |
+| Without the 12% / 15% individual tiers | +1,281 |
+| Without the 401(k) deferral exclusion | +2,686 |
+| Retiree middle rate 7% instead of 6% | +1,523 |
+| Chronic-condition co-pay waiver 5% / 20% (central 10%) | +1,484 / +1,370 |
+| No chronic-condition exemption | +1,522 |
+| Employee schedule 5/7/9.5% instead | −1,540 |
+| Part B/D premiums kept permanently | +3,985 |
+| No enforced outlay cap | −908 |
+| Adverse / favorable input bounds | −17,267 / +14,020 |
+
+## Notes
+- **No federal budget view in this version.** The earlier "Federal Budget Impact vs. Baseline" table is withdrawn. A review found it double-counted roughly $600B a year of Medicare and Medicaid money that is redirected, not new. A correct federal view needs a CBO-style baseline that the model does not yet build.
+- **Reserves** include the $20B startup grant and the HI Trust Fund balance. The $20B is counted whether or not it is spent in Plan Year 1; if it is not counted, minimum reserves fall from about 0.55 to 0.51 month (workbook, Policy_Levers, "No startup grant").
+- **Chronic-condition exemption:** from Plan Year 3, 10% of co-pay inflow is waived (§4(d)(7)(D)). The 10% is an analyst assumption with no public source; the co-pay line is $69.0B in 2027 instead of about $76.7B.
+- **Not modeled:** the Drug and Device Safeguard payback (§5(h)(4)), PBM and e-prescribing savings (§5(h)(5)) and sector-target reallocation (§5(e)(6)). They are upside or allocation only; totals stay inside the cap.
+- **Static:** no macro feedbacks. Static scoring could differ materially under CBO's methods.
+- Assumptions, sources and every judgment call: `Review/Excel/HTF_Model.xlsx`, sheet *Assumptions*; inputs in `Sourced_Inputs.xlsx`.
+
+**Read these with the caveats:**
+- The balance is slightly negative in 2026 only (−$26B) and positive from 2027, but thin in 2029–2030 (+$12B, +$4B). Reserves stay at or above the bill's floor in every year (0.4 month in Plan Years 2–6, 0.75 in Plan Year 7, 1.0 from Plan Year 8) but run only about 0.55–0.73 month through 2030, below a flat one-month standard until 2032.
+- The result depends on the **enforced Aggregate Outlay Cap** (§5(j)), which cuts provider updates by $34B in 2030, rising to $832B in 2035 ($2.3T cumulative). Without an enforced cap the ten-year balance is about **−$908B**.
+- Range across the model's low/high input bounds: **−$17.3T to +$14.0T** over ten years. The largest uncertainties are repricing and induced demand, the employer MOE residual, Medicaid redirection and savings realization.
+- Analyst assumptions without a public source: the MOE residual and its dispersion, the retiree 10%-of-Social-Security cap haircut, the IRA/pension overlap, the 1.16 retiree scale factor, the rural-adjustment size, the overlap haircut, the chronic-condition co-pay waiver share (10%), and cohort timing of coverage (not modeled).

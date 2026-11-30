@@ -19,11 +19,15 @@ Use the links below to quickly find the major reference documents in this projec
   * [Voter Landing Page](AMERICA_Act_Voter_LandingPage.md) – Short, scannable summary for web and social.
   * [Voter Handout](AMERICA_Act_Voter_Handout.md) – Print-ready summary for town halls and mailers.
   * [Best Ideas World One-Pager](AMERICA_Act_Best_Ideas_OnePager.md) – Comparative insights that shaped the proposal.
-  * [Current Gaps Analysis](Current_Gaps.md) – Overview of systemic issues the Act is designed to address.
+  * [Companion Joint Resolution](Companion_Joint_Resolution.md) – The Article V constitutional amendment, split out of the bill because it cannot be proposed inside one.
 * **Financial Modeling**
-  * [Financials Overview](Financial%20Modeling/Financials.md) – Baseline assumptions and cost projections.
+  * [Financials Overview](Financial%20Modeling/Financials.md) – One-page summary of the financing and the modeled central case.
   * [Back-of-the-Envelope Model](Financial%20Modeling/AMERICA_Act_BOTE_updated_with_waterfall.md) – Waterfall view of simplified financial modeling.
   * [Microsimulation & Reform Financials](Financial%20Modeling/AMERICA_Act_microsim_and_reform_financials.md) – Detailed modeling for long-term sustainability.
+* **Review and Supporting Analysis**
+  * [HTF Model workbook](Review/Excel/HTF_Model.xlsx) – Live-formula model of the Healthcare Trust Fund: scenarios, sensitivities, bridge from the earlier model, and checks.
+  * [Sourced Inputs workbook](Review/Excel/Sourced_Inputs.xlsx) – Every model input with its public source (CBO, CMS, SSA, IRS SOI, BEA) or a flag that it is an analyst assumption.
+  * [Fix log](Review/working/fix_log.md) – What the full-bill review found and how each finding was resolved, plus the open decisions.
 
 Additional context and supporting materials can be found in the `Background Information/` directory and related documents within the repository.
 
@@ -31,26 +35,28 @@ Additional context and supporting materials can be found in the `Background Info
 
 # Executive Summary
 
-The AMERICA Act of 2026 (American Medical and Essential Rights to Inclusive Care Act) establishes a hybrid single-payer model in which the **Healthcare Trust Fund (HTF)** becomes the primary payer for **essential services** while allowing **supplemental private insurance** and continued use of **HSAs** for non-essential care. Eligibility extends to citizens, legal residents, and visitors for essential services. Cost-sharing is income-based with a strict **5% of AGI** annual cap, and preventive services remain **$0** at point of care. Funding derives from progressive payroll contributions with no income cap and strict **anti-raiding** safeguards, including a proposed constitutional amendment.
+The AMERICA Act of 2026 (American Medical and Essential Rights to Inclusive Care Act) establishes a hybrid single-payer model in which the **Healthcare Trust Fund (HTF)** becomes the primary payer for **essential services** while allowing **supplemental private insurance** and continued use of **HSAs** for non-essential care. Eligibility extends to citizens, legal residents, and visitors for essential services. Cost-sharing is income-based with a strict annual cap of **5% of Co-Pay Income**, and preventive, vaccine and pediatric services remain **$0** at point of care. Funding comes from contributions on gross pay with no income cap, applied the same way to W-2 employees and 1099 contractors (a payer share and an individual share), plus a contribution on retirement income, Medicare and Medicaid dollars redirected to the HTF, and a transitional employer maintenance-of-effort floor. **Anti-raiding** safeguards in the bill are backed by a separate companion constitutional amendment.
 
-Administration rests with **HHS**, with strong guardrails against unilateral executive changes and a **Medical Advisory Committee (MAC)** that updates covered services biannually. Powerful anti-fraud provisions, a **National Health Portal** with expanded HIPAA protections, price transparency mandates, and a **Healthcare Innovation Fund** ensure sustainability and modernization. The Act phases in over five years, sunsets ERISA for health benefits, realigns Medicaid and ACA funds to the HTF, and coordinates state transitions via regional offices and waivers. GAO and CBO conduct ongoing reviews; corrective mechanisms ensure administrative overhead ≤ **7%** and timely provider payment.
+Administration rests with **HHS**, with strong guardrails against unilateral executive changes and a **Medical Advisory Committee (MAC)** that updates covered services biannually. Powerful anti-fraud provisions, a **National Health Portal** with expanded HIPAA protections, price transparency mandates, and a **Healthcare Innovation Fund** ensure sustainability and modernization. The Act phases in over Plan Years 2–5 (Plan Year 6 for premiums and rates, Plan Year 7 for the last employer transition floor), sunsets ERISA for health benefits, realigns Medicaid and ACA funds to the HTF through State Participation Compacts, and coordinates state transitions via regional offices. A hard **Aggregate Outlay Cap**, a reserve floor and automatic rate adjusters are meant to keep the fund balanced. GAO and CBO conduct ongoing reviews; corrective mechanisms ensure administrative overhead ≤ **7%** and timely provider payment.
 
-**What changes day one:** universal eligibility for essential services, launch of HTF setup, MAC selection, fraud-tech and portal buildout, and guardrails preventing executive disruption. **By Year 5:** full phase-out of private coverage for essential services, parity for mental health and vision, stable provider payments, and interoperable digital records nationwide.
+**Financial status:** the author's modeled central case is a deficit in Plan Year 2 only (about −$26B), positive from Plan Year 3, and about **+$1.4T over ten years** (thin in 2029–2030), and it depends on the outlay cap being enforced (about −$0.9T without it). Reserves run about 0.55–0.73 month of outlays through Plan Year 6. These are the author's modeled estimates from public data, with wide ranges, not an independent or official score; see [`Review/Excel/HTF_Model.xlsx`](Review/Excel/HTF_Model.xlsx).
+
+**Plan Year 1 (no coverage or contribution changes):** HTF setup, MAC selection, fraud-tech and portal buildout, fee schedules, hospital budget pilots, and guardrails preventing executive disruption. **Plan Year 2:** coverage and contributions begin for the first cohorts (including Medicare). **By Plan Year 5:** private coverage for essential services is phased out, with dental, hearing and vision (Plan Year 3) and long-term care (Plan Year 4) added to essential services on a set schedule, and interoperable digital records nationwide.
 
 ---
 
 # Key Impact Overview
 
 * **Coverage & Access**: Universal eligibility; patient choice without networks or prior auths; preventive care at $0; telemedicine reimbursed at 80% with equal co-pays.
-* **Affordability**: Income-based co-pays with 5% AGI annual OOP cap; HSAs preserved for extras; hardship waivers via IRS-verified AGI.
-* **Providers**: Medicare-level base rates indexed to CPI-M; +10% rural bonus; simplified billing; loan forgiveness and training expansion.
-* **Pharmacy**: Generics prioritized; national **cost-plus (+15%)** negotiation; no donut holes or phase gaps; drug OOP counted toward 5% AGI cap.
-* **States**: Regional coordination, optional waivers, and Medicaid/ACA fund realignment; state portals interoperable with national standards.
+* **Affordability**: Income-based co-pays with an annual out-of-pocket cap of 5% of Co-Pay Income, no co-pay for protocol care of MAC-listed chronic conditions from Plan Year 3, and no up-front payment beyond the co-pay; HSAs preserved for extras; hardship waivers. Contributions are on gross pay, so employers can compute them without knowing an employee's AGI.
+* **Providers**: Medicare-level base rates (reached over Plan Years 2–6) indexed to Core CPI; +10% rural adjustment; simplified billing; loan forgiveness and training expansion.
+* **Pharmacy**: Generics prioritized; national **cost-plus** and class-based negotiation; no donut holes or phase gaps; drug OOP counted toward the annual cap; e-prescribing from Plan Year 3, the HTF pays pharmacies directly with no pharmacy benefit manager for covered drugs (conduct rules for any other plan, and a bracketed ban on common ownership), and a manufacturer payback if drug and device spending overshoots its Sector Target.
+* **States**: Regional coordination, State Participation Compacts, and Medicaid/ACA fund realignment; state portals interoperable with national standards.
 * **Economy**: Consolidation reduces administrative waste; portability improves labor mobility; small-business formation facilitated by decoupling insurance from employment.
-* **Governance**: MAC lottery depoliticizes benefits; HHS "handcuffing" provision; automatic injunction against executive interference; robust OIG/GAO/CBO oversight.
+* **Governance**: five stated guiding principles (public administration, comprehensive and universal coverage, portability, access) that guide the Secretary without creating a right to sue; MAC lottery depoliticizes benefits; limits on how HHS can change benefits, rates and co-pays; a bar on withholding or redirecting HTF money, with expedited judicial review; robust OIG/GAO/CBO oversight.
 * **Security & Privacy**: NIST-aligned cybersecurity; 24-hour breach notifications; patient-owned records with opt-in data sharing; AI bias/accuracy audits.
-* **Resilience & Innovation**: 2% surge fund for emergencies; 1% innovation fund; five-year GAO reviews with adaptive budgeting.
+* **Resilience & Innovation**: 2% surge fund for emergencies; 1% innovation fund; five-year GAO reviews; a hard Aggregate Outlay Cap with Sector Targets and automatic rate adjusters; a free NHP Card for real-time eligibility.
 
 ---
 
-*Prepared for legislative review and stakeholder briefings. All cross-references harmonized across Sections 1–18.*
+*Prepared for legislative review and stakeholder briefings. Bill text is Sections 1–25; cross-references were checked in the review. Items marked DECISION NEEDED or PROVISIONAL in the bill are open.*
