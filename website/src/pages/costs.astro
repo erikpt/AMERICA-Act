@@ -25,9 +25,9 @@ import SurplusChart from '../components/SurplusChart.astro';
   <!-- Always $0 callout -->
   <section class="py-8 px-4 bg-accent/5 border-b border-accent/20">
     <div class="max-w-5xl mx-auto">
-      <p class="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">Always $0 — no co-pay, no exceptions</p>
+      <p class="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">No co-pay</p>
       <div class="flex flex-wrap gap-3">
-        {['Preventive care & screenings', 'Vaccinations', 'Children\'s wellness visits', 'Chronic-condition protocol care (from Plan Year 3) ¶', 'Telemedicine (mirrors in-person rate)'].map(item => (
+        {['Preventive care & screenings', 'Vaccinations', 'All care for children under 19', 'Chronic-condition protocol care (from Plan Year 3) ¶'].map(item => (
           <span class="bg-white border border-accent/30 text-ink text-sm px-3 py-1 rounded-full">{item}</span>
         ))}
       </div>
