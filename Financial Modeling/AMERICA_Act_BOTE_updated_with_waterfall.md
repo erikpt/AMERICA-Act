@@ -1,58 +1,46 @@
-# AMERICA Act Fiscal Appendix — Back-of-the-Envelope (Revised Model, 2026)
+# AMERICA Act Fiscal Appendix: Back-of-the-Envelope, 2026 and 2030
 
-> **Scope:** 2026 Year 1 snapshot with phased cost-control indexation for forward growth. Figures in **billions**.
-> **Key revision:** Reform savings phase in over 5 years (not Day 1). Year 1 reflects ~$130B of the eventual $430B/yr in savings — consistent with international evidence on single-payer transition timelines (Canada, Taiwan, France). Full savings reached by Plan Year 5 per Section 7(a)(6) milestones.
+> **Status: modeled estimate, not an official score and not independent.** Built from public data (CMS, BEA, SSA, IRS SOI, CBO, MedPAC, KFF). Calendar: 2026 = Plan Year 2, the first full-scope year. The earlier version of this note (2026 balance +$62B, ten-year +$5.1T) is retained as Scenario A in `Review/Excel/HTF_Model.xlsx`; it assumed Plan Year 1 = 2026, an employer rate below the sourced figure, and no repricing or induced demand.
 
-## Outlay Construction
-| Step | Amount |
-|---|---:|
-| Gross essential spend (85% × $5.9T) | $5,015B |
-| Less: Admin efficiency (Year 1 partial — $30B of eventual $150B) | -$30B |
-| Less: Insurer net income on essentials (Year 1 partial) | -$10B |
-| Less: Drug savings — base (Year 1 partial — $15B of eventual $60B) | -$15B |
-| Add: Rural bonus | +$75B |
-| Add: Admin operations (~6%) | +$286B |
-| Add: Innovation (1%) | +$48B |
-| Add: Surge (2%) | +$95B |
-| **HTF Outlays — Base (Year 1)** | **$5,464B** |
-| Less: Reform savings — site-neutral (Year 1: $0; litigation period) | -$0B |
-| Less: Reform savings — global hospital budgets (Year 1: $0; national rollout begins Year 2) | -$0B |
-| Less: Reform savings — drug expansion (Year 1 partial: $15B) | -$15B |
-| Less: Admin/insurer efficiency additional (Year 1 partial: $60B) | -$60B |
-| **HTF Outlays — Year 1 Reformed** | **$5,389B** |
+## Where the money comes from (billions)
+| Inflow | 2026 | 2030 | Note |
+|---|---:|---:|---|
+| Payer share (employer) | 1,532 | 1,799 | 10.58 / 17.25 / 21.25 / 25.25% on gross pay by bracket |
+| Individual share (employee) | 892 | 1,048 | 0 / 8 / 9.5 / 12 / 15% |
+| Self-employed (SECA parity) | 119 | 139 | both shares; own qualified-plan contributions excluded |
+| 1% non-wage contribution | 26 | 31 | |
+| Retiree contribution | 0 | 60 | [6%] to $100k; phased in 2027–2030 |
+| Employer MOE above payer share | 184 | 0.4 | credited, 100/90/75/50/25/0% over Plan Years 2–7 |
+| Medicare HI payroll tax | 420 | 513 | |
+| Medicare Parts B/D general revenue | 662 | 847 | |
+| Premiums, State clawback, HI benefit tax | 263 | 92 | B/D premiums phase out |
+| Medicaid and CHIP (federal + State) | 1,095 | 1,248 | |
+| ACA premium tax credits | 112 | 100 | |
+| Co-pays | 75 | 74 | after the chronic-condition exemption (10% waived from Plan Year 3) |
+| **Total inflows** | **5,379** | **5,952** | |
 
-> **For reference — full steady-state savings (Year 5+):** Admin $150B + insurer profit $30B + drug base $60B + site-neutral $60B + global budgets $90B + drug expansion $40B = **$430B/yr**, yielding steady-state reformed outlays of ~$5,034B growing at Core CPI+0.5pp from Year 5 onward.
+![2026 funding build-up](./images/UHAA_funding_waterfall_2026.png)
 
-## Inflow Construction (Central Case; Employee = 7%)
-| Component | Amount | Note |
-|---|---:|---|
-| AMERICA Act payroll (employer doubled + employee 7%) | $2,617B | Full rate from Year 2 (first operational year) |
-| Medicare HI payroll (rolled into HTF) | $413B | |
-| Employer MOE (**5.0% of payroll**, Year 2 rate) | $665B | Phases to 6.25% Year 3, 7.5% Year 4+ per §7(a) |
-| Medicare Parts B/D (general revenue redirection) | $750B | |
-| Medicaid MOE (federal + state) | $950B | |
-| Co-pays (microsim, after 5%-of-AGI caps) | $55B | |
-| **Total Inflows — Year 1 Central** | **$5,451B** | |
+![Inflows vs outlays, 2026 and 2030](./images/UHAA_reform_inflows_outflows.png)
 
-## Year 1 Pro-Forma
-|  | Amount |
-|---|---:|
-| **Total Inflows (Year 1, MOE at 5%)** | **$5,451B** |
-| **HTF Outlays — Year 1 Reformed** | **$5,389B** |
-| **Operating Balance (Inflows − Outlays)** | **+$62B** |
-| **HI Trust Fund opening balance transfer (§7(f))** | **+~$225B** |
-| **Total Year 1 HTF Reserves** | **~$287B** |
+## Where it goes
+| | 2026 | 2030 |
+|---|---:|---:|
+| Outlays within the Aggregate Outlay Cap | 5,299 | 5,943 |
+| Surge fund top-up | 106 | 4 |
+| **Total outlays** | **5,405** | **5,947** |
+| **Operating balance** | **−26** | **+4** |
 
-## Funding Waterfall — 2026 Central Case
-The chart shows how each inflow component stacks up against total Year 1 reformed outlays.
+Reserves: $249B at the end of 2026 (about 0.55 month of outlays), $356B at the end of 2030 (0.72 month). They include the HI Trust Fund balance and the $20B startup grant. A flat one-month reserve is not reached until 2032.
 
-![Funding Waterfall](./images/AMERICA Act_funding_waterfall_2026.png)
+## Why this replaces the earlier appendix
+The earlier appendix showed a +$62B balance for 2026. It assumed an employer share lower than the sourced figure, Medicare B/D of $750B (about $662B sourced), Medicaid of $950B (about $1,057B plus CHIP sourced), no repricing of hospital rates, no induced demand, and stacked employer MOE. Corrected, the bill's earlier draft (before the closing package) models at about −$662B in 2026 and −$5.4T over ten years (workbook Scenario C). The current bill raises the employer brackets, adds the 12%/15% individual tiers and the retiree contribution, phases out Medicare premiums, credits (rather than stacks) employer MOE on a slower glide, excludes self-employed plan contributions, and makes the outlay cap a hard ceiling.
 
----
-**Notes:**
-- **Phased outlay growth cap** applies from Year 2 onward: Core CPI+2.5pp (Years 1–2), CPI+1.5pp (Years 3–5), CPI+1.0pp (Years 6–10), CPI+0.5pp (Year 11+). See Section 5(d)(1).
-- **Reform savings milestones** per Section 7(a)(6): admin $90B by Year 3, $150B by Year 5; drug $80B by Year 4; site-neutral $60B by Year 5; global budgets $90B by Year 5.
-- Trust-fund assets (Medicare HI) are a one-time balance-sheet infusion and not included as annual flow.
-- **Employer MOE phase-in** per §7(a): 5.0% Year 2 ($665B), 6.25% Year 3 ($869B), 7.5% Year 4+ (full rate). Year 1 inflows use the 5.0% rate; prior model used 7.5% from Year 1, overstating Year 1 inflows by $333B.
-- **HI Trust Fund transfer** (~$225B) adds ~0.5 months of reserve buffer on top of the $62B operating surplus, giving ~$287B total reserves at end of Year 1.
-- **vs. prior BOTE:** Year 1 balance was +$694B assuming Day 1 savings and full MOE from Year 1. Corrected +$62B operating surplus reflects realistic transition mechanics. Long-run picture (Year 5+) is materially the same once full savings and full MOE are in place.
+## Read this with the caveats
+- The balance is slightly negative in 2026 only (−$26B) and positive from 2027, but thin in 2029–2030 (+$12B, +$4B). Reserves meet the bill's floor (0.4 month in Plan Years 2–6, 0.75 in Plan Year 7, one month from Plan Year 8) but run about 0.55–0.73 month through 2030.
+- The central case depends on the **enforced Aggregate Outlay Cap** (§5(j)). The cap cuts provider updates by $34B in 2030, rising to $832B in 2035 ($2.3T cumulative). Without an enforced cap the ten-year balance is about **−$908B**.
+- Across the model's low/high input bounds the ten-year balance ranges from **−$17.3T to +$14.0T**. The biggest uncertainties are repricing and induced demand, the employer MOE residual, Medicaid redirection and savings realization.
+- Several inputs are analyst assumptions with no public source: the MOE residual and its dispersion, the retiree 10%-of-Social-Security cap haircut, the IRA/pension overlap, the 1.16 retiree scale factor, the rural-adjustment size, the overlap haircut, the chronic-condition co-pay waiver share (10%). Cohort timing of coverage is not modeled.
+- Not modeled (upside or allocation only): the Drug and Device Safeguard payback (§5(h)(4)), PBM and e-prescribing savings (§5(h)(5)) and sector-target reallocation (§5(e)(6)).
+
+Full step-by-step bridge from the earlier model to this one: `Review/Excel/HTF_Model.xlsx`, sheet *Bridge*.
