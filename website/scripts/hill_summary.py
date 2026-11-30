@@ -211,6 +211,6 @@ td {{ padding: 3px 5px; border-bottom: 1px solid {RULE}; vertical-align: top; }}
     <div class="step"><b>Plan Years 2–7</b>Private insurance for essentials phases out cohort by cohort; Medicare premiums and retiree contribution phase over Years 2–6; MOE floor ends in Year 7.</div>
   </div>
   <h2>Where to find the rest</h2>
-  <p>Bill text (PDF and Markdown), companion joint resolution, the Excel model and its sourced inputs, and the plain-language voter guide are at <b>americaact.com/resources</b>. Source and issue tracker: <b>github.com/erikpt/AMERICA-Act</b>.</p>
+  <p>Bill text (PDF), the Excel model and its sourced inputs, and the plain-language voter guide are at <b>americaact.com/resources</b>; the Markdown bill and the companion joint resolution are in the key-files zip there. Source and issue tracker: <b>github.com/erikpt/AMERICA-Act</b>.</p>
   <div class="foot"><span>Modeled estimates from public data (CBO, CMS, SSA, IRS, BEA). Not an official or independent score.</span><span>Page 2 of 2</span></div>
 </section></body></html>"""

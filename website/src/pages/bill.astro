@@ -9,6 +9,13 @@ const __dir = dirname(fileURLToPath(import.meta.url));
 const billPath = join(__dir, '..', '..', '..', 'Bill_Text.md');
 const billRaw = fs.readFileSync(billPath, 'utf-8');
 
+// Section titles are ALL CAPS in the bill; show them in title case but keep acronyms.
+const ACRONYMS = new Set(['LTSS', 'HCBS', 'ERISA']);
+const SMALL = new Set(['and', 'of', 'to', 'for', 'in', 'on', 'the', 'a']);
+const titleCase = (s: string) =>
+  s.replace(/[A-Za-z]+/g, (w, i) =>
+    ACRONYMS.has(w) ? w : SMALL.has(w.toLowerCase()) && i > 0 ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase());
+
 // Build TOC from section headers
 const tocItems: { num: string; name: string; anchor: string }[] = [];
 const sectionRe = /^### SECTION (\d+)\. (.+)$/gm;
@@ -52,7 +59,7 @@ html = html.replace(
       </div>
       <div class="flex gap-3 flex-shrink-0">
         <a
-          href="/about"
+          href="/docs/voter-guide"
           class="text-sm text-mist hover:text-white border border-mist/50 hover:border-white px-4 py-2 rounded transition-colors"
         >
           Plain-language summary
@@ -74,7 +81,7 @@ html = html.replace(
       The <a href="/coverage" class="text-accent underline">What's Covered</a>,
       <a href="/costs" class="text-accent underline">What You Pay</a>, and
       <a href="/about" class="text-accent underline">About the Act</a> pages have plain-language summaries.
-      This page is the full legal text.
+      This page is the full legal text of a draft for public discussion. Text in [square brackets] and notes marked DECISION NEEDED or verify are open drafting choices, not settled rules.
     </p>
   </div>
 
@@ -98,7 +105,7 @@ html = html.replace(
                 class="flex gap-2.5 py-1.5 text-sm text-gray-600 hover:text-ink transition-colors"
               >
                 <span class="text-accent font-mono font-semibold text-xs mt-0.5 flex-shrink-0">§{num}</span>
-                <span class="capitalize">{name.toLowerCase()}</span>
+                <span>{titleCase(name)}</span>
               </a>
             ))}
           </nav>
@@ -114,7 +121,7 @@ html = html.replace(
                 class="flex gap-2.5 px-2 py-1.5 rounded text-sm text-gray-600 hover:text-ink hover:bg-gray-50 transition-colors group"
               >
                 <span class="text-accent font-mono font-semibold text-xs mt-0.5 flex-shrink-0 w-5">§{num}</span>
-                <span class="capitalize text-xs leading-relaxed">{name.toLowerCase()}</span>
+                <span class="text-xs leading-relaxed">{titleCase(name)}</span>
               </a>
             ))}
           </nav>

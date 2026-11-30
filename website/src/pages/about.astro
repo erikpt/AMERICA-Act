@@ -4,43 +4,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const faqs = [
   {
     q: 'Will I have to change my doctor?',
-    a: 'No. You can see any provider that participates with the Trust Fund, with no networks and no referrals for essential care. Providers that receive federal health-program payments must participate, so most doctors and hospitals will.',
+    a: 'Probably not. You can see any provider that has signed a participation agreement with the Trust Fund, with no networks and no referrals for essential care. Providers that receive federal health-program payments must participate unless they opt out for two-year periods under the bill\'s private-contracting rule, so most doctors and hospitals are expected to. If you are in active treatment, you can keep your current providers for 12 months even if they do not participate.',
   },
   {
     q: 'What happens to my current insurance?',
-    a: 'The program phases in over about six years (Plan Years 1–6; no coverage changes in Year 1). Your current coverage continues during the transition. Private insurance for essential care winds down gradually — no one loses coverage overnight. Supplemental insurance for non-essential services continues indefinitely.',
+    a: 'The program phases in over about six years (Plan Years 1–6; no coverage changes in Year 1). Your current plan stays in place until your own start date (Plan Year 2 to 5, depending on your coverage), when the Trust Fund takes over payment for essential services. Private insurers may keep offering supplemental coverage for non-essential services.',
   },
   {
     q: 'What if I\'m in the middle of cancer treatment or a pregnancy?',
-    a: 'Continuity of care is protected. If you\'re in active treatment — cancer, pregnancy, dialysis, behavioral health — you keep your current providers for at least 12 months, uninterrupted.',
+    a: 'Continuity of care is protected. If you\'re in active treatment (for example cancer, pregnancy, dialysis or complex behavioral care), you can keep your current providers for 12 months after your coverage starts, even if they do not participate, with no new prior authorization for your ongoing treatment. They are paid Trust Fund rates.',
   },
   {
     q: 'What about small businesses? We currently pay for employee insurance.',
-    a: 'Employers pay a contribution on gross pay (10.58% of the first $200,000 per employee, higher marginal rates above that). During the transition, an employer that sponsored health benefits owes the greater of that contribution or a declining share of what it spent on health benefits before the Act (100%, 90%, 75%, 50%, 25%, then 0% over Plan Years 2–7). Whether this lowers or raises a given small business\'s costs depends on what it spends on premiums today; the bill does not guarantee a cost reduction.',
+    a: 'Employers pay a contribution on gross pay (10.58% of the first $200,000 per employee, higher marginal rates above that). During the transition, an employer that sponsored health benefits owes the greater of that contribution or a declining share of what it spent on health benefits before the Act (100%, 90%, 75%, 50%, 25%, then 0% over Plan Years 2–7; this is a provisional design, with the steps still bracketed in the draft). Whether this lowers or raises a given small business\'s costs depends on what it spends on premiums today; the bill does not guarantee a cost reduction.',
   },
   {
     q: 'Is this socialism? Government takeover?',
-    a: 'No. Hospitals and doctors remain private. You choose who you see. The only thing that changes is how the bill is paid. This is closer to how Medicare works for seniors — the government pays the bill, providers stay private, patients choose freely.',
+    a: 'The bill creates a public payer, not public ownership. Hospitals and doctors stay private and you choose who you see. The government would set the benefit list, payment rates and hospital budgets, and review major hospital construction, much as Medicare does for seniors today. Whether that is "socialism" is a political label the bill text does not settle.',
   },
   {
     q: 'What if the government raids the fund for other purposes?',
-    a: 'The bill makes the Healthcare Trust Fund a dedicated fund with its own trustees, an independent Chief Actuary and public reporting, and it exempts the fund from sequestration. A constitutional amendment to protect the balance is proposed separately (see Companion_Joint_Resolution.md); no provision of the bill depends on it.',
+    a: 'The bill makes the Healthcare Trust Fund a dedicated fund with its own trustees, a Chief Actuary who cannot be directed on the content of certifications, and public reporting. It bars officials from withholding or redirecting the fund, allows expedited court challenges, and exempts the fund from sequestration. These are ordinary laws, so a future Congress could change them. A constitutional amendment to protect the fund is only a sense-of-Congress proposal, separate from the bill and not required by it.',
   },
   {
     q: 'Will doctors get paid less?',
-    a: 'Provider payments are set at Medicare-level base rates indexed annually to Core CPI, not frozen at fixed dollar amounts, with the transition to Medicare-level rates phased over Plan Years 2 through 6. Services furnished in rural areas are paid 10% more. The simplified billing system reduces administrative overhead, which many providers say currently consumes 20–30% of their time.',
+    a: 'For many providers, over time, yes. Rates move to Medicare-level base rates (indexed to Core CPI) over Plan Years 2 through 6, so a provider now paid above Medicare rates by private insurers would see payments fall toward that level. Rural services are paid 10% more. Annual updates can be cut, even below zero, if spending would exceed the Aggregate Outlay Cap. Billing is meant to be simpler, which may lower administrative costs; the bill does not guarantee it.',
   },
   {
     q: 'Who decides what\'s covered?',
-    a: 'The Medical Advisory Committee (MAC) — two physicians per state, selected by lottery from licensed practitioners — reviews and updates the essential benefit list biannually. Recommendations are binding unless overridden by a two-thirds supermajority of Congress. The lottery structure removes lobbying pressure from the benefit-definition process.',
+    a: 'The Medical Advisory Committee (MAC) — two physicians per state, drawn by lottery from volunteer physicians in active practice and appointed by the Secretary — reviews the essential benefit list every two years and recommends changes. The MAC is advisory: the Secretary must either start a rulemaking to adopt a recommendation or publish reasons for declining, and Congress can block a rule that removes or restricts a benefit. The lottery is meant to keep any one interest group from controlling who sits on the committee.',
   },
   {
     q: 'What about the national debt?',
-    a: 'The author\'s model (built from public data, not an official or independent score) shows the fund running a small deficit in 2026 (about $26B), turning positive in 2027 (thin in 2029 and 2030), and ending the first ten years about $1.4 trillion ahead in the central case. That result depends on assumptions: it relies on an enforced cap on total spending that would cut provider payment updates starting around 2030, and it ranges from roughly -$17 trillion to +$14 trillion under adverse and favorable assumptions. The bill includes automatic rate adjusters and a reserve floor if results fall short. See the financial overview for the full model and its limits.',
+    a: 'The bill keeps the Trust Fund off the federal budget, and no one has yet estimated its effect on the federal debt. The author\'s model of the fund itself (built from public data, not an official or independent score) shows a small deficit in its first full year (about $26B), small surpluses afterward (thin in the fifth and sixth years), and about $1.4 trillion ahead over ten years in the central case. That assumes every State joins the Medicaid Compact and that a spending cap that trims provider payment updates starting around year six is enforced; the range runs from roughly -$17 trillion to +$14 trillion if every uncertain input goes the same way. If results fall short, the bill raises contribution rates by up to half a point at a time or cuts provider updates. See the financial overview for the full model and its limits.',
   },
   {
     q: 'Can I still buy private insurance?',
-    a: 'Yes — for non-essential services: luxury accommodations, elective cosmetic procedures, dental upgrades, and other extras. HSAs are fully preserved. Supplemental insurance is an active market — similar to how it works in France, Germany, and Australia.',
+    a: 'Yes, for benefits the program does not cover: upgraded hospital amenities, elective cosmetic procedures, major dental work such as crowns and dentures, and hearing and vision upgrades. Private plans may not cover essential services or reimburse your co-pays; an HSA can pay co-pays.',
   },
 ];
 ---
@@ -71,32 +71,32 @@ const faqs = [
           {
             title: 'Healthcare Trust Fund (HTF)',
             icon: '🏦',
-            body: 'A dedicated federal fund — the single payer for essential services. A board of trustees, an independent Chief Actuary, public reserve reporting, and a separately proposed constitutional amendment protect its integrity.',
+            body: 'A dedicated federal fund — the single payer for essential services. A board of trustees, a Chief Actuary who cannot be directed on certifications, public reserve reporting, and statutory limits on withholding or redirecting the fund protect its integrity. A constitutional amendment is proposed separately but is not part of the bill.',
           },
           {
             title: 'Medical Advisory Committee',
             icon: '🎲',
-            body: 'Two physicians per state, selected by lottery from licensed practitioners. Updates the essential benefit list biannually. Binding recommendations unless overridden by Congress.',
+            body: 'Two physicians per state, selected by lottery from licensed practitioners. Reviews the essential benefit list every two years and recommends changes. Advisory: the Secretary adopts changes by rule, and Congress can block rules that remove or restrict a benefit.',
           },
           {
             title: 'Progressive funding',
             icon: '📊',
-            body: 'Contributions on gross pay (W-2 and 1099 alike) with no income cap: workers pay 8% to 15% on marginal brackets above about 105% of the poverty line (nothing below), and employers pay 10.58% to 25.25%. Retirees pay on pension and retirement-account income. Existing Medicare/Medicaid funding is redirected.',
+            body: 'Contributions on gross pay (W-2 and 1099 alike) with no income cap: workers pay 8% to 15% on marginal brackets above about 105% of the poverty line (nothing below), and employers pay 10.58% to 25.25%. Retirees pay on pension and retirement-account income. Existing Medicare funding, and Medicaid funding in States that join, is redirected.',
           },
           {
             title: 'Anti-fraud & transparency',
             icon: '🔍',
-            body: 'AI-powered fraud detection, mandatory price transparency, and a National Health Portal with a free NHP Card. Administrative overhead capped at 7% by statute. Automatic corrective mechanisms.',
+            body: 'AI-powered fraud detection, mandatory price transparency, and a National Health Portal with a free NHP Card. The Trust Fund\'s own administrative costs are capped at 7% of its outlays, with a corrective plan required if exceeded.',
           },
           {
-            title: 'Provider stability',
+            title: 'Provider payment',
             icon: '🩺',
-            body: 'Medicare-level base rates indexed to Core CPI. 10% higher payment for rural-area services. E-prescribing is required, and the HTF pays pharmacies directly, with no pharmacy benefit manager in the middle for covered drugs. Simplified billing eliminates the administrative burden that consumes 20–30% of provider time today.',
+            body: 'Medicare-level base rates indexed to Core CPI. 10% higher payment for rural-area services. E-prescribing is required from Plan Year 3, and the HTF pays pharmacies directly, with no pharmacy benefit manager in the middle for covered drugs. Simpler billing is intended to reduce administrative work. Annual payment updates can be reduced if spending would exceed the Aggregate Outlay Cap.',
           },
           {
             title: 'Innovation fund',
             icon: '🔬',
-            body: '1% of HTF outlays dedicated to a Healthcare Innovation Fund. 2% surge fund for emergencies. Five-year GAO reviews with adaptive budgeting.',
+            body: '1% of the prior year\'s outlays for an Innovation Fund (cut first if spending would exceed the cap). A reserve equal to 2% of the prior year\'s outlays for declared emergencies. GAO reviews every five years.',
           },
         ].map(({ title, icon, body }) => (
           <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
@@ -112,28 +112,28 @@ const faqs = [
   <!-- International precedents -->
   <section class="py-16 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold text-ink mb-4">Built on what works</h2>
+      <h2 class="text-2xl font-bold text-ink mb-4">Where the ideas come from</h2>
       <p class="text-gray-600 mb-8 leading-relaxed">
-        No single country's system was copied. The AMERICA Act draws on proven mechanisms
-        from peer nations and domestic programs:
+        No single country's system was copied. The AMERICA Act borrows ideas
+        from other national systems and from U.S. programs:
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {[
           {
             source: 'France — ONDAM',
-            detail: 'Phased annual growth caps on total healthcare spending, with parliamentary approval required for adjustments. Used since 1996.',
+            detail: 'France sets a national health-spending target each year and its parliament votes on it (since 1996). The AMERICA Act instead lets the Secretary adjust caps within limits, subject to congressional disapproval.',
           },
           {
             source: 'Taiwan — National Health Insurance',
-            detail: 'Single-payer with free provider choice and income-based premiums. Launched in 1995; achieves universal coverage at ~6% of GDP.',
+            detail: 'Single-payer with free provider choice and income-based premiums. Launched in 1995.',
           },
           {
             source: 'Maryland All-Payer Model',
-            detail: 'Global hospital budgets that constrain total facility spending while preserving private ownership. Demonstrated cost control in a U.S. state.',
+            detail: 'Global hospital budgets that constrain total facility spending while preserving private ownership. It ran in one U.S. state under a federal Medicare waiver.',
           },
           {
             source: 'Canada — Provincial Budgets',
-            detail: 'Site-neutral payments and provincial spending envelopes constrain growth while maintaining universal access.',
+            detail: 'Provincial budgets cap hospital spending growth. The AMERICA Act pairs its spending caps with wait-time standards (Section 5(l)).',
           },
           {
             source: 'Medicare (U.S.)',
@@ -141,7 +141,7 @@ const faqs = [
           },
           {
             source: 'VA / TRICARE (U.S.)',
-            detail: 'Existing successful federal healthcare programs that continue operating under AMERICA Act, with coordination provisions.',
+            detail: 'Existing federal healthcare programs that keep operating under the AMERICA Act, with coordination provisions.',
           },
         ].map(({ source, detail }) => (
           <div class="flex items-start gap-3 bg-white rounded-lg p-4 shadow-sm border border-gray-100">
@@ -188,13 +188,13 @@ const faqs = [
     <div class="max-w-xl mx-auto">
       <h2 class="text-xl font-bold mb-3">Read the full legislative text</h2>
       <p class="text-mist text-sm mb-6">
-        All 18 sections, including funding, governance, transition provisions, and enforcement mechanisms.
+        All 25 sections, including funding, governance, transition provisions, and enforcement mechanisms.
       </p>
       <a
         href="/bill"
         class="inline-block bg-accent hover:bg-accent-dark text-white font-semibold px-8 py-3 rounded-lg transition-colors"
       >
-        Bill Text on GitHub ↗
+        Read the bill text
       </a>
     </div>
   </section>
