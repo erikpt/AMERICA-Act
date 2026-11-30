@@ -33,33 +33,33 @@ html = html.replace(
 
 <BaseLayout
   title="Full Bill Text"
-  description="Complete legislative text of the AMERICA Act of 2026 — American Medical and Essential Rights to Inclusive Care Act. All 20 sections."
+  description="Complete legislative text of the AMERICA Act of 2026 — American Medical and Essential Rights to Inclusive Care Act. All 25 sections."
 >
   <!-- Hero -->
-  <section class="bg-navy text-white py-14 px-4 print:hidden">
+  <section class="bg-navy text-paper py-16 px-4 print:hidden">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6">
       <div>
-        <div class="text-teal text-xs font-bold uppercase tracking-widest mb-3">Full Legislative Text</div>
-        <h1 class="text-3xl sm:text-4xl font-bold mb-2">AMERICA Act of 2026</h1>
-        <p class="text-blue-200 mb-4">American Medical and Essential Rights to Inclusive Care Act</p>
-        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-blue-300">
+        <div class="text-gold-soft text-xs font-bold uppercase tracking-widest mb-3">Full Legislative Text</div>
+        <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-3">AMERICA Act of 2026</h1>
+        <p class="text-mist mb-4">American Medical and Essential Rights to Inclusive Care Act</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist">
           <span>Sections 1–{tocItems.length}</span>
           <span class="opacity-50">·</span>
-          <span>Integrated Draft v3</span>
+          <span>Review Draft (post-review revisions)</span>
           <span class="opacity-50">·</span>
-          <span>Core CPI · Four-Pillar Financing</span>
+          <span>Core CPI · Contribution-Based Financing</span>
         </div>
       </div>
       <div class="flex gap-3 flex-shrink-0">
         <a
           href="/about"
-          class="text-sm text-blue-200 hover:text-white border border-blue-400 hover:border-white px-4 py-2 rounded transition-colors"
+          class="text-sm text-mist hover:text-white border border-mist/50 hover:border-white px-4 py-2 rounded transition-colors"
         >
           Plain-language summary
         </a>
         <button
           onclick="window.print()"
-          class="text-sm text-white bg-teal hover:bg-teal/80 px-4 py-2 rounded transition-colors"
+          class="text-sm text-white bg-accent hover:bg-accent-dark px-4 py-2 rounded transition-colors"
         >
           Print / PDF
         </button>
@@ -68,12 +68,12 @@ html = html.replace(
   </section>
 
   <!-- Note for casual readers -->
-  <div class="bg-teal/5 border-b border-teal/20 px-4 py-3 print:hidden">
+  <div class="bg-accent/5 border-b border-accent/20 px-4 py-3 print:hidden">
     <p class="max-w-5xl mx-auto text-sm text-gray-600">
-      <strong class="text-navy">Looking for the highlights?</strong>
-      The <a href="/coverage" class="text-teal underline">What's Covered</a>,
-      <a href="/costs" class="text-teal underline">What You Pay</a>, and
-      <a href="/about" class="text-teal underline">About the Act</a> pages have plain-language summaries.
+      <strong class="text-ink">Looking for the highlights?</strong>
+      The <a href="/coverage" class="text-accent underline">What's Covered</a>,
+      <a href="/costs" class="text-accent underline">What You Pay</a>, and
+      <a href="/about" class="text-accent underline">About the Act</a> pages have plain-language summaries.
       This page is the full legal text.
     </p>
   </div>
@@ -85,9 +85,9 @@ html = html.replace(
       <!-- TOC: mobile collapsible -->
       <aside class="print:hidden mb-8 lg:mb-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
         <details class="lg:hidden border border-gray-200 rounded-lg overflow-hidden">
-          <summary class="flex items-center justify-between px-4 py-3 bg-gray-50 cursor-pointer font-semibold text-navy text-sm list-none">
+          <summary class="flex items-center justify-between px-4 py-3 bg-gray-50 cursor-pointer font-semibold text-ink text-sm list-none">
             <span>Jump to section</span>
-            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
@@ -95,9 +95,9 @@ html = html.replace(
             {tocItems.map(({ num, name, anchor }) => (
               <a
                 href={`#${anchor}`}
-                class="flex gap-2.5 py-1.5 text-sm text-gray-600 hover:text-navy transition-colors"
+                class="flex gap-2.5 py-1.5 text-sm text-gray-600 hover:text-ink transition-colors"
               >
-                <span class="text-teal font-mono font-semibold text-xs mt-0.5 flex-shrink-0">§{num}</span>
+                <span class="text-accent font-mono font-semibold text-xs mt-0.5 flex-shrink-0">§{num}</span>
                 <span class="capitalize">{name.toLowerCase()}</span>
               </a>
             ))}
@@ -106,14 +106,14 @@ html = html.replace(
 
         <!-- TOC: desktop always visible -->
         <div class="hidden lg:block">
-          <div class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4 px-2">Sections</div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4 px-2">Sections</div>
           <nav class="space-y-0.5">
             {tocItems.map(({ num, name, anchor }) => (
               <a
                 href={`#${anchor}`}
-                class="flex gap-2.5 px-2 py-1.5 rounded text-sm text-gray-600 hover:text-navy hover:bg-gray-50 transition-colors group"
+                class="flex gap-2.5 px-2 py-1.5 rounded text-sm text-gray-600 hover:text-ink hover:bg-gray-50 transition-colors group"
               >
-                <span class="text-teal font-mono font-semibold text-xs mt-0.5 flex-shrink-0 w-5">§{num}</span>
+                <span class="text-accent font-mono font-semibold text-xs mt-0.5 flex-shrink-0 w-5">§{num}</span>
                 <span class="capitalize text-xs leading-relaxed">{name.toLowerCase()}</span>
               </a>
             ))}
@@ -126,7 +126,7 @@ html = html.replace(
         class="prose prose-base lg:prose-lg max-w-none
                print:prose-sm print:max-w-none
                [&_h1]:text-2xl [&_h1]:mb-1
-               [&_h2]:text-xl [&_h2]:mt-10 [&_h2]:border-b-2 [&_h2]:border-teal/30 [&_h2]:pb-2
+               [&_h2]:text-xl [&_h2]:mt-10 [&_h2]:border-b-2 [&_h2]:border-accent/30 [&_h2]:pb-2
                [&_h3]:text-lg [&_h3]:mt-8 [&_h3]:pt-4 [&_h3]:border-t [&_h3]:border-gray-100
                [&_h4]:text-base [&_h4]:font-semibold [&_h4]:mt-4
                [&_hr]:border-gray-200 [&_hr]:my-8
@@ -141,7 +141,7 @@ html = html.replace(
   <div class="fixed bottom-6 right-6 print:hidden">
     <a
       href="#"
-      class="flex items-center gap-1.5 bg-navy text-white text-xs font-medium px-3 py-2 rounded-full shadow-lg hover:bg-navy-light transition-colors"
+      class="flex items-center gap-1.5 bg-navy text-white text-xs font-medium px-3 py-2 rounded-full shadow-lg hover:bg-accent transition-colors"
     >
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>

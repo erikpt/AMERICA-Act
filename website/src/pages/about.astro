@@ -8,7 +8,7 @@ const faqs = [
   },
   {
     q: 'What happens to my current insurance?',
-    a: 'The program phases in over five years. Your current coverage continues during the transition. Private insurance for essential care winds down gradually — no one loses coverage overnight. Supplemental insurance for non-essential services continues indefinitely.',
+    a: 'The program phases in over about six years (Plan Years 1–6; no coverage changes in Year 1). Your current coverage continues during the transition. Private insurance for essential care winds down gradually — no one loses coverage overnight. Supplemental insurance for non-essential services continues indefinitely.',
   },
   {
     q: 'What if I\'m in the middle of cancer treatment or a pregnancy?',
@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'What about small businesses? We currently pay for employee insurance.',
-    a: 'Employers contribute what they were already spending on premiums — through a payroll-based Employer MOE (Maintenance of Effort). The phase-in starts at 5% of payroll in Year 2, reaching 7.5% by Year 4. Many small businesses currently spend more than 7.5% of payroll on premiums, so this is a cost reduction for them.',
+    a: 'Employers pay a contribution on gross pay (10.58% of the first $200,000 per employee, higher marginal rates above that). During the transition, an employer that sponsored health benefits owes the greater of that contribution or a declining share of what it spent on health benefits before the Act (100%, 90%, 75%, 50%, 25%, then 0% over Plan Years 2–7). Whether this lowers or raises a given small business\'s costs depends on what it spends on premiums today; the bill does not guarantee a cost reduction.',
   },
   {
     q: 'Is this socialism? Government takeover?',
@@ -24,11 +24,11 @@ const faqs = [
   },
   {
     q: 'What if the government raids the fund for other purposes?',
-    a: 'The bill includes strict anti-raiding safeguards, including a proposed constitutional amendment to protect the HTF balance from executive or legislative diversion. Unilateral executive changes are barred; any attempt triggers automatic federal court injunctive relief.',
+    a: 'The bill makes the Healthcare Trust Fund a dedicated fund with its own trustees, an independent Chief Actuary and public reporting, and it exempts the fund from sequestration. A constitutional amendment to protect the balance is proposed separately (see Companion_Joint_Resolution.md); no provision of the bill depends on it.',
   },
   {
     q: 'Will doctors get paid less?',
-    a: 'Provider payments are set at Medicare-level base rates indexed to the Medical Consumer Price Index (CPI-M) — not frozen at fixed dollar amounts. Rural providers receive a 10% bonus. The simplified billing system reduces administrative overhead, which many providers say currently consumes 20–30% of their time.',
+    a: 'Provider payments are set at Medicare-level base rates indexed annually to Core CPI, not frozen at fixed dollar amounts, with the transition to Medicare-level rates phased over Plan Years 2 through 6. Services furnished in rural areas are paid 10% more. The simplified billing system reduces administrative overhead, which many providers say currently consumes 20–30% of their time.',
   },
   {
     q: 'Who decides what\'s covered?',
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'What about the national debt?',
-    a: 'Independent projections show the program is financially positive from Year 1, with a 10-year cumulative HTF surplus of ~$5.1 trillion. Administrative simplification alone saves an estimated $430B/year once fully phased in. The program also improves federal fiscal balance by eliminating the current government\'s healthcare subsidy patchwork.',
+    a: 'The author\'s model (built from public data, not an official or independent score) shows the fund running a small deficit in 2026 (about $26B), turning positive in 2027 (thin in 2029 and 2030), and ending the first ten years about $1.4 trillion ahead in the central case. That result depends on assumptions: it relies on an enforced cap on total spending that would cut provider payment updates starting around 2030, and it ranges from roughly -$17 trillion to +$14 trillion under adverse and favorable assumptions. The bill includes automatic rate adjusters and a reserve floor if results fall short. See the financial overview for the full model and its limits.',
   },
   {
     q: 'Can I still buy private insurance?',
@@ -51,10 +51,10 @@ const faqs = [
 >
 
   <!-- Header -->
-  <section class="bg-navy text-white py-16 px-4">
+  <section class="bg-navy text-paper py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl font-bold mb-4">About the Act</h1>
-      <p class="text-blue-200 text-lg max-w-2xl leading-relaxed">
+      <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-5">About the Act</h1>
+      <p class="text-mist text-lg max-w-2xl leading-relaxed">
         The AMERICA Act of 2026 establishes a hybrid single-payer model.
         The Healthcare Trust Fund becomes the primary payer for essential services.
         Supplemental private insurance and HSAs continue for non-essential care.
@@ -65,13 +65,13 @@ const faqs = [
   <!-- Key pillars -->
   <section class="py-16 px-4">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-2xl font-bold text-navy mb-10 text-center">How it's structured</h2>
+      <h2 class="text-2xl font-bold text-ink mb-10 text-center">How it's structured</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
           {
             title: 'Healthcare Trust Fund (HTF)',
             icon: '🏦',
-            body: 'A dedicated federal fund — the single payer for essential services. Strict anti-raiding provisions, monthly reserve reporting, and a constitutional amendment protect its integrity.',
+            body: 'A dedicated federal fund — the single payer for essential services. A board of trustees, an independent Chief Actuary, public reserve reporting, and a separately proposed constitutional amendment protect its integrity.',
           },
           {
             title: 'Medical Advisory Committee',
@@ -81,17 +81,17 @@ const faqs = [
           {
             title: 'Progressive funding',
             icon: '📊',
-            body: 'Payroll contributions with no income cap. Workers below the poverty line pay nothing. Employers contribute what they already spend on premiums. Existing Medicare/Medicaid funding redirected.',
+            body: 'Contributions on gross pay (W-2 and 1099 alike) with no income cap: workers pay 8% to 15% on marginal brackets above about 105% of the poverty line (nothing below), and employers pay 10.58% to 25.25%. Retirees pay on pension and retirement-account income. Existing Medicare/Medicaid funding is redirected.',
           },
           {
             title: 'Anti-fraud & transparency',
             icon: '🔍',
-            body: 'AI-powered fraud detection, mandatory price transparency, and a National Health Portal. Administrative overhead capped at 7% by statute. Automatic corrective mechanisms.',
+            body: 'AI-powered fraud detection, mandatory price transparency, and a National Health Portal with a free NHP Card. Administrative overhead capped at 7% by statute. Automatic corrective mechanisms.',
           },
           {
             title: 'Provider stability',
             icon: '🩺',
-            body: 'Medicare-level base rates indexed to CPI-M. 10% rural bonus. Simplified billing eliminates the administrative burden that consumes 20–30% of provider time today.',
+            body: 'Medicare-level base rates indexed to Core CPI. 10% higher payment for rural-area services. E-prescribing is required, and the HTF pays pharmacies directly, with no pharmacy benefit manager in the middle for covered drugs. Simplified billing eliminates the administrative burden that consumes 20–30% of provider time today.',
           },
           {
             title: 'Innovation fund',
@@ -101,7 +101,7 @@ const faqs = [
         ].map(({ title, icon, body }) => (
           <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
             <div class="text-2xl mb-3">{icon}</div>
-            <h3 class="font-semibold text-navy mb-2">{title}</h3>
+            <h3 class="font-semibold text-ink mb-2">{title}</h3>
             <p class="text-sm text-gray-600 leading-relaxed">{body}</p>
           </div>
         ))}
@@ -112,7 +112,7 @@ const faqs = [
   <!-- International precedents -->
   <section class="py-16 px-4 bg-gray-50">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold text-navy mb-4">Built on what works</h2>
+      <h2 class="text-2xl font-bold text-ink mb-4">Built on what works</h2>
       <p class="text-gray-600 mb-8 leading-relaxed">
         No single country's system was copied. The AMERICA Act draws on proven mechanisms
         from peer nations and domestic programs:
@@ -145,9 +145,9 @@ const faqs = [
           },
         ].map(({ source, detail }) => (
           <div class="flex items-start gap-3 bg-white rounded-lg p-4 shadow-sm border border-gray-100">
-            <div class="w-2 h-2 rounded-full bg-teal mt-2 flex-shrink-0"></div>
+            <div class="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0"></div>
             <div>
-              <div class="font-semibold text-navy text-sm">{source}</div>
+              <div class="font-semibold text-ink text-sm">{source}</div>
               <div class="text-sm text-gray-600 mt-1">{detail}</div>
             </div>
           </div>
@@ -159,14 +159,14 @@ const faqs = [
   <!-- FAQ -->
   <section class="py-16 px-4">
     <div class="max-w-3xl mx-auto">
-      <h2 class="text-2xl font-bold text-navy mb-8">Frequently asked questions</h2>
+      <h2 class="text-2xl font-bold text-ink mb-8">Frequently asked questions</h2>
       <div class="space-y-3">
         {faqs.map(({ q, a }) => (
           <details class="group border border-gray-200 rounded-lg overflow-hidden">
             <summary class="flex items-center justify-between px-5 py-4 cursor-pointer list-none font-semibold text-gray-800 hover:bg-gray-50 transition-colors">
               <span>{q}</span>
               <svg
-                class="w-5 h-5 text-gray-400 flex-shrink-0 ml-4 transition-transform group-open:rotate-180"
+                class="w-5 h-5 text-gray-500 flex-shrink-0 ml-4 transition-transform group-open:rotate-180"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -187,12 +187,12 @@ const faqs = [
   <section class="py-12 px-4 bg-navy text-white text-center">
     <div class="max-w-xl mx-auto">
       <h2 class="text-xl font-bold mb-3">Read the full legislative text</h2>
-      <p class="text-blue-200 text-sm mb-6">
+      <p class="text-mist text-sm mb-6">
         All 18 sections, including funding, governance, transition provisions, and enforcement mechanisms.
       </p>
       <a
         href="/bill"
-        class="inline-block bg-teal hover:bg-teal/90 text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+        class="inline-block bg-accent hover:bg-accent-dark text-white font-semibold px-8 py-3 rounded-lg transition-colors"
       >
         Bill Text on GitHub ↗
       </a>

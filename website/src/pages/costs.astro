@@ -7,28 +7,28 @@ import SurplusChart from '../components/SurplusChart.astro';
 
 <BaseLayout
   title="What You Pay"
-  description="Co-pays are income-based with a hard 5% of AGI annual cap. See how the program is funded and its 10-year fiscal trajectory."
+  description="Co-pays are income-based with a hard annual cap of 5% of your Co-Pay Income. See how the program is funded and its modeled 10-year fiscal trajectory."
 >
 
   <!-- Header -->
-  <section class="bg-navy text-white py-16 px-4">
+  <section class="bg-navy text-paper py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl font-bold mb-4">What you pay</h1>
-      <p class="text-blue-200 text-lg max-w-2xl leading-relaxed">
+      <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-5">What you pay</h1>
+      <p class="text-mist text-lg max-w-2xl leading-relaxed">
         Co-pays scale with your income — not a flat fee that hits lower-income families hardest.
         And there's a hard annual cap. No matter how much care you need in a year,
-        you will never pay more than 5% of your adjusted gross income.
+        you will never pay more than 5% of your Co-Pay Income (generally your prior-year income).
       </p>
     </div>
   </section>
 
   <!-- Always $0 callout -->
-  <section class="py-8 px-4 bg-teal/5 border-b border-teal/20">
+  <section class="py-8 px-4 bg-accent/5 border-b border-accent/20">
     <div class="max-w-5xl mx-auto">
-      <p class="text-sm font-semibold text-teal mb-2 uppercase tracking-wide">Always $0 — no co-pay, no exceptions</p>
+      <p class="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">Always $0 — no co-pay, no exceptions</p>
       <div class="flex flex-wrap gap-3">
-        {['Preventive care & screenings', 'Vaccinations', 'Children\'s wellness visits', 'Telemedicine (mirrors in-person rate)'].map(item => (
-          <span class="bg-white border border-teal/30 text-navy text-sm px-3 py-1 rounded-full">{item}</span>
+        {['Preventive care & screenings', 'Vaccinations', 'Children\'s wellness visits', 'Chronic-condition protocol care (from Plan Year 3) ¶', 'Telemedicine (mirrors in-person rate)'].map(item => (
+          <span class="bg-white border border-accent/30 text-ink text-sm px-3 py-1 rounded-full">{item}</span>
         ))}
       </div>
     </div>
@@ -37,14 +37,14 @@ import SurplusChart from '../components/SurplusChart.astro';
   <!-- Full co-pay table -->
   <section id="full-copay-schedule" class="py-16 px-4">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-2xl font-bold text-navy mb-2">Full co-pay schedule</h2>
-      <p class="text-gray-500 text-sm mb-6">Based on your adjusted gross income (AGI). All amounts per visit or fill unless noted.</p>
+      <h2 class="text-2xl font-bold text-ink mb-2">Full co-pay schedule</h2>
+      <p class="text-gray-500 text-sm mb-6">Based on your household's Co-Pay Income (the greatest of prior-year AGI, prior-year gross pay, or the poverty line). Thresholds shown are for single filers; joint filers' thresholds are double. All amounts per visit or fill unless noted.</p>
 
       <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
         <table class="w-full text-sm border-collapse">
           <thead>
             <tr class="bg-navy text-white text-xs uppercase tracking-wide text-left">
-              <th class="px-4 py-3 font-semibold min-w-[140px]">Income (AGI)</th>
+              <th class="px-4 py-3 font-semibold min-w-[140px]">Co-Pay Income</th>
               <th class="px-3 py-3 font-semibold">Primary care</th>
               <th class="px-3 py-3 font-semibold">Specialist</th>
               <th class="px-3 py-3 font-semibold">Mental health</th>
@@ -59,22 +59,22 @@ import SurplusChart from '../components/SurplusChart.astro';
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
-            <tr class="bg-teal/5">
-              <td class="px-4 py-3 font-semibold text-navy">Under $75k<br/><span class="text-xs font-normal text-gray-500">or $150k household</span></td>
-              <td class="px-3 py-3 text-teal font-bold">$0</td>
+            <tr class="bg-accent/5">
+              <td class="px-4 py-3 font-semibold text-ink">Up to $75k<br/><span class="text-xs font-normal text-gray-500">or $150k joint</span></td>
+              <td class="px-3 py-3 text-accent font-bold">$0</td>
               <td class="px-3 py-3">$25</td>
               <td class="px-3 py-3">$25</td>
               <td class="px-3 py-3">$50</td>
               <td class="px-3 py-3">$50</td>
               <td class="px-3 py-3">$25</td>
               <td class="px-3 py-3">$25</td>
-              <td class="px-3 py-3 text-teal font-bold">$0</td>
+              <td class="px-3 py-3 text-accent font-bold">$0</td>
               <td class="px-3 py-3">$10</td>
               <td class="px-3 py-3">$25</td>
               <td class="px-3 py-3">$50</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-navy">$75k – $200k</td>
+              <td class="px-4 py-3 font-semibold text-ink">$75k – $200k</td>
               <td class="px-3 py-3">$20</td>
               <td class="px-3 py-3">$50</td>
               <td class="px-3 py-3">$50</td>
@@ -88,7 +88,7 @@ import SurplusChart from '../components/SurplusChart.astro';
               <td class="px-3 py-3">$100</td>
             </tr>
             <tr class="bg-gray-50">
-              <td class="px-4 py-3 font-semibold text-navy">$200k – $500k</td>
+              <td class="px-4 py-3 font-semibold text-ink">$200k – $500k</td>
               <td class="px-3 py-3">$40</td>
               <td class="px-3 py-3">$100</td>
               <td class="px-3 py-3">$100</td>
@@ -102,7 +102,7 @@ import SurplusChart from '../components/SurplusChart.astro';
               <td class="px-3 py-3">$200</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-navy">Over $500k</td>
+              <td class="px-4 py-3 font-semibold text-ink">Over $500k</td>
               <td class="px-3 py-3">$60</td>
               <td class="px-3 py-3">$150</td>
               <td class="px-3 py-3">$150</td>
@@ -121,17 +121,18 @@ import SurplusChart from '../components/SurplusChart.astro';
 
       <!-- Footnotes -->
       <div class="mt-4 space-y-1 text-xs text-gray-500">
-        <p>† Hospital inpatient co-pay is per day, capped at $500/year for the two lower tiers (doubled/tripled proportionally for higher tiers).</p>
-        <p>‡ Rx co-pay is the scheduled amount <em>or</em> the actual drug price, whichever is lower. Labs are $0 for the under-$75k tier (not listed as an exception under Section 4(d)(1)).</p>
+        <p>† Hospital inpatient co-pay is per day, capped at $500/year for the two lower tiers (the cap is doubled and tripled with the co-pays in the two higher tiers).</p>
+        <p>‡ Rx co-pay is the scheduled amount <em>or</em> the actual drug price, whichever is lower. Labs are $0 for the lowest tier (not listed as an exception under Section 4(d)(1)).</p>
         <p>§ Lenses co-pay applies to basic prescription lenses, bifocals, and trifocals. Medically necessary lenses are covered at $0.</p>
+        <p>¶ From Plan Year 3, protocol care for a short list of chronic conditions (up to 10, recommended by the Medical Advisory Committee) carries no co-pay.</p>
       </div>
 
       <!-- OOP cap callout -->
       <div class="mt-6 bg-navy text-white rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <div class="text-4xl font-bold text-teal flex-shrink-0">5%</div>
+        <div class="font-serif text-5xl font-bold text-gold-soft flex-shrink-0">5%</div>
         <div>
-          <p class="font-semibold mb-1">Annual out-of-pocket cap: 5% of your AGI</p>
-          <p class="text-blue-200 text-sm">Once you hit this limit, all further co-pays are automatically refunded through the National Health Portal. Every dollar above the cap comes back to you — no claims to file, no appeal required. (§ 4(d)(5))</p>
+          <p class="font-semibold mb-1">Annual out-of-pocket cap: 5% of your Co-Pay Income</p>
+          <p class="text-mist text-sm">Once you hit this limit, all further co-pays are automatically refunded through the National Health Portal. Every dollar above the cap comes back to you — no claims to file, no appeal required. (§ 4(d)(5))</p>
         </div>
       </div>
     </div>
@@ -141,52 +142,52 @@ import SurplusChart from '../components/SurplusChart.astro';
   <section class="py-8 px-4 bg-gray-50">
     <div class="max-w-3xl mx-auto">
       <CoPayChart />
-      <p class="text-xs text-gray-400 mt-3 text-center">Co-pay per visit by income tier and service type. Preventive care excluded (always $0).</p>
+      <p class="text-xs text-gray-500 mt-3 text-center">Co-pay per visit by income tier and service type. Preventive care excluded (always $0).</p>
     </div>
   </section>
 
   <!-- How it's funded -->
   <section class="py-16 px-4 bg-gray-50">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-2xl font-bold text-navy mb-3">How it's paid for</h2>
+      <h2 class="text-2xl font-bold text-ink mb-3">How it's paid for</h2>
       <p class="text-gray-600 mb-10 max-w-2xl leading-relaxed">
         The U.S. already spends more on healthcare per person than any country on Earth —
         including countries that cover everyone. Most of that money currently passes through
         insurance companies, billing departments, and administrative overhead. This act
-        redirects existing spending and adds a new payroll contribution shared by workers and employers.
+        redirects existing spending and adds a new contribution on gross pay shared by workers and employers.
       </p>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
           <FundingChart />
-          <p class="text-xs text-gray-400 mt-3 text-center">Year 1 HTF inflows (~$5.45 trillion total). Employer MOE phases to 7.5% by Year 4.</p>
+          <p class="text-xs text-gray-500 mt-3 text-center">Modeled 2026 inflows (about $5.4 trillion total; 2026 is the first full-scope year). Employer transition floor ends after Plan Year 6.</p>
         </div>
 
         <div class="space-y-4">
           {[
             {
-              label: 'AMERICA Act Payroll',
-              amount: '~$3.0T',
+              label: 'Contributions',
+              amount: '~$2.6T',
               color: 'bg-navy',
-              detail: 'Progressive payroll contributions from workers and employers, no income cap. Workers below the poverty line pay nothing.',
-            },
-            {
-              label: 'Medicaid Realignment',
-              amount: '~$950B',
-              color: 'bg-teal',
-              detail: 'Federal and state Medicaid funds redirected to the HTF under Maintenance of Effort provisions.',
+              detail: 'Contributions on gross pay from employers (10.58% to 25.25%) and workers (8% to 15%), plus self-employed and retiree contributions. No income cap. Workers below about 105% of the poverty line pay nothing.',
             },
             {
               label: 'Medicare Realignment',
-              amount: '~$750B',
-              color: 'bg-navy-light',
-              detail: 'Medicare Parts B and D general revenues, plus HI Trust Fund opening reserves (~$225B).',
+              amount: '~$1.3T',
+              color: 'bg-accent',
+              detail: 'Medicare HI payroll tax and Parts B/D general revenue redirected to the HTF, plus beneficiary premiums that phase out to zero by Plan Year 6.',
             },
             {
-              label: 'Employer MOE',
-              amount: '~$665B',
+              label: 'Medicaid & CHIP Realignment',
+              amount: '~$1.1T',
+              color: 'bg-steel',
+              detail: 'Federal and State Medicaid and CHIP funds redirected to the HTF through State Participation Compacts.',
+            },
+            {
+              label: 'Employer transition floor',
+              amount: '~$184B',
               color: 'bg-gold',
-              detail: 'Employers contribute what they were already spending on premiums. Phases to 7.5% of payroll by Year 4.',
+              detail: 'During Plan Years 2–6, an employer owes the greater of its contribution or a declining share (100%, 90%, 75%, 50%, 25%, then 0% from Plan Year 7) of its prior health spending. Provisional; counted at about $184B in 2026 and about $0.4B in 2030.',
             },
           ].map(({ label, amount, color, detail }) => (
             <div class="flex items-start gap-4">
@@ -194,7 +195,7 @@ import SurplusChart from '../components/SurplusChart.astro';
               <div>
                 <div class="flex items-baseline gap-2">
                   <span class="font-semibold text-gray-800">{label}</span>
-                  <span class="text-sm font-bold text-navy">{amount}/yr</span>
+                  <span class="text-sm font-bold text-ink">{amount}/yr</span>
                 </div>
                 <p class="text-sm text-gray-500 mt-0.5">{detail}</p>
               </div>
@@ -208,30 +209,28 @@ import SurplusChart from '../components/SurplusChart.astro';
   <!-- 10-year surplus trajectory -->
   <section class="py-16 px-4">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-2xl font-bold text-navy mb-3">10-year fiscal trajectory</h2>
+      <h2 class="text-2xl font-bold text-ink mb-3">10-year fiscal trajectory</h2>
       <p class="text-gray-600 mb-10 max-w-2xl leading-relaxed">
-        The program launches with a lean but positive Year 1 operating surplus (~$62B),
-        supported by the HI Trust Fund opening transfer (~$225B in reserves).
-        As employer contributions phase to full rate, administrative savings materialize,
-        and the growth cap steps down, annual surpluses grow to nearly $900B by 2035 —
-        with a 10-year cumulative HTF surplus of ~$5.1 trillion.
+        In the author's central-case model, the fund runs a small operating deficit in 2026
+        (about $26B), covered by opening reserves and a one-time $20B startup appropriation.
+        It turns positive in 2027, runs thin in 2029 and 2030 (about +$12B and +$4B), and reaches about $497B a year by 2035, a cumulative balance of about
+        $1.4 trillion over ten years. This is a modeled estimate from public data, not an official score.
       </p>
 
       <SurplusChart />
-      <p class="text-xs text-gray-400 mt-3 text-center">
-        Annual HTF operating surplus 2026–2035. Based on phased cost-control assumptions (Core CPI + 2.5pp → 0.5pp).
-        Employee payroll rate 7%. Full methodology in the <a href="https://github.com/erikpt/AMERICA-Act/blob/main/Financial%20Modeling/Staff%20Budget%20Scoring/AMERICA_Act_Staff_Budget_Scoring_2026_2035.md" class="text-teal underline" target="_blank" rel="noopener">staff budget scoring document</a>.
+      <p class="text-xs text-gray-500 mt-3 text-center">
+        Modeled annual HTF operating balance 2026–2035, central case (2026 = Plan Year 2). The result depends on an enforced spending cap that cuts provider payment updates by about $34B in 2030, rising to about $830B in 2035; without it the ten-year result is about -$0.9 trillion. Under adverse and favorable assumptions the ten-year result ranges from roughly -$17 trillion to +$14 trillion. Reserves run about 0.55 to 0.73 months of outlays through 2030, above the bill's phased floor but below a flat one-month standard. Methodology and sources: the <a href="https://github.com/erikpt/AMERICA-Act/tree/main/Review" class="text-accent underline" target="_blank" rel="noopener">financial model workbooks and review</a>.
       </p>
 
       <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: 'Year 1 surplus', value: '$62B' },
-          { label: 'Year 3 surplus', value: '$405B' },
-          { label: 'Year 5 surplus', value: '$477B' },
-          { label: '10-year cumulative', value: '$5.1T' },
+          { label: '2026 modeled balance', value: '-$26B' },
+          { label: '2028 modeled balance', value: '+$56B' },
+          { label: '2030 modeled balance', value: '+$4B' },
+          { label: '10-year cumulative', value: '+$1.4T' },
         ].map(({ label, value }) => (
-          <div class="bg-teal/5 border border-teal/20 rounded-lg p-4 text-center">
-            <div class="text-2xl font-bold text-teal">{value}</div>
+          <div class="bg-accent/5 border border-accent/20 rounded-lg p-4 text-center">
+            <div class={`font-serif text-3xl font-bold ${value.startsWith('-') ? 'text-brick' : 'text-accent'}`}>{value}</div>
             <div class="text-xs text-gray-500 mt-1">{label}</div>
           </div>
         ))}
@@ -243,19 +242,20 @@ import SurplusChart from '../components/SurplusChart.astro';
   <section class="py-16 px-4 bg-navy text-white">
     <div class="max-w-4xl mx-auto text-center">
       <h2 class="text-2xl font-bold mb-4">Built-in guardrails against waste</h2>
-      <p class="text-blue-200 mb-8 max-w-xl mx-auto leading-relaxed">
+      <p class="text-mist mb-8 max-w-xl mx-auto leading-relaxed">
         Administrative overhead is capped by law at 7% of HTF expenditures.
         If costs exceed that, automatic corrective mechanisms trigger — no Congressional action required.
+        Spending targets for hospitals, primary care, long-term care, and drugs steer any required cuts first to the sector that overshoots, and large drug makers pay back a capped share of drug-spending overruns.
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {[
           { stat: '≤ 7%', label: 'Administrative overhead cap, enforced by statute' },
-          { stat: '$430B/yr', label: 'Projected annual savings from administrative simplification by Year 5' },
+          { stat: '0.4 → 1 month', label: 'Statutory reserve floor: 0.4 month in Plan Years 2–6, rising to one month by Plan Year 8' },
           { stat: '10-year', label: 'CBO reviews required; GAO oversight every 5 years' },
         ].map(({ stat, label }) => (
-          <div class="bg-navy-light/30 rounded-xl p-6">
-            <div class="text-3xl font-bold text-teal mb-2">{stat}</div>
-            <div class="text-sm text-blue-200">{label}</div>
+          <div class="bg-white/10 rounded-xl p-6">
+            <div class="font-serif text-4xl font-bold text-gold-soft mb-2">{stat}</div>
+            <div class="text-sm text-mist">{label}</div>
           </div>
         ))}
       </div>

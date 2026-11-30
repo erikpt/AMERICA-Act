@@ -42,7 +42,7 @@ const coverageItems = [
       'Generic and brand-name prescriptions',
       'No coverage gaps or donut holes',
       'National cost-plus pricing (cost + 15%)',
-      'Drug costs count toward your 5% AGI annual cap',
+      'Drug costs count toward your 5% annual co-pay cap',
       'Specialty drugs including biologics',
     ],
   },
@@ -94,17 +94,17 @@ const coverageItems = [
 
 <BaseLayout
   title="What's Covered"
-  description="Essential care includes primary care, mental health, dental, vision, prescriptions, maternity, and more — built in from day one."
+  description="Essential care includes primary care, mental health, dental, vision, prescriptions, maternity, and more — built into the core benefit."
 >
 
   <!-- Page header -->
-  <section class="bg-navy text-white py-16 px-4">
+  <section class="bg-navy text-paper py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl font-bold mb-4">What's covered</h1>
-      <p class="text-blue-200 text-lg max-w-2xl leading-relaxed">
+      <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-5">What's covered</h1>
+      <p class="text-mist text-lg max-w-2xl leading-relaxed">
         Essential care covers what you'd expect — and some things you might not have today.
-        Mental health, dental, vision, hearing, and prescription drugs are built in from day one —
-        not add-ons, not extras.
+        Mental health, dental, vision, hearing, and prescription drugs are part of the core benefit —
+        not add-ons, not extras. (Dental, hearing, and vision begin in Plan Year 3; long-term care in Plan Year 4.)
       </p>
     </div>
   </section>
@@ -116,12 +116,12 @@ const coverageItems = [
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="flex items-center gap-3 mb-4">
             <span class="text-2xl">{icon}</span>
-            <h2 class="text-lg font-semibold text-navy">{category}</h2>
+            <h2 class="text-lg font-semibold text-ink">{category}</h2>
           </div>
           <ul class="space-y-2">
             {services.map((service) => (
               <li class="flex items-start gap-2 text-sm text-gray-600">
-                <svg class="w-4 h-4 text-teal mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4 text-accent mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                 </svg>
                 {service}
@@ -137,7 +137,7 @@ const coverageItems = [
   <section class="py-16 px-4">
     <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
       <div>
-        <h2 class="text-2xl font-bold text-navy mb-4">What's not in the essential benefit</h2>
+        <h2 class="text-2xl font-bold text-ink mb-4">What's not in the essential benefit</h2>
         <p class="text-gray-600 mb-4 leading-relaxed">
           The HTF covers essential care. A few categories remain optional or supplemental:
         </p>
@@ -149,7 +149,7 @@ const coverageItems = [
             'Experimental treatments not yet MAC-approved',
           ].map((item) => (
             <li class="flex items-start gap-2">
-              <span class="text-gold font-bold mt-0.5">–</span>
+              <span class="text-steel font-bold mt-0.5">–</span>
               {item}
             </li>
           ))}
@@ -161,7 +161,7 @@ const coverageItems = [
       </div>
 
       <div>
-        <h2 class="text-2xl font-bold text-navy mb-4">What stays unchanged</h2>
+        <h2 class="text-2xl font-bold text-ink mb-4">What stays unchanged</h2>
         <ul class="space-y-3 text-sm text-gray-600">
           {[
             { title: 'VA and TRICARE', body: 'Continue as-is. Eligible beneficiaries may choose to use AMERICA Act instead — nobody is forced to switch.' },
@@ -170,7 +170,7 @@ const coverageItems = [
             { title: 'Private supplemental plans', body: 'Insurers can offer plans covering extras, upgrades, and elective services.' },
           ].map(({ title, body }) => (
             <li class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-navy-light mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-4 h-4 text-steel mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
               </svg>
               <span><strong class="text-gray-800">{title}:</strong> {body}</span>
@@ -195,14 +195,14 @@ const coverageItems = [
           { right: 'Hardship waivers', detail: 'If co-pays would cause financial hardship, IRS-verified waivers are available.' },
         ].map(({ right, detail }) => (
           <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-full bg-teal flex items-center justify-center flex-shrink-0 mt-0.5">
+            <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5">
               <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
               </svg>
             </div>
             <div>
               <div class="font-semibold">{right}</div>
-              <div class="text-blue-200 text-sm mt-0.5">{detail}</div>
+              <div class="text-mist text-sm mt-0.5">{detail}</div>
             </div>
           </div>
         ))}

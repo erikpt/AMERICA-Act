@@ -1,6 +1,6 @@
 ---
 // Co-pay amounts per income tier for primary care, specialist, ER
-// Data from Bill Section 4(d) co-pay schedule
+// Data from Bill Section 4(d) co-pay schedule. Thresholds shown are for a single tax unit (joint: $150k / $400k / $1M).
 ---
 
 <div class="relative" style="height: 360px;">
@@ -10,35 +10,37 @@
 <script>
   import Chart from 'chart.js/auto';
 
+  // Series colors come from the palette tokens in BaseLayout's :root (mirrors tailwind.config.mjs).
+  const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const canvas = document.getElementById('copay-chart') as HTMLCanvasElement;
 
   new Chart(canvas, {
     type: 'bar',
     data: {
-      labels: ['Under $75k', '$75k – $200k', '$200k – $500k', 'Over $500k'],
+      labels: ['Up to $75k','$75k – $200k', '$200k – $500k', 'Over $500k'],
       datasets: [
         {
           label: 'Primary Care',
           data: [0, 20, 40, 60],
-          backgroundColor: '#2A9D8F',
+          backgroundColor: css('--accent'),
           borderRadius: 4,
         },
         {
           label: 'Specialist',
           data: [25, 50, 100, 150],
-          backgroundColor: '#1B3A6B',
+          backgroundColor: css('--steel'),
           borderRadius: 4,
         },
         {
           label: 'Emergency Room',
           data: [50, 100, 200, 300],
-          backgroundColor: '#E9C46A',
+          backgroundColor: css('--gold'),
           borderRadius: 4,
         },
         {
           label: 'Prescription',
           data: [10, 20, 40, 60],
-          backgroundColor: '#6B7280',
+          backgroundColor: css('--slate'),
           borderRadius: 4,
         },
       ],
@@ -46,10 +48,11 @@
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : undefined,
       plugins: {
         legend: {
           position: 'bottom',
-          labels: { font: { family: 'Inter', size: 12 }, padding: 16 },
+          labels: { font: { family: 'Inter', size: 12 }, padding: 16, color: css('--ink') },
         },
         tooltip: {
           callbacks: {
@@ -63,7 +66,7 @@
           ticks: { font: { family: 'Inter', size: 12 } },
         },
         y: {
-          grid: { color: '#F3F4F6' },
+          grid: { color: css('--rule') },
           ticks: {
             font: { family: 'Inter', size: 12 },
             callback: (val) => `$${val}`,
@@ -72,7 +75,7 @@
             display: true,
             text: 'Co-pay per visit ($)',
             font: { family: 'Inter', size: 12 },
-            color: '#6B7280',
+            color: css('--muted'),
           },
         },
       },

@@ -14,14 +14,14 @@
         { icon: '🏛️', label: 'Medicare & Medicaid realignment' },
       ].map(({ icon, label }) => (
         <div class="flex lg:flex-row-reverse items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-navy-light/10 flex items-center justify-center text-xl flex-shrink-0">{icon}</div>
+          <div class="w-10 h-10 rounded-full bg-steel/10 flex items-center justify-center text-xl flex-shrink-0">{icon}</div>
           <span class="text-sm font-medium text-gray-700">{label}</span>
         </div>
       ))}
     </div>
 
     <!-- Arrows pointing right (desktop) / down (mobile) -->
-    <div class="flex lg:flex-col items-center gap-1 text-navy-light font-bold text-2xl">
+    <div class="flex lg:flex-col items-center gap-1 text-steel font-bold text-2xl">
       <span class="hidden lg:block rotate-0">→</span>
       <span class="hidden lg:block rotate-0">→</span>
       <span class="hidden lg:block rotate-0">→</span>
@@ -31,15 +31,15 @@
     <!-- Center: HTF -->
     <div class="flex flex-col items-center">
       <div
-        class="w-36 h-36 rounded-full bg-navy flex flex-col items-center justify-center text-white shadow-lg border-4 border-teal"
+        class="w-36 h-36 rounded-full bg-navy flex flex-col items-center justify-center text-white shadow-lg border-4 border-accent"
       >
         <span class="text-3xl font-bold">HTF</span>
-        <span class="text-xs text-blue-200 mt-1 text-center leading-tight px-2">Healthcare<br/>Trust Fund</span>
+        <span class="text-xs text-mist mt-1 text-center leading-tight px-2">Healthcare<br/>Trust Fund</span>
       </div>
     </div>
 
     <!-- Arrow pointing right (desktop) / down (mobile) -->
-    <div class="text-navy-light font-bold text-2xl">
+    <div class="text-steel font-bold text-2xl">
       <span class="hidden lg:block">→</span>
       <span class="lg:hidden">↓</span>
     </div>
@@ -52,7 +52,7 @@
         { icon: '💊', label: 'Pharmacies & drugs' },
       ].map(({ icon, label }) => (
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center text-xl flex-shrink-0">{icon}</div>
+          <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-xl flex-shrink-0">{icon}</div>
           <span class="text-sm font-medium text-gray-700">{label}</span>
         </div>
       ))}
@@ -63,7 +63,7 @@
   <!-- You: patient at the bottom -->
   <div class="mt-8 flex flex-col items-center gap-2 text-sm text-gray-500">
     <div class="flex items-center gap-2">
-      <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
       </svg>
       <span>You pay your income-based co-pay. The HTF covers the rest. No bills from the provider.</span>

@@ -11,7 +11,7 @@ const groups = [
         title: 'Plain-Language Summary',
         description: 'What the AMERICA Act means for you and your family — coverage, costs, rights, and what stays the same. No jargon.',
         cta: 'Read the guide',
-        accent: 'bg-teal',
+        accent: 'bg-accent',
       },
     ],
   },
@@ -22,7 +22,7 @@ const groups = [
         href: '/docs/one-pager',
         category: 'Policy Brief',
         title: 'Executive One-Pager',
-        description: 'Legislative staff briefing: four-pillar financing, fiscal snapshot, cost controls, and the 5-year transition plan.',
+        description: 'Legislative staff briefing: financing, modeled fiscal snapshot, cost controls, and the phased transition plan.',
         cta: 'Read the brief',
         accent: 'bg-navy',
       },
@@ -43,17 +43,17 @@ const groups = [
         href: '/docs/financials',
         category: 'Financial Summary',
         title: 'Financial Overview',
-        description: 'How the program pays for itself: the four pillars, what the U.S. saves on administrative waste, and the 10-year surplus trajectory.',
+        description: 'How the program is financed, the modeled 10-year balance, and the assumptions and uncertainties behind it.',
         cta: 'See the numbers',
-        accent: 'bg-navy-light',
+        accent: 'bg-steel',
       },
       {
         href: '/costs',
         category: 'Interactive',
         title: 'What You Pay',
-        description: 'Co-pay schedule by income tier, funding sources, and 10-year HTF surplus — with live charts.',
+        description: 'Co-pay schedule by income tier, funding sources, and the modeled 10-year HTF balance — with live charts.',
         cta: 'Explore the data',
-        accent: 'bg-teal',
+        accent: 'bg-accent',
       },
     ],
   },
@@ -64,9 +64,55 @@ const groups = [
         href: '/bill',
         category: 'Legislative Text',
         title: 'AMERICA Act — Full Bill Text',
-        description: 'All 20 sections of the legislative draft: coverage, financing, governance, enforcement, transition, and more. Searchable, printable.',
+        description: 'All 25 sections of the legislative draft: coverage, financing, governance, enforcement, transition, and more. Searchable, printable.',
         cta: 'Read the bill',
         accent: 'bg-navy',
+      },
+    ],
+  },
+  {
+    heading: 'Downloads',
+    id: 'downloads',
+    docs: [
+      {
+        href: '/downloads/AMERICA_Act_Bill_Text.pdf',
+        category: 'PDF',
+        title: 'Bill Text (PDF)',
+        description: 'The full review draft as a printable PDF, about 43 pages, with the generation date and commit on its first page.',
+        cta: 'Download the bill',
+        accent: 'bg-navy',
+      },
+      {
+        href: '/downloads/AMERICA_Act_Hill_Summary.pdf',
+        category: 'PDF',
+        title: 'Summary for Legislative Staff (PDF)',
+        description: 'Financing, cost controls, transition, and the modeled fiscal snapshot. Modeled estimates, not an official score.',
+        cta: 'Download the summary',
+        accent: 'bg-navy',
+      },
+      {
+        href: '/downloads/AMERICA_Act_HTF_Model.xlsx',
+        category: 'Excel',
+        title: 'Financial Model (Excel)',
+        description: 'The Healthcare Trust Fund model behind every figure on this site: scenarios, sensitivities and checks. About 2.2 MB.',
+        cta: 'Download the model',
+        accent: 'bg-accent',
+      },
+      {
+        href: '/downloads/AMERICA_Act_Sourced_Inputs.xlsx',
+        category: 'Excel',
+        title: 'Sourced Inputs (Excel)',
+        description: 'Each model input with its public source, and the inputs that are analyst assumptions, marked as such.',
+        cta: 'Download the inputs',
+        accent: 'bg-accent',
+      },
+      {
+        href: '/downloads/AMERICA_Act_Key_Files.zip',
+        category: 'Zip',
+        title: 'All Key Files (Zip)',
+        description: 'The bill, companion resolution, summaries, voter handout, and both Excel files in one download, with a README.',
+        cta: 'Download everything',
+        accent: 'bg-steel',
       },
     ],
   },
@@ -78,10 +124,10 @@ const groups = [
   description="All AMERICA Act documents — voter guides, policy briefs, financial summaries, and the full legislative text."
 >
   <!-- Hero -->
-  <section class="bg-navy text-white py-16 px-4">
+  <section class="bg-navy text-paper py-20 px-4">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl font-bold mb-4">Documents & Resources</h1>
-      <p class="text-blue-200 text-lg max-w-2xl leading-relaxed">
+      <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-5">Documents & Resources</h1>
+      <p class="text-mist text-lg max-w-2xl leading-relaxed">
         Everything from a plain-language voter guide to the full legislative text.
         Pick what's useful for you.
       </p>
@@ -91,9 +137,9 @@ const groups = [
   <!-- Document groups -->
   <section class="py-16 px-4">
     <div class="max-w-5xl mx-auto space-y-14">
-      {groups.map(({ heading, docs }) => (
-        <div>
-          <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-5">{heading}</h2>
+      {groups.map(({ heading, docs, id }) => (
+        <div id={id}>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-5">{heading}</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             {docs.map(({ href, category, title, description, cta, accent }) => (
               <a
@@ -103,9 +149,9 @@ const groups = [
                 <div class={`inline-block text-white text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full mb-4 self-start ${accent}`}>
                   {category}
                 </div>
-                <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-navy-light transition-colors">{title}</h3>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-accent-dark transition-colors">{title}</h3>
                 <p class="text-sm text-gray-600 leading-relaxed flex-1">{description}</p>
-                <div class="mt-5 text-teal text-sm font-semibold group-hover:underline">{cta} →</div>
+                <div class="mt-5 text-accent text-sm font-semibold group-hover:underline">{cta} →</div>
               </a>
             ))}
           </div>
@@ -118,14 +164,14 @@ const groups = [
   <section class="py-12 px-4 bg-gray-50 border-t border-gray-200">
     <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       <div>
-        <h2 class="text-lg font-bold text-navy mb-1">This is a living document</h2>
+        <h2 class="text-lg font-bold text-ink mb-1">This is a living document</h2>
         <p class="text-gray-600 text-sm">All source files are on GitHub. Propose changes, flag errors, or add supporting research.</p>
       </div>
       <a
         href="https://github.com/erikpt/AMERICA-Act"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex-shrink-0 bg-navy text-white font-semibold px-6 py-3 rounded-lg hover:bg-navy-light transition-colors text-sm"
+        class="flex-shrink-0 bg-navy text-white font-semibold px-6 py-3 rounded-lg hover:bg-accent transition-colors text-sm"
       >
         View on GitHub ↗
       </a>

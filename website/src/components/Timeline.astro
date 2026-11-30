@@ -1,25 +1,26 @@
 ---
+// Follows Bill Section 7(a) and Section 4(f). No contributions or coverage changes in Plan Year 1.
 const steps = [
   {
     year: 'Year 1',
-    label: 'Day One',
-    color: 'bg-teal',
+    label: 'Preparation',
+    color: 'bg-accent',
     items: [
-      'Universal eligibility begins',
       'HTF established, MAC seated',
-      'Fraud-tech and portal buildout',
-      'Provider enrollment opens',
+      'Portal, enrollment and payment systems built',
+      'Fee schedules and benefit schedule published',
+      'No contributions, no coverage changes yet',
     ],
   },
   {
     year: 'Year 2',
-    label: 'Transition',
-    color: 'bg-navy-light',
+    label: 'Launch',
+    color: 'bg-steel',
     items: [
-      'Employer MOE begins (5%)',
-      'Mental health parity enforced',
-      'Reform savings milestone 1',
-      'State coordination offices open',
+      'Medicare enrollees and the uninsured move to the HTF',
+      'Contributions begin',
+      'Employer transition floor and global budgets begin',
+      'Medicare premium phase-out begins',
     ],
   },
   {
@@ -27,32 +28,39 @@ const steps = [
     label: 'Expansion',
     color: 'bg-navy',
     items: [
-      'Dental & vision fully included',
-      'Global hospital budgets begin',
-      'Employer MOE rises to 6.25%',
-      'CBO Year 3 program review',
+      'Medicaid/CHIP, Medicare Advantage, FEHB and exchange enrollees join',
+      'Dental, hearing and vision become Essential Services',
+      'Employer cohorts transition on assigned dates',
     ],
   },
   {
     year: 'Year 4',
     label: 'Maturing',
-    color: 'bg-navy-dark',
+    color: 'bg-ink',
     items: [
-      'Employer MOE at full 7.5%',
-      'Private essential coverage winds down',
-      'Full drug price controls active',
-      'Reform savings milestone 2',
+      'Long-term services and supports become Essential Services',
+      'More employer cohorts transition',
+      'Medicare premiums at 50%',
     ],
   },
   {
     year: 'Year 5',
     label: 'Full Coverage',
-    color: 'bg-teal',
+    color: 'bg-accent',
     items: [
-      'Private essential coverage fully phased out',
-      'ERISA health benefit sunset',
-      'All reform savings realized ($430B/yr)',
-      'First 5-year GAO review',
+      'Last employer cohorts and chronic-condition plans transition',
+      'Private coverage of Essential Services phased out',
+      'Medicare premiums at 25%',
+    ],
+  },
+  {
+    year: 'Year 6',
+    label: 'Steady State',
+    color: 'bg-steel',
+    items: [
+      'Employer transition floor at 25%, ending in Year 7',
+      'Medicare beneficiary premiums reach zero',
+      'Retiree contribution fully phased in',
     ],
   },
 ];
@@ -72,7 +80,7 @@ const steps = [
             {i + 1}
           </div>
           <!-- Year label -->
-          <div class={`mt-2 text-xs font-bold uppercase tracking-wide text-center ${step.color === 'bg-teal' ? 'text-teal' : 'text-navy'}`}>
+          <div class={`mt-2 text-xs font-bold uppercase tracking-wide text-center ${step.color === 'bg-accent' ? 'text-accent' : 'text-ink'}`}>
             {step.year}
           </div>
           <div class="text-xs text-gray-500 font-medium mb-3 text-center">{step.label}</div>
@@ -98,10 +106,10 @@ const steps = [
           {i < steps.length - 1 && <div class="flex-1 w-0.5 bg-gray-200 mt-1"></div>}
         </div>
         <div class="pb-4">
-          <div class="text-xs font-bold uppercase tracking-wide text-navy">{step.year} — {step.label}</div>
+          <div class="text-xs font-bold uppercase tracking-wide text-ink">{step.year} — {step.label}</div>
           <ul class="mt-1.5 space-y-1 text-sm text-gray-600">
             {step.items.map((item) => (
-              <li class="before:content-['·'] before:mr-1.5 before:text-teal">{item}</li>
+              <li class="before:content-['·'] before:mr-1.5 before:text-accent">{item}</li>
             ))}
           </ul>
         </div>
