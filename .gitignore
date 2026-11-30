@@ -30,3 +30,5 @@ us.thumbnails/
 *.swp
 *.tmp
 *.bak
+__pycache__/
+*.pyc

@@ -8,28 +8,28 @@ import Timeline from '../components/Timeline.astro';
 <BaseLayout title="Your Healthcare. Guaranteed.">
 
   <!-- Hero -->
-  <section class="bg-navy text-white py-24 px-4">
+  <section class="bg-navy text-paper py-24 sm:py-32 px-4">
     <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-block bg-teal/20 text-teal text-sm font-semibold px-4 py-1.5 rounded-full mb-6 tracking-wide uppercase">
+      <div class="inline-block border border-gold-soft/50 text-gold-soft text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-8 tracking-[0.18em] uppercase">
         AMERICA Act of 2026
       </div>
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] mb-8">
         Your healthcare.<br />Guaranteed.
       </h1>
-      <p class="text-lg sm:text-xl text-blue-200 max-w-2xl mx-auto mb-10 leading-relaxed">
+      <p class="text-lg sm:text-xl text-mist max-w-2xl mx-auto mb-12 leading-relaxed">
         No networks. No denials. No coverage gaps. Essential care for every American —
         no matter your job, income, or health history.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
           href="/coverage"
-          class="bg-teal hover:bg-teal/90 text-white font-semibold px-8 py-3 rounded-lg transition-colors text-center"
+          class="bg-accent hover:bg-accent-dark text-white font-semibold px-8 py-3.5 rounded-md transition-colors text-center"
         >
           See what's covered
         </a>
         <a
           href="/costs"
-          class="border border-blue-300 hover:border-white text-blue-200 hover:text-white font-semibold px-8 py-3 rounded-lg transition-colors text-center"
+          class="border border-mist/50 hover:border-white text-mist hover:text-white font-semibold px-8 py-3.5 rounded-md transition-colors text-center"
         >
           See what you pay
         </a>
@@ -38,19 +38,19 @@ import Timeline from '../components/Timeline.astro';
   </section>
 
   <!-- Key stats bar -->
-  <section class="bg-teal text-white py-8 px-4">
+  <section class="bg-accent text-white py-10 px-4">
     <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
       <div>
-        <div class="text-4xl font-bold">330M+</div>
-        <div class="text-teal-100 text-sm mt-1">Americans covered from day one</div>
+        <div class="font-serif text-5xl font-bold">330M+</div>
+        <div class="text-white text-sm mt-1">Americans covered once fully phased in</div>
       </div>
-      <div class="border-t sm:border-t-0 sm:border-l border-teal-600 pt-6 sm:pt-0 sm:pl-6">
-        <div class="text-4xl font-bold">5%</div>
-        <div class="text-teal-100 text-sm mt-1">of your income — the maximum you'll ever pay in a year</div>
+      <div class="border-t sm:border-t-0 sm:border-l border-white/25 pt-6 sm:pt-0 sm:pl-6">
+        <div class="font-serif text-5xl font-bold">5%</div>
+        <div class="text-white text-sm mt-1">of your income — the most you'll pay in co-pays in a year, on top of the payroll contribution</div>
       </div>
-      <div class="border-t sm:border-t-0 sm:border-l border-teal-600 pt-6 sm:pt-0 sm:pl-6">
-        <div class="text-4xl font-bold">$0</div>
-        <div class="text-teal-100 text-sm mt-1">for preventive care, vaccines, and kids' wellness visits</div>
+      <div class="border-t sm:border-t-0 sm:border-l border-white/25 pt-6 sm:pt-0 sm:pl-6">
+        <div class="font-serif text-5xl font-bold">$0</div>
+        <div class="text-white text-sm mt-1">for preventive care, vaccines, and kids' wellness visits</div>
       </div>
     </div>
   </section>
@@ -58,7 +58,7 @@ import Timeline from '../components/Timeline.astro';
   <!-- Benefits cards -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-navy text-center mb-4">What changes for you</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">What changes for you</h2>
       <p class="text-gray-500 text-center mb-12 max-w-xl mx-auto">
         The same doctors. The same hospitals. Just a simpler system that puts you first.
       </p>
@@ -82,17 +82,22 @@ import Timeline from '../components/Timeline.astro';
           {
             icon: '🚫',
             title: 'No surprise bills',
-            body: 'Balance billing is illegal. You pay your co-pay. That\'s the full bill.',
+            body: 'Balance billing is illegal and no deposit is allowed. You pay your co-pay. That\'s the full bill.',
           },
           {
             icon: '📋',
             title: 'Your records follow you',
-            body: 'Every provider is in-network — which means every provider can access your full medical history. No more repeating yourself, no more lost records, no more dangerous gaps between care teams.',
+            body: 'Every provider is in-network — which means every provider can access your full medical history. No more repeating yourself, no more lost records, no more dangerous gaps between care teams. A free NHP Card or app verifies your coverage and is never required in an emergency.',
+          },
+          {
+            icon: '💊',
+            title: 'Chronic care without co-pays',
+            body: 'From year three, protocol care for a list of chronic conditions, set by doctors on the advisory committee, carries no co-pay.',
           },
         ].map(({ icon, title, body }) => (
-          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div class="bg-white rounded-lg p-6 border border-gray-200 hover:border-accent/40 transition-shadow">
             <div class="text-3xl mb-3">{icon}</div>
-            <h3 class="font-semibold text-navy mb-2">{title}</h3>
+            <h3 class="font-semibold text-ink mb-2">{title}</h3>
             <p class="text-gray-600 text-sm leading-relaxed">{body}</p>
           </div>
         ))}
@@ -105,15 +110,15 @@ import Timeline from '../components/Timeline.astro';
     <div class="max-w-5xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
         <div>
-          <h2 class="text-3xl font-bold text-navy mb-4">What you pay is based on what you earn</h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-ink mb-4">What you pay is based on what you earn</h2>
           <p class="text-gray-600 leading-relaxed mb-6">
             Co-pays are income-based — lower for working families, higher for higher earners.
-            And there's a hard annual cap: <strong class="text-navy">you will never pay more than 5% of your income in a year</strong>,
+            And there's a hard annual cap: <strong class="text-ink">you will never pay more than 5% of your income in a year</strong>,
             no matter how sick you get or how much care you need.
           </p>
           <table class="w-full text-sm border-collapse">
             <thead>
-              <tr class="bg-navy text-white text-left">
+              <tr class="bg-navy text-paper text-left">
                 <th class="px-3 py-2 rounded-tl-lg font-semibold">Income</th>
                 <th class="px-3 py-2 font-semibold">Primary</th>
                 <th class="px-3 py-2 font-semibold">Specialist</th>
@@ -121,37 +126,37 @@ import Timeline from '../components/Timeline.astro';
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
-              <tr class="bg-teal/5 font-semibold">
-                <td class="px-3 py-2.5 text-navy">Under $75k</td>
-                <td class="px-3 py-2.5 text-teal font-bold">$0</td>
+              <tr class="bg-accent/5 font-semibold">
+                <td class="px-3 py-2.5 text-ink">Up to $75k</td>
+                <td class="px-3 py-2.5 text-accent font-bold">$0</td>
                 <td class="px-3 py-2.5">$25</td>
                 <td class="px-3 py-2.5">$50</td>
               </tr>
               <tr>
-                <td class="px-3 py-2.5 text-navy">$75k – $200k</td>
+                <td class="px-3 py-2.5 text-ink">$75k – $200k</td>
                 <td class="px-3 py-2.5">$20</td>
                 <td class="px-3 py-2.5">$50</td>
                 <td class="px-3 py-2.5">$100</td>
               </tr>
               <tr class="bg-gray-50">
-                <td class="px-3 py-2.5 text-navy">$200k – $500k</td>
+                <td class="px-3 py-2.5 text-ink">$200k – $500k</td>
                 <td class="px-3 py-2.5">$40</td>
                 <td class="px-3 py-2.5">$100</td>
                 <td class="px-3 py-2.5">$200</td>
               </tr>
               <tr>
-                <td class="px-3 py-2.5 text-navy">Over $500k</td>
+                <td class="px-3 py-2.5 text-ink">Over $500k</td>
                 <td class="px-3 py-2.5">$60</td>
                 <td class="px-3 py-2.5">$150</td>
                 <td class="px-3 py-2.5">$300</td>
               </tr>
             </tbody>
           </table>
-          <p class="text-xs text-gray-400 mt-3">Preventive care and children's visits: always $0. <a href="/costs#full-copay-schedule" class="text-teal underline">Full schedule including imaging, labs, mental health, ambulance →</a></p>
+          <p class="text-xs text-gray-500 mt-3">Income thresholds shown are for a single filer; joint filers' thresholds are double. Preventive care and children's visits: always $0. <a href="/costs#full-copay-schedule" class="text-accent underline">Full schedule including imaging, labs, mental health, ambulance →</a></p>
         </div>
         <div>
           <CoPayChart />
-          <p class="text-xs text-gray-400 mt-3 text-center">Co-pay per visit by income tier and service type. 5% AGI cap applies annually.</p>
+          <p class="text-xs text-gray-500 mt-3 text-center">Co-pay per visit by income tier and service type. 5% income cap applies annually.</p>
         </div>
       </div>
     </div>
@@ -160,7 +165,7 @@ import Timeline from '../components/Timeline.astro';
   <!-- How it works -->
   <section class="py-20 px-4 bg-gray-50">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-navy text-center mb-4">How it works</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">How it works</h2>
       <p class="text-gray-500 text-center mb-10 max-w-xl mx-auto">
         Contributions from workers, employers, and realigned federal programs flow into
         one fund — which pays providers directly.
@@ -172,7 +177,7 @@ import Timeline from '../components/Timeline.astro';
   <!-- 5-year timeline -->
   <section class="py-20 px-4">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-navy text-center mb-4">Phased in over 5 years</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">Phased in over 6 years</h2>
       <p class="text-gray-500 text-center mb-12 max-w-xl mx-auto">
         No overnight disruption. Your current coverage continues during the transition.
         If you're in active treatment, you keep your current providers for at least 12 months.
@@ -182,10 +187,10 @@ import Timeline from '../components/Timeline.astro';
   </section>
 
   <!-- Bottom CTA -->
-  <section class="py-20 px-4 bg-navy text-white text-center">
+  <section class="py-24 px-4 bg-navy text-paper text-center">
     <div class="max-w-2xl mx-auto">
-      <h2 class="text-3xl font-bold mb-4">Make this happen.</h2>
-      <p class="text-blue-200 mb-8 leading-relaxed">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">Make this happen.</h2>
+      <p class="text-mist mb-8 leading-relaxed">
         This legislation is being written in the open — and it only moves forward if people
         demand it. Read the bill, shape it, and tell your representatives you want it passed.
       </p>
@@ -194,19 +199,19 @@ import Timeline from '../components/Timeline.astro';
           href="https://www.congress.gov/members/find-your-member"
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-teal hover:bg-teal/90 text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+          class="bg-accent hover:bg-accent-dark text-white font-semibold px-8 py-3.5 rounded-md transition-colors"
         >
           Contact your representatives
         </a>
         <a
           href="/get-involved"
-          class="border border-blue-300 hover:border-white text-blue-200 hover:text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+          class="border border-mist/50 hover:border-white text-mist hover:text-white font-semibold px-8 py-3.5 rounded-md transition-colors"
         >
           Get involved
         </a>
         <a
           href="/bill"
-          class="border border-blue-300 hover:border-white text-blue-200 hover:text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+          class="border border-mist/50 hover:border-white text-mist hover:text-white font-semibold px-8 py-3.5 rounded-md transition-colors"
         >
           Read the bill
         </a>

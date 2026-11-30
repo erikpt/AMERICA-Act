@@ -1,47 +1,46 @@
 ---
-// Annual HTF operating surplus 2026–2035 (billions)
-// From Financial Modeling/Staff Budget Scoring/AMERICA Act_staff_HTF_2026_2035.csv
+// Modeled annual HTF operating balance 2026–2035 (billions, nominal), central case.
+// Source: Review/Excel/HTF_Model.xlsx, Summary sheet, Scenario D (see Review/working/public_facts.md).
+// 2026 is Plan Year 2, the first full-scope year. Modeled estimate, not an official score.
 ---
 
 <div class="relative" style="height: 360px;">
-  <canvas id="surplus-chart" aria-label="HTF 10-year annual operating surplus trajectory" role="img"></canvas>
+  <canvas id="surplus-chart" aria-label="Modeled HTF 10-year annual operating balance: a small deficit in 2026, positive after" role="img"></canvas>
 </div>
 
 <script>
   import Chart from 'chart.js/auto';
 
+  // Series colors come from the palette tokens in BaseLayout's :root (mirrors tailwind.config.mjs).
+  const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const canvas = document.getElementById('surplus-chart') as HTMLCanvasElement;
 
   const years = ['2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033', '2034', '2035'];
-  const surpluses = [61.5, 198.7, 405.1, 439.9, 477.2, 548.4, 624.6, 705.9, 796.0, 885.5];
+  const surpluses = [-26.4, 33.9, 56.4, 12.5, 4.4, 86.4, 162.1, 258.1, 361.2, 497.4];
 
   new Chart(canvas, {
-    type: 'line',
+    type: 'bar',
     data: {
       labels: years,
       datasets: [
         {
-          label: 'Annual HTF Surplus ($B)',
+          label: 'Modeled annual HTF operating balance ($B)',
           data: surpluses,
-          borderColor: '#2A9D8F',
-          backgroundColor: 'rgba(42, 157, 143, 0.12)',
-          borderWidth: 2.5,
-          pointBackgroundColor: '#2A9D8F',
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.3,
+          // Deficit years in brick, surplus years in gold; never green/red-vs-blue partisan coding.
+          backgroundColor: surpluses.map((v) => (v < 0 ? css('--brick') : css('--gold'))),
+          borderRadius: 3,
         },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : undefined,
       plugins: {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx) => ` $${ctx.parsed.y.toFixed(1)}B operating surplus`,
+            label: (ctx) => ` ${ctx.parsed.y < 0 ? '-' : '+'}$${Math.abs(ctx.parsed.y).toFixed(1)}B modeled operating balance`,
           },
         },
         // Annotation-free; the zero-line logic is handled by scale min
@@ -52,17 +51,16 @@
           ticks: { font: { family: 'Inter', size: 12 } },
         },
         y: {
-          min: 0,
-          grid: { color: '#F3F4F6' },
+          grid: { color: css('--rule') },
           ticks: {
             font: { family: 'Inter', size: 12 },
-            callback: (val) => `$${val}B`,
+            callback: (val) => `${Number(val) < 0 ? '-' : ''}$${Math.abs(Number(val))}B`,
           },
           title: {
             display: true,
-            text: 'Annual surplus ($B)',
+            text: 'Modeled annual balance ($B)',
             font: { family: 'Inter', size: 12 },
-            color: '#6B7280',
+            color: css('--muted'),
           },
         },
       },

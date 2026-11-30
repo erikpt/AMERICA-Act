@@ -1,40 +1,39 @@
 ---
-// Year 1 HTF funding sources in billions
-// AMERICA Act Payroll: residual after other identified inflows (~$3,030B)
-// Medicaid MOE: ~$950B  |  Medicare: ~$750B  |  Employer MOE: ~$665B  |  Co-pays: ~$55B
+// Modeled HTF inflows in 2026 (Plan Year 2, first full-scope year), $B, central case. Total $5,378.8B.
+// Source: Review/Excel/HTF_Model.xlsx Summary, Scenario D (see Review/working/public_facts.md).
+// Contributions = payer 1,532.2 + individual 892.2 + 1% non-wage 26.0 + self-employed 118.6 + retiree 0.
+// Medicare = HI payroll 419.6 + Parts B/D general revenue 662.1 + premiums/clawback/HI benefit tax 262.5.
+// Medicaid + CHIP 1,095.0 | Employer MOE above payer share 183.6 | ACA credits 112.3 | Co-pays 74.7
 ---
 
-<div class="relative" style="height: 360px;">
-  <canvas id="funding-chart" aria-label="HTF Year 1 funding sources breakdown" role="img"></canvas>
+<div class="relative" style="height: 420px;">
+  <canvas id="funding-chart" aria-label="Modeled HTF 2026 funding sources breakdown" role="img"></canvas>
 </div>
 
 <script>
   import Chart from 'chart.js/auto';
 
+  // Series colors come from the palette tokens in BaseLayout's :root (mirrors tailwind.config.mjs).
+  const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const canvas = document.getElementById('funding-chart') as HTMLCanvasElement;
 
   new Chart(canvas, {
     type: 'doughnut',
     data: {
       labels: [
-        'AMERICA Act Payroll',
-        'Medicaid Realignment',
+        'Contributions (payer, individual, self-employed)',
         'Medicare Realignment',
-        'Employer MOE',
-        'Co-pays & Other',
+        'Medicaid & CHIP Realignment',
+        'Employer MOE (transition)',
+        'ACA Credits Redirected',
+        'Co-pays',
       ],
       datasets: [
         {
-          data: [3030, 950, 750, 665, 56],
-          backgroundColor: [
-            '#1B3A6B',
-            '#2A9D8F',
-            '#2A5298',
-            '#E9C46A',
-            '#9CA3AF',
-          ],
+          data: [2569, 1344, 1095, 184, 112, 75],
+          backgroundColor: [css('--accent'), css('--steel'), css('--gold'), css('--mist'), css('--slate'), css('--rule')],
           borderWidth: 2,
-          borderColor: '#ffffff',
+          borderColor: css('--paper'),
           hoverOffset: 8,
         },
       ],
@@ -42,12 +41,14 @@
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : undefined,
       cutout: '62%',
       plugins: {
         legend: {
-          position: 'right',
+          position: 'bottom',
           labels: {
             font: { family: 'Inter', size: 12 },
+            color: css('--ink'),
             padding: 14,
             generateLabels: (chart) => {
               const data = chart.data;
@@ -56,7 +57,8 @@
                 const value = (data.datasets[0].data as number[])[i];
                 const pct = ((value / total) * 100).toFixed(0);
                 return {
-                  text: `${label}  $${value.toLocaleString()}B (${pct}%)`,
+                  // Narrow screens: drop the parenthetical so the legend fits instead of being clipped.
+                  text: `${chart.width < 480 ? label.split(' (')[0] : label}  $${value.toLocaleString()}B (${pct}%)`,
                   fillStyle: (data.datasets[0].backgroundColor as string[])[i],
                   hidden: false,
                   index: i,
@@ -70,7 +72,7 @@
             label: (ctx) => {
               const total = (ctx.dataset.data as number[]).reduce((a: number, b: unknown) => a + (b as number), 0);
               const pct = (((ctx.raw as number) / total) * 100).toFixed(1);
-              return ` $${(ctx.raw as number).toLocaleString()}B — ${pct}% of Year 1 inflows`;
+              return ` $${(ctx.raw as number).toLocaleString()}B — ${pct}% of modeled 2026 inflows`;
             },
           },
         },
