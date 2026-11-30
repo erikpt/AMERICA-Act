@@ -5,7 +5,7 @@ import HowItWorks from '../components/HowItWorks.astro';
 import Timeline from '../components/Timeline.astro';
 ---
 
-<BaseLayout title="Healthcare for Every American.">
+<BaseLayout title="Healthcare for Every Citizen and Lawful Resident.">
 
   <!-- Hero -->
   <section class="bg-navy text-paper py-24 sm:py-32 px-4">
@@ -14,11 +14,12 @@ import Timeline from '../components/Timeline.astro';
         AMERICA Act of 2026
       </div>
       <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] mb-8">
-        Healthcare for<br />every American.
+        Healthcare for every citizen<br />and lawful resident.
       </h1>
       <p class="text-lg sm:text-xl text-mist max-w-2xl mx-auto mb-12 leading-relaxed">
-        Essential care for every citizen and lawful resident. Choose your doctor, with no networks
-        and no prior authorization for essential care. Co-pays are capped at 5% of income.
+        Essential care, with emergency, pregnancy and communicable-disease care for anyone in the country.
+        Choose your doctor, with no networks and no prior authorization for essential care.
+        Co-pays are capped at 5% of household income.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
@@ -41,16 +42,16 @@ import Timeline from '../components/Timeline.astro';
   <section class="bg-accent text-white py-10 px-4">
     <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
       <div>
-        <div class="font-serif text-5xl font-bold">330M+</div>
-        <div class="text-white text-sm mt-1">Americans covered once fully phased in</div>
+        <div class="font-serif text-5xl font-bold">6</div>
+        <div class="text-white text-sm mt-1">plan years to phase in. Plan Year 1 is setup; coverage starts in Plan Years 2 to 5</div>
       </div>
       <div class="border-t sm:border-t-0 sm:border-l border-white/25 pt-6 sm:pt-0 sm:pl-6">
         <div class="font-serif text-5xl font-bold">5%</div>
-        <div class="text-white text-sm mt-1">of your income — the most you'll pay in co-pays in a year, on top of the payroll contribution</div>
+        <div class="text-white text-sm mt-1">of household income — the most you'll pay in co-pays in a year. The payroll contribution is separate</div>
       </div>
       <div class="border-t sm:border-t-0 sm:border-l border-white/25 pt-6 sm:pt-0 sm:pl-6">
         <div class="font-serif text-5xl font-bold">$0</div>
-        <div class="text-white text-sm mt-1">for preventive care, vaccines, and kids' wellness visits</div>
+        <div class="text-white text-sm mt-1">co-pay for preventive care, vaccines, and all care for anyone under 19</div>
       </div>
     </div>
   </section>
@@ -60,39 +61,39 @@ import Timeline from '../components/Timeline.astro';
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">What changes for you</h2>
       <p class="text-gray-500 text-center mb-12 max-w-xl mx-auto">
-        The same doctors. The same hospitals. Just a simpler system that puts you first.
+        Most doctors and hospitals are expected to keep seeing you: taking part in the Trust Fund is a condition of federal health-program payments, though a provider may opt out.
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
           {
             icon: '🗺️',
             title: 'Choose your doctor',
-            body: 'No networks, no referrals. Any provider that participates with the Trust Fund takes your coverage.',
+            body: 'No networks and no prior authorization. You can see any provider that has a participation agreement with the Trust Fund, and providers may not limit your appointments because of expected cost, health status or co-pay tier.',
           },
           {
             icon: '🔒',
             title: 'Coverage that follows you',
-            body: 'Change jobs, start a business, retire early. Your coverage never lapses.',
+            body: 'Your eligibility does not depend on your job. Once your coverage starts, changing jobs, starting a business or retiring does not change it, as long as you remain a citizen, national or lawful resident.',
           },
           {
             icon: '🧠',
             title: 'Mental health built in',
-            body: 'Behavioral health, substance use treatment, and dental — not add-ons, not extras.',
+            body: 'Behavioral health and substance use treatment from the day your coverage starts, and basic dental, hearing and vision from Plan Year 3. They are part of the core benefit, not add-ons.',
           },
           {
             icon: '🚫',
-            title: 'No surprise bills',
-            body: 'Balance billing is illegal and no deposit is allowed. You pay your co-pay. That\'s the full bill.',
+            title: 'No balance billing',
+            body: 'For Essential Services from a participating provider, balance billing is prohibited and the provider cannot ask for a deposit. What the Trust Fund pays plus your co-pay is payment in full.',
           },
           {
             icon: '📋',
             title: 'Your records follow you',
-            body: 'Every provider is in-network — which means every provider can access your full medical history. No more repeating yourself, no more lost records, no more dangerous gaps between care teams. A free NHP Card or app verifies your coverage and is never required in an emergency.',
+            body: 'There are no networks. Any participating provider can verify your coverage in real time through the National Health Portal, which also holds your health records. The bill adds patient data ownership and requires providers to send records to your new provider with your consent. A free NHP Card, on paper or digital, shows your coverage.',
           },
           {
             icon: '💊',
-            title: 'Chronic care without co-pays',
-            body: 'From year three, protocol care for a list of chronic conditions, set by doctors on the advisory committee, carries no co-pay.',
+            title: 'No co-pays for some chronic care',
+            body: 'Starting in Plan Year 3, a short list of chronic conditions (the draft says no more than 10, for example insulin-dependent diabetes, end-stage renal disease and heart failure) has no co-pay for the services in a published care protocol. The Medical Advisory Committee recommends the list and the Secretary adopts it.',
           },
         ].map(({ icon, title, body }) => (
           <div class="bg-white rounded-lg p-6 border border-gray-200 hover:border-accent/40 transition-shadow">
@@ -113,13 +114,13 @@ import Timeline from '../components/Timeline.astro';
           <h2 class="text-3xl sm:text-4xl font-bold text-ink mb-4">What you pay is based on what you earn</h2>
           <p class="text-gray-600 leading-relaxed mb-6">
             Co-pays are income-based — lower for working families, higher for higher earners.
-            And there's a hard annual cap: <strong class="text-ink">you will never pay more than 5% of your income in a year</strong>,
-            no matter how sick you get or how much care you need.
+            And there's a hard annual cap: <strong class="text-ink">your co-pays are capped at 5% of your household's income in a year</strong>,
+            no matter how much care you need. The cap covers co-pays only. It does not cover the payroll contribution, supplemental insurance, long-term care room and board, or services outside the essential benefit.
           </p>
           <table class="w-full text-sm border-collapse">
             <thead>
               <tr class="bg-navy text-paper text-left">
-                <th class="px-3 py-2 rounded-tl-lg font-semibold">Income</th>
+                <th class="px-3 py-2 rounded-tl-lg font-semibold">Co-Pay Income</th>
                 <th class="px-3 py-2 font-semibold">Primary</th>
                 <th class="px-3 py-2 font-semibold">Specialist</th>
                 <th class="px-3 py-2 rounded-tr-lg font-semibold">ER</th>
@@ -152,7 +153,7 @@ import Timeline from '../components/Timeline.astro';
               </tr>
             </tbody>
           </table>
-          <p class="text-xs text-gray-500 mt-3">Income thresholds shown are for a single filer; joint filers' thresholds are double. Preventive care and children's visits: always $0. <a href="/costs#full-copay-schedule" class="text-accent underline">Full schedule including imaging, labs, mental health, ambulance →</a></p>
+          <p class="text-xs text-gray-500 mt-3">Thresholds shown are for a single tax unit; joint filers' thresholds are double. Co-Pay Income is the greatest of last year's adjusted gross income, last year's wages and contractor pay for the household, or the poverty line. Preventive care, vaccines and care for anyone under 19 have no co-pay. <a href="/costs#full-copay-schedule" class="text-accent underline">Full schedule including imaging, labs, mental health, ambulance →</a></p>
         </div>
         <div>
           <CoPayChart />
@@ -167,20 +168,20 @@ import Timeline from '../components/Timeline.astro';
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">How it works</h2>
       <p class="text-gray-500 text-center mb-10 max-w-xl mx-auto">
-        Contributions from workers, employers, and realigned federal programs flow into
+        Contributions from workers, employers, retirees and high earners, plus realigned Medicare, Medicaid and ACA federal funds, flow into
         one fund — which pays providers directly.
       </p>
       <HowItWorks />
     </div>
   </section>
 
-  <!-- 5-year timeline -->
+  <!-- 6-year timeline -->
   <section class="py-20 px-4">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">Phased in over 6 years</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">Phased in over 6 plan years</h2>
       <p class="text-gray-500 text-center mb-12 max-w-xl mx-auto">
-        No overnight disruption. Your current coverage continues during the transition.
-        If you're in active treatment, you keep your current providers for at least 12 months.
+        No overnight disruption. Plan Year 1 starts at least a year after the bill becomes law and is setup only. Your current coverage continues until your own start date, set by the type of coverage you have now.
+        If you're in active treatment, you can keep your current providers for 12 months after your coverage starts. Dates can move back a year at a time if required budget and readiness certifications are not made.
       </p>
       <Timeline />
     </div>

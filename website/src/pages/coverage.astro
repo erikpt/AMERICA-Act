@@ -8,8 +8,8 @@ const coverageItems = [
     services: [
       'Primary care visits',
       'Annual wellness exams',
-      'Preventive screenings (always $0)',
-      'Vaccinations and immunizations (always $0)',
+      'Preventive services rated A or B by the USPSTF ($0 co-pay)',
+      'Vaccinations and immunizations ($0 co-pay)',
       'Lab work and diagnostics',
     ],
   },
@@ -28,7 +28,7 @@ const coverageItems = [
     category: 'Mental Health',
     icon: '🧠',
     services: [
-      'Therapy and psychiatry — same access as any other care',
+      'Therapy and psychiatry, covered from the day your coverage starts',
       'Substance use treatment and detox',
       'Inpatient behavioral health',
       'Crisis intervention services',
@@ -39,11 +39,10 @@ const coverageItems = [
     category: 'Prescription Drugs',
     icon: '💊',
     services: [
-      'Generic and brand-name prescriptions',
+      'Prescription drugs on the national formulary, with an exception process when your prescriber shows medical necessity',
       'No coverage gaps or donut holes',
-      'National cost-plus pricing (cost + 15%)',
+      'Prices negotiated by the Trust Fund (cost-plus and class-based, with international reference pricing allowed for new launches)',
       'Drug costs count toward your 5% annual co-pay cap',
-      'Specialty drugs including biologics',
     ],
   },
   {
@@ -52,8 +51,8 @@ const coverageItems = [
     services: [
       'Preventive cleanings and exams',
       'Fillings and medically necessary dental work',
-      'Dentures and orthodontics (medically necessary)',
-      'Eye exams and prescription glasses',
+      'Medically necessary orthodontia for children, and for adults only for indications the Secretary sets by rule (dentures and other major restorative work are not covered; supplemental plans cover them)',
+      'Eye exams and medically necessary lenses and frames (upgrades are not covered)',
       'Hearing exams and hearing aids',
     ],
   },
@@ -63,29 +62,28 @@ const coverageItems = [
     services: [
       'Prenatal and postnatal care',
       'Labor and delivery',
-      'Reproductive health services',
-      'Fertility counseling',
+      'Contraception',
+      'Treatment of pregnancy complications, including miscarriage and ectopic pregnancy',
+      'Abortion only in cases of rape, incest, or danger of death (federal funds may not otherwise pay for it)',
       'Newborn care',
     ],
   },
   {
-    category: 'Long-Term & Home Care',
+    category: 'Long-Term Care (from Plan Year 4, after a required cost certification)',
     icon: '🏠',
     services: [
-      'Home health aide services',
+      'Home- and community-based services such as personal care, respite and adult day health',
       'Skilled nursing facility care',
       'Hospice and palliative care',
       'Durable medical equipment',
-      'Chronic disease management',
     ],
   },
   {
     category: 'Telehealth',
     icon: '💻',
     services: [
-      'Video and phone visits reimbursed at 80% of in-person rate',
-      'Co-pay depends on the type of visit, as in person; the bill sets no separate telemedicine co-pay',
-      'Platforms must meet federal cybersecurity standards',
+      'Telemedicine visits: providers are paid 80% of the in-person rate. Your co-pay is the same as for the equivalent in-person visit',
+            'Platforms must meet federal cybersecurity standards',
     ],
   },
 ];
@@ -104,6 +102,12 @@ const coverageItems = [
         Essential care covers what you'd expect — and some things you might not have today.
         Mental health, dental, vision, hearing, and prescription drugs are part of the core benefit —
         not add-ons, not extras. (Dental, hearing, and vision begin in Plan Year 3; long-term care in Plan Year 4.)
+      </p>
+      <p class="text-mist text-base max-w-2xl leading-relaxed mt-4">
+        Nothing changes in Plan Year 1, which is setup. Coverage starts on a date set by your current coverage
+        (see the timeline on the home page), and the benefits below apply from your own start date.
+        The list below gives examples. The official list is the Benefit Schedule the Secretary publishes, which starts from
+        Medicare's coverage and is reviewed by the Medical Advisory Committee.
       </p>
     </div>
   </section>
@@ -138,14 +142,17 @@ const coverageItems = [
       <div>
         <h2 class="text-2xl font-bold text-ink mb-4">What's not in the essential benefit</h2>
         <p class="text-gray-600 mb-4 leading-relaxed">
-          The HTF covers essential care. A few categories remain optional or supplemental:
+          The HTF covers essential care. These categories are not in the essential benefit:
         </p>
         <ul class="space-y-2 text-sm text-gray-600">
           {[
             'Luxury hospital accommodations (private suite upgrades)',
             'Elective cosmetic procedures',
             'Non-medically-necessary dental upgrades (e.g., veneers)',
-            'Experimental treatments not yet MAC-approved',
+            'Major dental work such as dentures and bridges',
+            'Upgraded eyeglass lenses and frames, and hearing-aid replacement more often than the Trust Fund provides',
+            'Room and board in the community for long-term care',
+            'Items and services not on the Benefit Schedule the Secretary publishes (the Medical Advisory Committee advises on changes; it does not approve them)',
           ].map((item) => (
             <li class="flex items-start gap-2">
               <span class="text-steel font-bold mt-0.5">–</span>
@@ -163,9 +170,8 @@ const coverageItems = [
         <h2 class="text-2xl font-bold text-ink mb-4">What stays unchanged</h2>
         <ul class="space-y-3 text-sm text-gray-600">
           {[
-            { title: 'VA and TRICARE', body: 'Continue as-is. Eligible beneficiaries may choose to use AMERICA Act instead — nobody is forced to switch.' },
-            { title: 'Indian Health Service', body: 'IHS continues. Tribal members may elect AMERICA Act coverage for expanded access.' },
-            { title: 'HSAs', body: 'Health Savings Accounts are preserved for co-pays, non-essential services, and supplemental coverage.' },
+            { title: 'VA, TRICARE and Indian Health Service', body: 'These programs remain operational. Beneficiaries may opt to integrate with the Trust Fund under agreements between those agencies and HHS, which will state which program pays first. The Secretary must consult tribal governments before implementing the Act for IHS-eligible individuals.' },
+            { title: 'HSAs', body: 'Health Savings Accounts are preserved and can be used for co-pays, non-essential services and other qualified expenses.' },
             { title: 'Private supplemental plans', body: 'Insurers can offer plans covering extras, upgrades, and elective services.' },
           ].map(({ title, body }) => (
             <li class="flex items-start gap-2">
@@ -183,15 +189,15 @@ const coverageItems = [
   <!-- Rights -->
   <section class="py-16 px-4 bg-navy text-white">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold mb-8 text-center">Your rights under this law</h2>
+      <h2 class="text-2xl font-bold mb-8 text-center">Protections in the bill</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {[
-          { right: 'No prior authorization', detail: 'Your doctor decides what you need — not an insurance company.' },
-          { right: 'No balance billing', detail: 'What the program pays plus your co-pay is the full bill. Providers cannot charge more.' },
+          { right: 'No prior authorization', detail: 'For essential care, your provider decides medical necessity within the covered benefits. Drugs outside the national formulary need an exception request from your prescriber.' },
+          { right: 'No balance billing', detail: 'For Essential Services from a participating provider, what the Trust Fund pays plus your co-pay is payment in full. Providers may not balance-bill or require a deposit.' },
           { right: 'Free choice of provider', detail: 'Any participating provider nationwide. No networks, no gatekeepers.' },
-          { right: 'No profit-driven denials', detail: 'Entities that knowingly restrict access face penalties up to $100,000 per violation.' },
-          { right: 'Coverage continuity', detail: 'Active treatment (cancer, pregnancy, dialysis) continues uninterrupted for at least 12 months during transition.' },
-          { right: 'Hardship waivers', detail: 'If co-pays would cause financial hardship, IRS-verified waivers are available.' },
+          { right: 'Penalties for restricting access', detail: 'Providers and health entities that knowingly refuse or selectively restrict access can face civil penalties of up to $100,000 per violation.' },
+          { right: 'Coverage continuity', detail: 'If you are in active treatment (such as cancer, pregnancy or dialysis), you can keep your current providers for 12 months after your coverage starts, even if they do not participate, with no new prior authorization.' },
+          { right: 'Hardship relief', detail: 'HHS may waive co-pays for hardship, and a patient whose income has fallen can attest to current income to be moved to a lower tier going forward.' },
         ].map(({ right, detail }) => (
           <div class="flex items-start gap-3">
             <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5">

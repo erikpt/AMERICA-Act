@@ -6,7 +6,7 @@ const steps = [
     label: 'Preparation',
     color: 'bg-accent',
     items: [
-      'HTF established, MAC seated',
+      'HTF operations set up, MAC lottery and appointments',
       'Portal, enrollment and payment systems built',
       'Fee schedules and benefit schedule published',
       'No contributions, no coverage changes yet',
@@ -17,10 +17,10 @@ const steps = [
     label: 'Launch',
     color: 'bg-steel',
     items: [
-      'Medicare enrollees and the uninsured move to the HTF',
+      'Original Medicare enrollees (not Medicare Advantage), the uninsured, and employees of employers with a Year 2 start date move to the HTF',
       'Contributions begin',
-      'Employer transition floor and global budgets begin',
-      'Medicare premium phase-out begins',
+      'Hospital global budgets begin. Employers begin paying the contribution, or a declining floor based on past health spending, on their assigned start date (provisional)',
+      'Medicare premiums stay at 100%; the phase-out steps begin in Year 3',
     ],
   },
   {
@@ -28,9 +28,10 @@ const steps = [
     label: 'Expansion',
     color: 'bg-navy',
     items: [
-      'Medicaid/CHIP, Medicare Advantage, FEHB and exchange enrollees join',
+      'Medicaid/CHIP enrollees in States with a Compact (a Compact can set Year 4), Medicare Advantage, FEHB and exchange enrollees join',
       'Dental, hearing and vision become Essential Services',
       'Employer cohorts transition on assigned dates',
+      'Medicare premiums at 75%',
     ],
   },
   {
@@ -38,7 +39,7 @@ const steps = [
     label: 'Maturing',
     color: 'bg-ink',
     items: [
-      'Long-term services and supports become Essential Services',
+      'Long-term services and supports are scheduled to become Essential Services, once a cost estimate and certification are made',
       'More employer cohorts transition',
       'Medicare premiums at 50%',
     ],
@@ -48,7 +49,7 @@ const steps = [
     label: 'Full Coverage',
     color: 'bg-accent',
     items: [
-      'Last employer cohorts and chronic-condition plans transition',
+      'Last employer cohorts and Chronic Condition Special Needs Plan enrollees transition',
       'Private coverage of Essential Services phased out',
       'Medicare premiums at 25%',
     ],
@@ -58,7 +59,7 @@ const steps = [
     label: 'Steady State',
     color: 'bg-steel',
     items: [
-      'Employer transition floor at 25%, ending in Year 7',
+      'Employer transition floor at a provisional 25%, ending in Year 7',
       'Medicare beneficiary premiums reach zero',
       'Retiree contribution fully phased in',
     ],
@@ -117,3 +118,9 @@ const steps = [
     ))}
   </div>
 </div>
+
+<p class="mt-8 text-xs text-gray-500 max-w-3xl mx-auto text-center leading-relaxed">
+  Years are Plan Years. Plan Year 1 begins at least 12 months after the bill becomes law. Each phase happens only if the required
+  actuarial, budget and readiness certifications are made at least 90 days earlier; otherwise it is delayed 12 months at a time
+  (Bill Sections 7(a)(5) and 17(e)).
+</p>
