@@ -7,7 +7,7 @@ import SurplusChart from '../components/SurplusChart.astro';
 
 <BaseLayout
   title="What You Pay"
-  description="Co-pays are income-based with a hard annual cap of 5% of your Co-Pay Income. See how the program is funded and its modeled 10-year fiscal trajectory."
+  description="Co-pays are income-based and capped each year at 5% of your Co-Pay Income. See how the program is funded and its modeled 10-year fiscal trajectory."
 >
 
   <!-- Header -->
@@ -16,8 +16,10 @@ import SurplusChart from '../components/SurplusChart.astro';
       <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-5">What you pay</h1>
       <p class="text-mist text-lg max-w-2xl leading-relaxed">
         Co-pays scale with your income — not a flat fee that hits lower-income families hardest.
-        And there's a hard annual cap. No matter how much care you need in a year,
-        you will never pay more than 5% of your Co-Pay Income (generally your prior-year income).
+        And there is a hard annual cap on co-pays. Once your co-pays for covered services reach
+        5% of your Co-Pay Income (generally your household's prior-year income), you pay no more co-pays that year.
+        The cap covers co-pays only. It does not cover the contribution on your pay, supplemental insurance you buy,
+        or room and board in a long-term care facility.
       </p>
     </div>
   </section>
@@ -27,7 +29,7 @@ import SurplusChart from '../components/SurplusChart.astro';
     <div class="max-w-5xl mx-auto">
       <p class="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">No co-pay</p>
       <div class="flex flex-wrap gap-3">
-        {['Preventive care & screenings', 'Vaccinations', 'All care for children under 19', 'Chronic-condition protocol care (from Plan Year 3) ¶'].map(item => (
+        {['Preventive services rated A or B by the USPSTF (and others the Secretary lists)', 'Vaccinations', 'All care for children under 19', 'Chronic-condition protocol care (from Plan Year 3) ¶'].map(item => (
           <span class="bg-white border border-accent/30 text-ink text-sm px-3 py-1 rounded-full">{item}</span>
         ))}
       </div>
@@ -38,7 +40,7 @@ import SurplusChart from '../components/SurplusChart.astro';
   <section id="full-copay-schedule" class="py-16 px-4">
     <div class="max-w-6xl mx-auto">
       <h2 class="text-2xl font-bold text-ink mb-2">Full co-pay schedule</h2>
-      <p class="text-gray-500 text-sm mb-6">Based on your household's Co-Pay Income (the greatest of prior-year AGI, prior-year gross pay, or the poverty line). Thresholds shown are for single filers; joint filers' thresholds are double. All amounts per visit or fill unless noted.</p>
+      <p class="text-gray-500 text-sm mb-6">Based on your household's Co-Pay Income (the greatest of prior-year AGI, prior-year gross pay, or the poverty line). Thresholds shown are for a single tax unit (anyone not filing jointly); joint thresholds are double. Dollar amounts are the bill's base figures and rise each year with Core CPI. Vision benefits start in Plan Year 3. Amounts are per visit or fill unless noted.</p>
 
       <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
         <table class="w-full text-sm border-collapse">
@@ -122,9 +124,9 @@ import SurplusChart from '../components/SurplusChart.astro';
       <!-- Footnotes -->
       <div class="mt-4 space-y-1 text-xs text-gray-500">
         <p>† Hospital inpatient co-pay is per day, capped at $500/year for the two lower tiers (the cap is doubled and tripled with the co-pays in the two higher tiers).</p>
-        <p>‡ Rx co-pay is the scheduled amount <em>or</em> the actual drug price, whichever is lower. Labs are $0 for the lowest tier (not listed as an exception under Section 4(d)(1)).</p>
-        <p>§ Lenses co-pay applies to basic prescription lenses, bifocals, and trifocals. Medically necessary lenses are covered at $0.</p>
-        <p>¶ From Plan Year 3, protocol care for a short list of chronic conditions (up to 10, recommended by the Medical Advisory Committee) carries no co-pay.</p>
+        <p>‡ Rx co-pay is the scheduled amount <em>or</em> the amount the HTF pays for the prescription, whichever is lower. Labs are $10 per order in the second tier (doubled or tripled above) and $0 in the lowest tier.</p>
+        <p>§ The lenses co-pay applies to basic lenses, bifocals, and trifocals (Section 4(d)). Upgraded lenses and frames are not covered.</p>
+        <p>¶ Beginning in Plan Year 3, the Medical Advisory Committee recommends a short list of chronic conditions (the draft says not more than 10; the number is still undecided). Protocol care for listed conditions carries no co-pay, subject to cost certification by the Chief Actuary and the spending cap.</p>
       </div>
 
       <!-- OOP cap callout -->
@@ -132,7 +134,7 @@ import SurplusChart from '../components/SurplusChart.astro';
         <div class="font-serif text-5xl font-bold text-gold-soft flex-shrink-0">5%</div>
         <div>
           <p class="font-semibold mb-1">Annual out-of-pocket cap: 5% of your Co-Pay Income</p>
-          <p class="text-mist text-sm">Once you hit this limit, all further co-pays are automatically refunded through the National Health Portal. Every dollar above the cap comes back to you — no claims to file, no appeal required. (§ 4(d)(5))</p>
+          <p class="text-mist text-sm">Your remaining cap is tracked on the National Health Portal. Once you reach it, providers may not collect further co-pays, and any excess collected is refunded automatically by the Healthcare Trust Fund within 30 days, with no claim to file. The cap covers co-pays only. (§ 4(d)(5))</p>
         </div>
       </div>
     </div>
@@ -142,7 +144,7 @@ import SurplusChart from '../components/SurplusChart.astro';
   <section class="py-8 px-4 bg-gray-50">
     <div class="max-w-3xl mx-auto">
       <CoPayChart />
-      <p class="text-xs text-gray-500 mt-3 text-center">Co-pay per visit by income tier and service type. Preventive care excluded (always $0).</p>
+      <p class="text-xs text-gray-500 mt-3 text-center">Co-pay per visit or fill by income tier and service type, for a single tax unit (joint thresholds are double). Preventive care excluded ($0 co-pay).</p>
     </div>
   </section>
 
@@ -151,43 +153,55 @@ import SurplusChart from '../components/SurplusChart.astro';
     <div class="max-w-5xl mx-auto">
       <h2 class="text-2xl font-bold text-ink mb-3">How it's paid for</h2>
       <p class="text-gray-600 mb-10 max-w-2xl leading-relaxed">
-        The U.S. already spends more on healthcare per person than any country on Earth —
-        including countries that cover everyone. Most of that money currently passes through
-        insurance companies, billing departments, and administrative overhead. This act
-        redirects existing spending and adds a new contribution on gross pay shared by workers and employers.
+        The U.S. already spends more on healthcare per person than other wealthy countries —
+        including countries that cover everyone. The bill's own finding is that private insurers' net cost
+        (administration, other non-benefit costs, and profit) was about $176.5 billion in 2024. This act
+        redirects existing Medicare spending, and Medicaid spending in States that join, and replaces premiums with a contribution on pay shared by workers and employers.
       </p>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
           <FundingChart />
-          <p class="text-xs text-gray-500 mt-3 text-center">Modeled 2026 inflows (about $5.4 trillion total; 2026 is the first full-scope year). Employer transition floor ends after Plan Year 6.</p>
+          <p class="text-xs text-gray-500 mt-3 text-center">Modeled 2026 inflows (about $5.4 trillion total), shown as if every program were fully in place in 2026. Under the bill, Medicaid, CHIP, exchange and many employer cohorts start in Plan Years 3 to 5, so actual first-year flows would be smaller and phase in. The employer transition floor ends after Plan Year 6.</p>
         </div>
 
         <div class="space-y-4">
           {[
             {
               label: 'Contributions',
-              amount: '~$2.6T',
-              color: 'bg-navy',
-              detail: 'Contributions on gross pay from employers (10.58% to 25.25%) and workers (8% to 15%), plus self-employed and retiree contributions. No income cap. Workers below about 105% of the poverty line pay nothing.',
+              amount: '~$2.6T in 2026',
+              color: 'bg-accent',
+              detail: 'Contributions on pay from employers (marginal rates of 10.58% to 25.25%, about 11.9% of pay on average) and workers (marginal rates of 8% to 15%, about 6.9% on average), plus self-employed contributions, a 1% charge on investment income of households above $400,000 AGI, and retiree contributions. No income cap. Each worker pays nothing on the first $16,758 of pay (2026).',
             },
             {
               label: 'Medicare Realignment',
-              amount: '~$1.3T',
-              color: 'bg-accent',
-              detail: 'Medicare HI payroll tax and Parts B/D general revenue redirected to the HTF, plus beneficiary premiums that phase out to zero by Plan Year 6.',
+              amount: '~$1.3T in 2026',
+              color: 'bg-steel',
+              detail: 'Medicare HI payroll tax and Parts B/D general revenue redirected to the HTF, plus Part B and D premiums (which phase out to zero by Plan Year 6), State Part D clawback payments, and the HI share of Social Security benefit taxation (which continue).',
             },
             {
               label: 'Medicaid & CHIP Realignment',
-              amount: '~$1.1T',
-              color: 'bg-steel',
-              detail: 'Federal and State Medicaid and CHIP funds redirected to the HTF through State Participation Compacts.',
+              amount: '~$1.1T in 2026',
+              color: 'bg-gold',
+              detail: 'Federal and State Medicaid and CHIP funds for States that join a voluntary State Participation Compact. The model assumes every State joins; a State that does not join keeps its own program, and the bill covers any resulting shortfall with an automatic increase in contribution rates.',
             },
             {
               label: 'Employer transition floor',
-              amount: '~$184B',
-              color: 'bg-gold',
-              detail: 'During Plan Years 2–6, an employer owes the greater of its contribution or a declining share (100%, 90%, 75%, 50%, 25%, then 0% from Plan Year 7) of its prior health spending. Provisional; counted at about $184B in 2026 and about $0.4B in 2030.',
+              amount: '~$184B in 2026',
+              color: 'bg-mist',
+              detail: 'During Plan Years 2 to 6, starting on its own transition date, an employer that offered health benefits owes the greater of its contribution or a declining share (100%, then a drafted 90%, 75%, 50%, 25%, and 0% from Plan Year 7) of its inflation-adjusted prior health spending. This provision is provisional. Counted at about $184B in 2026 and about $0.4B in 2030.',
+            },
+            {
+              label: 'ACA premium credits',
+              amount: '~$112B in 2026',
+              color: 'bg-slate',
+              detail: 'Federal ACA premium tax credits redirected to the HTF. The bill starts this in Plan Year 3, so the model\'s 2026 figure is early.',
+            },
+            {
+              label: 'Co-pays',
+              amount: '~$75B in 2026',
+              color: 'bg-rule',
+              detail: 'Patient co-pays under the income-based schedule above.',
             },
           ].map(({ label, amount, color, detail }) => (
             <div class="flex items-start gap-4">
@@ -195,7 +209,7 @@ import SurplusChart from '../components/SurplusChart.astro';
               <div>
                 <div class="flex items-baseline gap-2">
                   <span class="font-semibold text-gray-800">{label}</span>
-                  <span class="text-sm font-bold text-ink">{amount}/yr</span>
+                  <span class="text-sm font-bold text-ink">{amount}</span>
                 </div>
                 <p class="text-sm text-gray-500 mt-0.5">{detail}</p>
               </div>
@@ -212,14 +226,14 @@ import SurplusChart from '../components/SurplusChart.astro';
       <h2 class="text-2xl font-bold text-ink mb-3">10-year fiscal trajectory</h2>
       <p class="text-gray-600 mb-10 max-w-2xl leading-relaxed">
         In the author's central-case model, the fund runs a small operating deficit in 2026
-        (about $26B), covered by opening reserves and a one-time $20B startup appropriation.
+        (about $26B), covered by opening reserves (the Medicare Hospital Insurance Trust Fund balance) and a startup appropriation of up to $20 billion, which the model assumes is fully available as reserves.
         It turns positive in 2027, runs thin in 2029 and 2030 (about +$12B and +$4B), and reaches about $497B a year by 2035, a cumulative balance of about
-        $1.4 trillion over ten years. This is a modeled estimate from public data, not an official score.
+        $1.4 trillion over ten years. This depends on the bill's spending cap actually being enforced; without it the ten-year result is about -$0.9 trillion. It also assumes every State joins the Medicaid Compact, and the model does not include the added cost of dental, hearing, vision and long-term care benefits. This is a modeled estimate from public data, not an official score.
       </p>
 
       <SurplusChart />
       <p class="text-xs text-gray-500 mt-3 text-center">
-        Modeled annual HTF operating balance 2026–2035, central case (2026 = Plan Year 2). The result depends on an enforced spending cap that cuts provider payment updates by about $34B in 2030, rising to about $830B in 2035; without it the ten-year result is about -$0.9 trillion. Under adverse and favorable assumptions the ten-year result ranges from roughly -$17 trillion to +$14 trillion. Reserves run about 0.55 to 0.73 months of outlays through 2030, above the bill's phased floor but below a flat one-month standard. Methodology and sources: the <a href="https://github.com/erikpt/AMERICA-Act/tree/main/Review" class="text-accent underline" target="_blank" rel="noopener">financial model workbooks and review</a>.
+        Modeled annual HTF operating balance 2026–2035, central case (2026 = Plan Year 2). The result depends on an enforced spending cap that cuts provider payment updates by about $34B in 2030, rising to about $832B in 2035; without it the ten-year result is about -$0.9 trillion. If every uncertain input went its worst way at once, or its best way at once, the ten-year result would be about -$17 trillion or +$14 trillion. These are outer bounds, not likely outcomes. Reserves run about 0.55 to 0.73 months of outlays through 2030, above the bill's phased floor but below a flat one-month standard. Methodology and sources: download the <a href="/downloads/AMERICA_Act_HTF_Model.xlsx" class="text-accent underline">financial model (Excel)</a> and the <a href="/downloads/AMERICA_Act_Sourced_Inputs.xlsx" class="text-accent underline">sourced inputs (Excel)</a>.
       </p>
 
       <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -227,7 +241,7 @@ import SurplusChart from '../components/SurplusChart.astro';
           { label: '2026 modeled balance', value: '-$26B' },
           { label: '2028 modeled balance', value: '+$56B' },
           { label: '2030 modeled balance', value: '+$4B' },
-          { label: '10-year cumulative', value: '+$1.4T' },
+          { label: '10-year cumulative, with enforced cap', value: '+$1.4T' },
         ].map(({ label, value }) => (
           <div class="bg-accent/5 border border-accent/20 rounded-lg p-4 text-center">
             <div class={`font-serif text-3xl font-bold ${value.startsWith('-') ? 'text-brick' : 'text-accent'}`}>{value}</div>
@@ -243,15 +257,14 @@ import SurplusChart from '../components/SurplusChart.astro';
     <div class="max-w-4xl mx-auto text-center">
       <h2 class="text-2xl font-bold mb-4">Built-in guardrails against waste</h2>
       <p class="text-mist mb-8 max-w-xl mx-auto leading-relaxed">
-        Administrative overhead is capped by law at 7% of HTF expenditures.
-        If costs exceed that, automatic corrective mechanisms trigger — no Congressional action required.
-        Spending targets for hospitals, primary care, long-term care, and drugs steer any required cuts first to the sector that overshoots, and large drug makers pay back a capped share of drug-spending overruns.
+        The Trust Fund's own administrative costs are capped at 7% of its total outlays. If it goes over, the excess is deducted from the next year's administrative budget and HHS must submit a corrective plan within 90 days.
+        Spending targets for hospitals, primary care, long-term care, and drugs direct required cuts to provider payment updates first to any sector that overshoots its target, after the Innovation Fund and part of the Community Health &amp; Equity Fund are cut. Large drug makers pay back a capped share of drug-spending overruns (thresholds still undecided).
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {[
-          { stat: '≤ 7%', label: 'Administrative overhead cap, enforced by statute' },
-          { stat: '0.4 → 1 month', label: 'Statutory reserve floor: 0.4 month in Plan Years 2–6, rising to one month by Plan Year 8' },
-          { stat: '10-year', label: 'CBO reviews required; GAO oversight every 5 years' },
+          { stat: '≤ 7%', label: 'Cap on the Trust Fund\'s own administrative costs' },
+          { stat: '0.4 → 1 month', label: 'Reserve floor in the draft: 0.4 month in Plan Years 2 to 6, 0.75 in Plan Year 7, one month from Plan Year 8' },
+          { stat: 'Annual', label: 'CBO and JEC reports each year; GAO review every 5 years' },
         ].map(({ stat, label }) => (
           <div class="bg-white/10 rounded-xl p-6">
             <div class="font-serif text-4xl font-bold text-gold-soft mb-2">{stat}</div>

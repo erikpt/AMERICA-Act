@@ -4,7 +4,7 @@
 ---
 
 <div class="relative" style="height: 360px;">
-  <canvas id="copay-chart" aria-label="Co-pay amounts by income tier" role="img"></canvas>
+  <canvas id="copay-chart" aria-label="Co-pay amounts by income tier for a single tax unit; thresholds double for joint filers" role="img"></canvas>
 </div>
 
 <script>
@@ -73,7 +73,7 @@
           },
           title: {
             display: true,
-            text: 'Co-pay per visit ($)',
+            text: 'Co-pay per visit or fill ($)',
             font: { family: 'Inter', size: 12 },
             color: css('--muted'),
           },

@@ -21,11 +21,11 @@
     type: 'doughnut',
     data: {
       labels: [
-        'Contributions (payer, individual, self-employed)',
+        'Contributions (payer, individual, self-employed, 1% non-wage)',
         'Medicare Realignment',
         'Medicaid & CHIP Realignment',
-        'Employer MOE (transition)',
-        'ACA Credits Redirected',
+        'Employer transition floor',
+        'ACA credits redirected (model assumes from 2026; bill: Plan Year 3)',
         'Co-pays',
       ],
       datasets: [
@@ -72,7 +72,7 @@
             label: (ctx) => {
               const total = (ctx.dataset.data as number[]).reduce((a: number, b: unknown) => a + (b as number), 0);
               const pct = (((ctx.raw as number) / total) * 100).toFixed(1);
-              return ` $${(ctx.raw as number).toLocaleString()}B — ${pct}% of modeled 2026 inflows`;
+              return ` $${(ctx.raw as number).toLocaleString()}B — ${pct}% of modeled 2026 inflows (all programs assumed fully in place)`;
             },
           },
         },
