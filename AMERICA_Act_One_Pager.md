@@ -58,7 +58,7 @@
 
 ## Links
 - **Full updated bill (Markdown):** [AMERICA Act Bill Text](Bill_Text.md)
-- **Sourced model (Excel):** [HTF_Model.xlsx](Review/Excel/HTF_Model.xlsx) and [Sourced_Inputs.xlsx](Review/Excel/Sourced_Inputs.xlsx)
+- **Sourced model (Excel):** [HTF_Model.xlsx](https://americaact.com/downloads/AMERICA_Act_HTF_Model.xlsx) and [Sourced_Inputs.xlsx](https://americaact.com/downloads/AMERICA_Act_Sourced_Inputs.xlsx)
 - **Companion constitutional amendment:** [Companion Joint Resolution](Companion_Joint_Resolution.md)
 - **Earlier back‑of‑the‑envelope appendix:** [Financial Model - Back of Envelope](Financial%20Modeling/AMERICA_Act_BOTE_updated_with_waterfall.md)
 - **Earlier microsim:** [Simulation and Reformed Model Financials](Financial%20Modeling/AMERICA_Act_microsim_and_reform_financials.md)
