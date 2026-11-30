@@ -45,4 +45,4 @@
 - Several inputs are analyst assumptions with no public source: the MOE residual and its dispersion, the retiree 10%-of-Social-Security cap haircut, the IRA/pension overlap, the 1.16 retiree scale factor, the rural-adjustment size, the overlap haircut, the chronic-condition co-pay waiver share (10%). Cohort timing of coverage is not modeled.
 - Not modeled (upside or allocation only): the Drug and Device Safeguard payback (§5(h)(4)), PBM and e-prescribing savings (§5(h)(5)) and sector-target reallocation (§5(e)(6)).
 
-Detail: `Review/Excel/HTF_Model.xlsx` (Summary, Bridge, Assumptions) and `Sourced_Inputs.xlsx`; year-by-year in `Staff Budget Scoring/`.
+Detail: download the [financial model (Excel)](https://americaact.com/downloads/AMERICA_Act_HTF_Model.xlsx) (Summary, Bridge and Assumptions sheets) and the [sourced inputs (Excel)](https://americaact.com/downloads/AMERICA_Act_Sourced_Inputs.xlsx). Year-by-year figures are in `Staff Budget Scoring/` in the repository.
