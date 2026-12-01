@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 
 const coverageItems = [
   {
     category: 'Primary & Preventive',
-    icon: '🩺',
+    icon: 'stethoscope',
     services: [
       'Primary care visits',
       'Annual wellness exams',
@@ -15,7 +16,7 @@ const coverageItems = [
   },
   {
     category: 'Specialist & Hospital',
-    icon: '🏥',
+    icon: 'hospital',
     services: [
       'Specialist consultations',
       'Emergency room and urgent care',
@@ -26,7 +27,7 @@ const coverageItems = [
   },
   {
     category: 'Mental Health',
-    icon: '🧠',
+    icon: 'mind',
     services: [
       'Therapy and psychiatry, covered from the day your coverage starts',
       'Substance use treatment and detox',
@@ -37,7 +38,7 @@ const coverageItems = [
   },
   {
     category: 'Prescription Drugs',
-    icon: '💊',
+    icon: 'pill',
     services: [
       'Prescription drugs on the national formulary, with an exception process when your prescriber shows medical necessity',
       'No coverage gaps or donut holes',
@@ -47,7 +48,7 @@ const coverageItems = [
   },
   {
     category: 'Dental & Vision',
-    icon: '👁️',
+    icon: 'eye',
     services: [
       'Preventive cleanings and exams',
       'Fillings and medically necessary dental work',
@@ -58,7 +59,7 @@ const coverageItems = [
   },
   {
     category: 'Maternity & Reproductive',
-    icon: '🤱',
+    icon: 'heart',
     services: [
       'Prenatal and postnatal care',
       'Labor and delivery',
@@ -70,7 +71,7 @@ const coverageItems = [
   },
   {
     category: 'Long-Term Care (from Plan Year 4, after a required cost certification)',
-    icon: '🏠',
+    icon: 'home',
     services: [
       'Home- and community-based services such as personal care, respite and adult day health',
       'Skilled nursing facility care',
@@ -80,7 +81,7 @@ const coverageItems = [
   },
   {
     category: 'Telehealth',
-    icon: '💻',
+    icon: 'laptop',
     services: [
       'Telemedicine visits: providers are paid 80% of the in-person rate. Your co-pay is the same as for the equivalent in-person visit',
             'Platforms must meet federal cybersecurity standards',
@@ -118,7 +119,7 @@ const coverageItems = [
       {coverageItems.map(({ category, icon, services }) => (
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="flex items-center gap-3 mb-4">
-            <span class="text-2xl">{icon}</span>
+            <span class="text-accent"><Icon name={icon} class="w-7 h-7" /></span>
             <h2 class="text-lg font-semibold text-ink">{category}</h2>
           </div>
           <ul class="space-y-2">

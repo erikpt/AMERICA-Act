@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 ---
 
 <!-- Hub-and-spoke flow: contributions → HTF → care -->
@@ -9,12 +10,12 @@
     <!-- Left: Funding sources -->
     <div class="flex flex-col gap-3 lg:text-right">
       {[
-        { icon: '👷', label: 'Worker payroll contribution' },
-        { icon: '🏢', label: 'Employer contribution' },
-        { icon: '🏛️', label: 'Medicare, Medicaid (in participating States) and ACA subsidy realignment' },
+        { icon: 'person', label: 'Worker payroll contribution' },
+        { icon: 'office', label: 'Employer contribution' },
+        { icon: 'landmark', label: 'Medicare, Medicaid (in participating States) and ACA subsidy realignment' },
       ].map(({ icon, label }) => (
         <div class="flex lg:flex-row-reverse items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-steel/10 flex items-center justify-center text-xl flex-shrink-0">{icon}</div>
+          <div class="w-10 h-10 rounded-full bg-steel/10 flex items-center justify-center text-steel flex-shrink-0"><Icon name={icon} class="w-5 h-5" /></div>
           <span class="text-sm font-medium text-gray-700">{label}</span>
         </div>
       ))}
@@ -47,12 +48,12 @@
     <!-- Right: Care recipients -->
     <div class="flex flex-col gap-3">
       {[
-        { icon: '🩺', label: 'Doctors & specialists' },
-        { icon: '🏥', label: 'Hospitals & facilities' },
-        { icon: '💊', label: 'Pharmacies & drugs' },
+        { icon: 'stethoscope', label: 'Doctors & specialists' },
+        { icon: 'hospital', label: 'Hospitals & facilities' },
+        { icon: 'pill', label: 'Pharmacies & drugs' },
       ].map(({ icon, label }) => (
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-xl flex-shrink-0">{icon}</div>
+          <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent flex-shrink-0"><Icon name={icon} class="w-5 h-5" /></div>
           <span class="text-sm font-medium text-gray-700">{label}</span>
         </div>
       ))}

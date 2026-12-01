@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 
 const faqs = [
   {
@@ -70,37 +71,37 @@ const faqs = [
         {[
           {
             title: 'Healthcare Trust Fund (HTF)',
-            icon: '🏦',
+            icon: 'landmark',
             body: 'A dedicated federal fund — the single payer for essential services. A board of trustees, a Chief Actuary who cannot be directed on certifications, public reserve reporting, and statutory limits on withholding or redirecting the fund protect its integrity. A constitutional amendment is proposed separately but is not part of the bill.',
           },
           {
             title: 'Medical Advisory Committee',
-            icon: '🎲',
+            icon: 'dice',
             body: 'Two physicians per state, selected by lottery from licensed practitioners. Reviews the essential benefit list every two years and recommends changes. Advisory: the Secretary adopts changes by rule, and Congress can block rules that remove or restrict a benefit.',
           },
           {
             title: 'Progressive funding',
-            icon: '📊',
+            icon: 'chart',
             body: 'Contributions on gross pay (W-2 and 1099 alike) with no income cap: workers pay 8% to 15% on marginal brackets above about 105% of the poverty line (nothing below), and employers pay 10.58% to 25.25%. Retirees pay on pension and retirement-account income. Existing Medicare funding, and Medicaid funding in States that join, is redirected.',
           },
           {
             title: 'Anti-fraud & transparency',
-            icon: '🔍',
+            icon: 'search',
             body: 'AI-powered fraud detection, mandatory price transparency, and a National Health Portal with a free NHP Card. The Trust Fund\'s own administrative costs are capped at 7% of its outlays, with a corrective plan required if exceeded.',
           },
           {
             title: 'Provider payment',
-            icon: '🩺',
+            icon: 'stethoscope',
             body: 'Medicare-level base rates indexed to Core CPI. 10% higher payment for rural-area services. E-prescribing is required from Plan Year 3, and the HTF pays pharmacies directly, with no pharmacy benefit manager in the middle for covered drugs. Simpler billing is intended to reduce administrative work. Annual payment updates can be reduced if spending would exceed the Aggregate Outlay Cap.',
           },
           {
             title: 'Innovation fund',
-            icon: '🔬',
+            icon: 'flask',
             body: '1% of the prior year\'s outlays for an Innovation Fund (cut first if spending would exceed the cap). A reserve equal to 2% of the prior year\'s outlays for declared emergencies. GAO reviews every five years.',
           },
         ].map(({ title, icon, body }) => (
           <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
-            <div class="text-2xl mb-3">{icon}</div>
+            <div class="text-accent mb-3"><Icon name={icon} class="w-7 h-7" /></div>
             <h3 class="font-semibold text-ink mb-2">{title}</h3>
             <p class="text-sm text-gray-600 leading-relaxed">{body}</p>
           </div>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout
@@ -25,28 +26,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
           {
-            icon: '💬',
+            icon: 'chat',
             title: 'Share your experience',
             body: 'Patients and families: your stories expose the real gaps this act is designed to close. Open an issue on GitHub to share what you\'ve faced. Issues are public, so leave out names, diagnoses and other private details.',
             cta: 'Open an issue',
             href: 'https://github.com/erikpt/AMERICA-Act/issues/new',
           },
           {
-            icon: '📝',
+            icon: 'document',
             title: 'Propose an amendment',
             body: 'If you see something in the bill that\'s wrong, incomplete, or could be improved — submit a pull request with your proposed change and your reasoning.',
             cta: 'Submit a pull request',
             href: 'https://github.com/erikpt/AMERICA-Act/pulls',
           },
           {
-            icon: '🔬',
+            icon: 'flask',
             title: 'Contribute research',
             body: 'Data scientists, health economists, clinicians: bring evidence. Open an issue with your sources, or add them to the Background Information folder in the repository.',
             cta: 'View the repository',
             href: 'https://github.com/erikpt/AMERICA-Act/tree/main/Background%20Information',
           },
           {
-            icon: '🏛️',
+            icon: 'landmark',
             title: 'Contact your representatives',
             body: 'Call or write your Senators and House member. Tell them what you think of the draft, whether you support it or not.',
             cta: 'Find your representatives',
@@ -54,7 +55,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           },
         ].map(({ icon, title, body, cta, href }) => (
           <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 flex flex-col">
-            <div class="text-3xl mb-4">{icon}</div>
+            <div class="text-accent mb-4"><Icon name={icon} class="w-8 h-8" /></div>
             <h3 class="font-semibold text-ink mb-2">{title}</h3>
             <p class="text-sm text-gray-600 leading-relaxed flex-1">{body}</p>
             <a

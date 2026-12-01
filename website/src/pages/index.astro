@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CoPayChart from '../components/CoPayChart.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout title="Healthcare for Every Citizen and Lawful Resident.">
@@ -66,38 +67,38 @@ import Timeline from '../components/Timeline.astro';
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
           {
-            icon: '🗺️',
+            icon: 'map',
             title: 'Choose your doctor',
             body: 'No networks and no prior authorization. You can see any provider that has a participation agreement with the Trust Fund, and providers may not limit your appointments because of expected cost, health status or co-pay tier.',
           },
           {
-            icon: '🔒',
+            icon: 'lock',
             title: 'Coverage that follows you',
             body: 'Your eligibility does not depend on your job. Once your coverage starts, changing jobs, starting a business or retiring does not change it, as long as you remain a citizen, national or lawful resident.',
           },
           {
-            icon: '🧠',
+            icon: 'mind',
             title: 'Mental health built in',
             body: 'Behavioral health and substance use treatment from the day your coverage starts, and basic dental, hearing and vision from Plan Year 3. They are part of the core benefit, not add-ons.',
           },
           {
-            icon: '🚫',
+            icon: 'ban',
             title: 'No balance billing',
             body: 'For Essential Services from a participating provider, balance billing is prohibited and the provider cannot ask for a deposit. What the Trust Fund pays plus your co-pay is payment in full.',
           },
           {
-            icon: '📋',
+            icon: 'clipboard',
             title: 'Your records follow you',
             body: 'There are no networks. Any participating provider can verify your coverage in real time through the National Health Portal, which also holds your health records. The bill adds patient data ownership and requires providers to send records to your new provider with your consent. A free NHP Card, on paper or digital, shows your coverage.',
           },
           {
-            icon: '💊',
+            icon: 'pill',
             title: 'No co-pays for some chronic care',
             body: 'Starting in Plan Year 3, a short list of chronic conditions (the draft says no more than 10, for example insulin-dependent diabetes, end-stage renal disease and heart failure) has no co-pay for the services in a published care protocol. The Medical Advisory Committee recommends the list and the Secretary adopts it.',
           },
         ].map(({ icon, title, body }) => (
           <div class="bg-white rounded-lg p-6 border border-gray-200 hover:border-accent/40 transition-shadow">
-            <div class="text-3xl mb-3">{icon}</div>
+            <div class="text-accent mb-3"><Icon name={icon} class="w-8 h-8" /></div>
             <h3 class="font-semibold text-ink mb-2">{title}</h3>
             <p class="text-gray-600 text-sm leading-relaxed">{body}</p>
           </div>
