@@ -129,10 +129,14 @@ def waive(mask):
 
 
 rows = []
-for name, (codes, ins) in list(CONDS.items()) + [("Diabetes-insulin + heart failure combined (ESRD not estimable)", (None, None))]:
+NINE = [n for n in CONDS if "insulin users" not in n and "kidney" not in n]
+COMBOS = {"Diabetes-insulin + heart failure combined (ESRD not estimable)": CAND3,
+          "All measurable candidates above (8, incl. hypertension), combined": NINE,
+          "Same, without hypertension (7), combined": [n for n in NINE if "Hypertension" not in n]}
+for name, (codes, ins) in list(CONDS.items()) + [(k, (None, v)) for k, v in COMBOS.items()]:
     if codes is None:
         ev_ids, persons = set(), set()
-        for n in CAND3:
+        for n in ins:
             cc, ii = CONDS[n]
             l = clnk.merge(cond[match(cc)], on="CONDIDX")
             if ii:
