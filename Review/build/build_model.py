@@ -173,6 +173,8 @@ raw("pr35", "PR-35")
 raw("pr41", "PR-41")
 raw("pr42", "PR-42")
 raw("pr43", "PR-43")
+raw("nb09", "NB-09")
+raw("nci24", "NHE-390")
 raw("pr44", "PR-44")
 raw("pr45", "PR-45")
 raw("nb01", "NB-01")
@@ -368,6 +370,9 @@ ts("ihs", "Indian Health Service (2024 level grown with VA+DoD)", ["={r:ihs2024}
 ts("vadodihs", "VA + DoD + IHS (kept outside HTF, §4(b)(4), §5(b))", ["={col}{ts:vadod}+{col}{ts:ihs}"] * 10, "derived")
 ts("phc_trend", "Sourced HTF service base at CMS trend = NHE x PHC share - VA/DoD/IHS", ["={col}{ts:nhe}*{col}{ts:phc_share}-{col}{ts:vadodihs}"] * 10, "derived")
 ts("medicaid", "Medicaid (Title XIX, federal+state)", series(nhe_ids(72)) + [EXTRAP], "NHE-072..NHE-080", "2035 extrapolated", ex_flags)
+ts("mcd_nci", "Medicaid net cost of health insurance (managed-care admin and margin)", series(nhe_ids(392)) + [EXTRAP], "NHE-392..NHE-400", "2035 extrapolated", ex_flags)
+ts("mcd_phc", "Medicaid + CHIP personal health care (Medicaid less net cost of insurance, plus CHIP)",
+   ["={col}{ts:medicaid}-{col}{ts:mcd_nci}+{col}{ts:chip}"] * 10, "derived", "Cost a non-Compact State keeps as first payer (§25(c))")
 ts("hi_src", "HI payroll tax income (Trustees)", [lv(f"MCR-{11 + 5 * i:03d}") for i in range(10)], "MCR-011..MCR-056 (step 5)", "2033+ hypothetical (fund depleted) but payroll tax still collected")
 ts("bd_src", "Parts B+D general revenue (Trustees)", [lv(f"MCR-{147 + 2 * i:03d}") for i in range(10)], "MCR-147..MCR-165 (odd)", "2026 Part B includes ~$5.8B timing shift")
 ts("cpi_pct", "CBO Core CPI-U growth (percent)", [lv(f"CPI-{12 + i:03d}") for i in range(10)], "CPI-012..CPI-021", "", fmt="0.000")
@@ -526,6 +531,8 @@ param("mcd_path", "Medicaid path (1 = NHE projection; 0 = repo 950 at 2.9%)", 8,
 param("mcd_mode", "Medicaid MOE indexing (0 trend; 1 state share at Core CPI; 2 all at Core CPI)", 8, "switch", 0, 0, 1, 2, -1,
       "MCD-002, MCD-001; CPI-012..021", "§5(a)(4)", FMT_I)
 param("chip_incl", "Include CHIP in redirected Medicaid flows", 8, "switch", 0, 0, 1, 1, 1, "NHE-540..548", "", FMT_I)
+param("nj_share", "Share of State Medicaid/CHIP funds in States without a Compact (§25(c))", 8, "share", 0, 0, 0, 0, 0, "§25",
+      "Loses that share of federal + State Medicaid/CHIP inflow; the HTF avoids that share of Medicaid/CHIP PHC as first payer (scenarios ST25/50/100)", FMT_P)
 # --- group 9: co-pays, non-wage, SECA
 param("copay2026", "Co-pays 2026 (provider revenue under bill v2; modeled as an offset)", 9, "$B", "={r:rp_copay}", "=" + CP_64, "=" + CP_ADJ, "=" + CP_BOTTOMUP, 1,
       "SOI_*; MEPS_U*; MEPS_SHARE_*; POP-015", "")
@@ -696,6 +703,11 @@ LEVERS = [
 ]
 for lid, nm, ov in LEVERS:
     SCEN.append(dict(id=lid, name=f"Lever: {nm}", desc="Policy lever on D", flags=ALL1, ovr=ov))
+for k in (25, 50, 100):
+    SCEN.append(dict(id=f"ST{k}", name=f"ST{k} = D, {k}% of State Medicaid/CHIP funds without a Compact",
+                     desc="§25(c): State stays first payer; its federal and State Medicaid/CHIP money is not redirected", flags=ALL1, ovr={"nj_share": k / 100}))
+for k in (50, 100):
+    SCEN.append(dict(id=f"H{k}", name=f"H{k} = D, ${k}B startup grant", desc="§7(f)(2) size sensitivity", flags=ALL1, ovr={"startup_amt": k}))
 
 
 # ----------------------------------------------------------------------------- layout
@@ -994,7 +1006,8 @@ ER = [  # (key, label, fmt, total?)  order defines offsets
     ("otc", "Less: OTC / other non-durable products", FMT_B, True), ("rep", "Provider repricing to Medicare", FMT_B, True),
     ("ind", "Induced demand / coverage expansion", FMT_B, True), ("sa", "Savings: admin + insurer profit", FMT_B, True),
     ("sd", "Savings: drugs", FMT_B, True), ("ss", "Savings: site-neutral", FMT_B, True), ("sg", "Savings: global budgets", FMT_B, True),
-    ("rur", "Rural adjustment", FMT_B, True), ("sub", "Service subtotal", FMT_B, True), ("adm", "Admin operations", FMT_B, True),
+    ("rur", "Rural adjustment", FMT_B, True),
+    ("nj", "Less: Medicaid/CHIP PHC in non-Compact States (State pays first, §25(c))", FMT_B, True), ("sub", "Service subtotal", FMT_B, True), ("adm", "Admin operations", FMT_B, True),
     ("inn", "Innovation Fund", FMT_B, True), ("sb", "Surge-fund base (projected / prior-year outlays)", FMT_B, False),
     ("sur", "Surge fund top-up (outside cap)", FMT_B, True), ("pre", "Outlays before carve-outs (carve-out base)", FMT_B, True),
     ("chefr", "CHEF rate (only if additive)", FMT_P, False), ("chef", "CHEF (additive case)", FMT_B, True), ("aff", "Affordability credits (additive case)", FMT_B, True),
@@ -1097,7 +1110,7 @@ def build_engine(wb):
             fs, m26 = f"{C('mcd_fed24')}/{C('mcd_tot24')}", T('medicaid', '$C')
             f["mcd"] = (f"=IF({P('mcd_path')}=1,IF({P('mcd_mode')}=2,{m26}*{T('cidx_src', c)},"
                         f"{T('medicaid', c)}*{fs}+IF({P('mcd_mode')}=1,{m26}*(1-{fs})*{T('cidx_src', c)},{T('medicaid', c)}*(1-{fs})))"
-                        f"+{P('chip_incl')}*{T('chip', c)},{T('mcd_repo', c)})")
+                        f"+{P('chip_incl')}*{T('chip', c)},{T('mcd_repo', c)})*(1-{P('nj_share')})")
             f["aca"] = f"={P('aca_on')}*{T('ptc', c)}"
             f["prem"] = (f"=CHOOSE({P('prem_mode')}+1,0,{T('prem_bd', c)}*{PY('prem_keep', py)}+{T('prem_oth', c)},"
                          f"{T('prem_bd', c)}+{T('prem_oth', c)},{T('prem_oth', c)})")
@@ -1125,7 +1138,12 @@ def build_engine(wb):
                 ph = f"IF({P('phase_path')}=1,{PY(f'ph_{lever}_bill', pyx)},{PY(f'ph_{lever}_repo', pyx)})"
                 f[k] = f"=-({ss})*{ph}*{c}{R('idx')}"
             f["rur"] = f"={P('rural')}*{c}{R('idx')}"
-            f["sub"] = f"=SUM({c}{R('base')}:{c}{R('rur')})"
+            # §25(c): Medicaid/CHIP PHC (with the Medicaid-to-Medicare uplift netted in repricing, PR-42 + half PR-43, phased
+            # like repricing) and the proportional share of savings and rural add-on, for the non-Compact share.
+            upl = f"({C('pr42')}+0.5*{C('pr43')})/({C('nb09')}-{C('nci24')})"
+            f["nj"] = (f"=-{P('nj_share')}*({T('mcd_phc', c)}*(1+{upl}*{c}{R('rs')})+{T('mcd_phc', c)}/({c}{R('base')}+{c}{R('otc')})"
+                       f"*({c}{R('rur')}+{c}{R('sa')}+{c}{R('sd')}+{c}{R('ss')}+{c}{R('sg')}))")
+            f["sub"] = f"=SUM({c}{R('base')}:{c}{R('nj')})"
             f["adm"] = f"={P('admin_rate')}*{c}{R('sub')}"
             f["inn"] = f"={P('innov_rate')}*{c}{R('sub')}"
             f["sb"] = f"={c}{R('sub')}+{c}{R('adm')}+{c}{R('inn')}" if i == 0 else f"={p}{R('OUT')}"
@@ -1171,7 +1189,7 @@ def build_engine(wb):
                 put(ws, f"M{R(k)}", f"=SUM(C{R(k)}:L{R(k)})", fmt)
         # Independent recomputation (column N): balance from component rows, bypassing every subtotal.
         put(ws, f"N{R('bal')}", (f"=ABS(SUM(C{R('er')}:L{R('ret')})+SUM(C{R('moe')}:L{R('moe')})+SUM(C{R('hi')}:L{R('cp')})"
-                                 f"-SUM(C{R('base')}:L{R('rur')})-SUM(C{R('adm')}:L{R('inn')})-SUM(C{R('sur')}:L{R('sur')})"
+                                 f"-SUM(C{R('base')}:L{R('nj')})-SUM(C{R('adm')}:L{R('inn')})-SUM(C{R('sur')}:L{R('sur')})"
                                  f"-SUM(C{R('chef')}:L{R('wrk')})-SUM(C{R('capcut')}:L{R('capcut')})-SUM(C{R('repay')}:L{R('repay')})"
                                  f"-SUM(C{R('bal')}:L{R('bal')}))"), "0.000000")
         put(ws, f"N{R('mon')}", (f"=ABS(C{R('mon')}-(C{R('open')}+C{R('bal')})/(C{R('OUT')}/12))"
