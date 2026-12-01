@@ -102,6 +102,12 @@ CIDX = [1.0]
 for i in range(1, 10):
     CIDX.append(CIDX[-1] * (1 + CPI[i]))
 FED_SHARE = v("MCD-002") / v("MCD-001")
+# §25(c) non-Compact States: Medicaid + CHIP personal health care the HTF does not pay as first payer
+# (Medicaid NHE less Medicaid net cost of insurance, plus CHIP), and the Medicaid-to-Medicare uplift the
+# central repricing already nets out (PR-42 + half of PR-43, on 2024 Medicaid PHC).
+MCD_NCI = extend([v(f"NHE-{392 + i}") for i in range(9)])
+MCD_PHC = [m - n + c for m, n, c in zip(MCD, MCD_NCI, CHIP)]
+MCD_UPLIFT = (v("PR-42") + 0.5 * v("PR-43")) / (v("NB-09") - v("NHE-390"))
 
 # ---------------------------------------------------------------- wage distribution (SSA 2023, 59 bins)
 with open(WORK / "data" / "ssa_netcomp_2023_bins.csv") as f:
@@ -247,6 +253,7 @@ def params():
         "bd_path": (6, 0, 1, 1, 1, 0),
         "prem_mode": (7, 0, 0, 1, 2, 1),
         "mcd_path": (8, 0, 1, 1, 1, 0), "mcd_mode": (8, 0, 0, 1, 2, -1), "chip_incl": (8, 0, 0, 1, 1, 1),
+        "nj_share": (8, 0, 0, 0, 0, 0),
         "dcc_share": (9, 0, 0.05, 0.10, 0.20, -1),
         "copay2026": (9, REPO["copay"], cp64, cpa, cps, 1), "copay_growth": (9, 0, 1, 1, 1, 0),
         "nonwage2026": (9, 0, 20.3 * scale, (20.3 + 25.1) / 2 * scale, 25.1 * scale, 1),
@@ -347,6 +354,7 @@ def run(p, detail=False):
             mcd = m + p["chip_incl"] * CHIP[i]
         else:
             mcd = REPO["mcd"] * (1 + REPO["bdmcd_g"]) ** i
+        mcd *= 1 - p["nj_share"]          # §25(c): no federal or State Medicaid/CHIP money from non-Compact States
         aca = p["aca_on"] * PTC[i]
         prem = {0: 0.0, 1: PREM_BD[i] * PREM_KEEP(py) + PREM_OTH[i], 2: PREM_BD[i] + PREM_OTH[i], 3: PREM_OTH[i]}[int(p["prem_mode"])]
         cp = p["copay2026"] * (CIDX[i] if p["copay_growth"] == 1 else (1 + REPO["copay_g"]) ** i)
@@ -366,7 +374,10 @@ def run(p, detail=False):
                "site": (1 - rs) * p["ss_site"] + rs * p["ss_site_post"],
                "glob": p["ss_global"] - h * max(0.0, p["ss_global"] - v("CG-36"))}
         sav = sum(ss * (BILL_PH if p["phase_path"] == 1 else REPO_PH)[lev_k][pyx] * idx for lev_k, ss in lev.items())
-        sub = base + rep + ind - sav + p["rural"] * idx
+        # §25(c): in non-Compact States the State program stays first payer, so the HTF avoids their Medicaid/CHIP PHC
+        # (with the uplift to Medicare rates, phased like repricing) and the proportional share of savings and rural add-on.
+        nj = p["nj_share"] * (MCD_PHC[i] * (1 + MCD_UPLIFT * rs) + MCD_PHC[i] / base * (p["rural"] * idx - sav))
+        sub = base + rep + ind - sav + p["rural"] * idx - nj
         adm, inn = p["admin_rate"] * sub, p["innov_rate"] * sub
         if p["surge_mode"] == 1:
             sur = p["surge_rate"] * sub
@@ -450,6 +461,10 @@ def scenario_params():
     S["P_DCC_LO"] = resolve(ALL, ovr={"dcc_share": 0.05})
     S["P_DCC_HI"] = resolve(ALL, ovr={"dcc_share": 0.20})
     S["P_DCC_OFF"] = resolve(ALL, ovr={"dcc_share": 0.0})
+    for k in (25, 50, 100):
+        S[f"ST{k}"] = resolve(ALL, ovr={"nj_share": k / 100})
+    for k in (50, 100):
+        S[f"H{k}"] = resolve(ALL, ovr={"startup_amt": float(k)})
     return S
 
 
