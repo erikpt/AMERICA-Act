@@ -3,7 +3,7 @@
 
 No networks. No denials. Essential care for U.S. citizens, nationals and lawful residents — no matter your job, income, or health history.
 
-*In a State that has not joined the program's Medicaid Compact, Medicaid and CHIP enrollees stay in their State program, with a base tier of care (emergency, preventive and primary care) from the national program.*
+*In a State that has not joined the program's Medicaid Compact, Medicaid and CHIP enrollees stay in their State program, with a base tier of care (emergency-room, preventive and primary care) from the national program.*
 
 ---
 
