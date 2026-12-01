@@ -593,8 +593,8 @@ The contributions under Section 5(a) apply only to Covered Compensation paid, an
 The rules for employee benefit plans, including multiemployer funds, are stated once, in Section 10(e); the amendments to ERISA are directed by Section 24(b)(5).
 
 #### (b) Worker Transition & Reskilling Fund.
-1. **Purpose.** Provide **training**, **wage insurance** (up to 70% wage replacement for 12 months, capped at an amount set by rule), **relocation grants**, and **career services** to workers displaced by this Act from health‑insurance issuers, third‑party administrators, and health‑care billing and claims administration, as defined by rule of the Secretary of Labor.  
-2. **Administration & Funding.** Administered by HHS/Labor; funded **within the Aggregate Outlay Cap** up to **0.2% of prior‑Plan‑Year HTF outlays**, prioritized using evidence of displacement. *[DECISION NEEDED: the wage‑insurance dollar cap and a sunset date for the Fund.]*  
+1. **Purpose.** Provide **training**, **wage insurance** (up to 70% wage replacement for 12 months, capped at **[$20,000]** per worker), **relocation grants**, and **career services** to workers displaced by this Act from health‑insurance issuers, third‑party administrators, and health‑care billing and claims administration, as defined by rule of the Secretary of Labor.  
+2. **Administration & Funding.** Administered by HHS/Labor; funded **within the Aggregate Outlay Cap** up to **0.2% of prior‑Plan‑Year HTF outlays**, prioritized using evidence of displacement. The Fund ends at the close of Plan Year **[10]** unless Congress renews it by law. The Comptroller General shall review the Fund and report to Congress in Plan Year **[8]**.  
 3. **Reporting.** Annual public report on enrollments, outcomes, and budget.
 
 ---
