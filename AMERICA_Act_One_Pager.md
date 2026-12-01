@@ -53,7 +53,7 @@
 - **Plan Year 1:** Stand up HTF & Portal; publish fee schedules and the site‑neutral schedule; pilot hospital budgets. No contributions and no coverage changes.  
 - **Plan Year 2:** Consolidate Medicare (HI + Parts B/D) into HTF; coverage and contributions begin for Medicare, uninsured people and employers with a Year 2 transition date; national global budgets; Employer MOE floor at 100% for those employers.  
 - **Plan Years 3–4:** Medicare Advantage, federal employee, exchange and (in Compact States) Medicaid/CHIP cohorts join; dental, hearing and vision (Year 3) and, subject to an actuarial certification, LTSS (Year 4) become essential services; employer MOE floor steps down.  
-- **Plan Years 2–5:** Phase out private insurance for essentials as each cohort’s date arrives; preserve supplemental markets. Each phase needs actuary, OMB and readiness certifications 90 days ahead; a phase that fails certification is delayed 12 months at a time.
+- **Plan Years 2–5:** Phase out private insurance for essentials as each cohort’s date arrives; preserve supplemental markets. Employers move by size, largest first (bracketed tiers: 1,000+ employees in Year 2, 100–999 in Year 3, 25–99 in Year 4, under 25 in Year 5), and any employer may elect an earlier date. Each phase needs actuary, OMB and readiness certifications 90 days ahead; a phase that fails certification is delayed 12 months at a time.
 
 ## Links
 - **Full updated bill (Markdown):** [AMERICA Act Bill Text](Bill_Text.md)
