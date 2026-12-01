@@ -164,3 +164,40 @@ for g in (20, 50, 100, 225):
     show(f"${g}B grant: reserve months", r["mon"], 2)
     show(f"${g}B grant: reserves $B", r["res"])
     print(f"{'':44s}years below 1.0 month: {yrs1}; balances 2026-30 {fmt(r['bal'][:5])} (unchanged by the grant)")
+
+# ---------------------------------------------------------------- 7. Owner parity (marker #5, Batch 5) - SENSITIVITY, not an estimate
+# Outside the Engine: added inflow only (no outlay or MOE interaction: pass-through income is not employer health spending).
+# Base: SOI TY2023 Table 1.4 net income less loss, by AGI band, scaled to 2026 with the model's wage scaling and grown with
+# the CBO wage index. Combined marginal rates (employer-equivalent + individual) by band are bounds, not a distribution.
+print("\n=== 7. Active-owner parity SENSITIVITY (not an estimate)")
+v = ref.v
+SC = v("DER_WS_2026") / v("BEA_A034RC_2023")
+BANDS = {  # band: (S-corp + partnership net, low combined rate, high combined rate)
+    ">500k": (v("SOI_Scorporatio_>500k") + v("SOI_Partnership_>500k"), 0.2125 + 0.095, 0.2525 + 0.12),
+    "200-500k": (v("SOI_Scorporatio_200k-500k") + v("SOI_Partnership_200k-500k"), 0.1058 + 0.095, 0.1725 + 0.095),
+    "<200k": (v("SOI_Scorporatio_all") + v("SOI_Partnership_all") - v("SOI_Scorporatio_>500k") - v("SOI_Partnership_>500k")
+              - v("SOI_Scorporatio_200k-500k") - v("SOI_Partnership_200k-500k"), 0.1058 + 0.08, 0.1058 + 0.095),
+}
+WIDX = ref.WIDX[1]
+print("TY2023 base by band ($B):", {k: round(b[0], 1) for k, b in BANDS.items()}, "scale to 2026:", round(SC, 4))
+print(f"{'active':>7s} {'in base':>8s} | {'added base 2026':>15s} | {'revenue 2026 low-high':>22s} | {'2030':>13s} | {'10-yr low-high':>17s} "
+      f"| {'min months':>11s} | {'equiv. pts':>10s} | {'adjuster rate cut':>17s}")
+for act in (0.3, 0.5, 0.7, 0.9):
+    for inb in (0.3, 0.5, 0.7):
+        out = []
+        for rate_ix in (1, 2):
+            base26 = sum(b[0] for b in BANDS.values()) * SC * act * (1 - inb)
+            gross = sum(b[0] * b[rate_ix] for b in BANDS.values()) * SC * act * (1 - inb)
+            # Parity replaces the 1% non-wage charge on active income above $400k AGI (proxy: the >$500k band, plus all of 200-500k for the high bound)
+            one = 0.01 * SC * act * (1 - inb) * (BANDS[">500k"][0] + (BANDS["200-500k"][0] if rate_ix == 2 else 0))
+            rev = [(gross - one) * WIDX[i] for i in range(10)]
+            cum, mon = 0.0, []
+            for i in range(10):
+                cum += rev[i]
+                mon.append((RD["res"][i] + cum) / (RD["OUT"][i] / 12))
+            # Adjuster: +1 pt on both shares of the added base raises the per-point yield; same revenue needs 1/(1+d) pts.
+            d = base26 * 0.02 / RPP[0]
+            out.append((rev, sum(rev), min(mon), rev[0] / RPP[0], 1 - 1 / (1 + d), base26))
+        lo, hi = out
+        print(f"{act:7.0%} {inb:8.0%} | {lo[5]:15.1f} | {lo[0][0]:9.1f} - {hi[0][0]:9.1f} | {lo[0][4]:5.1f} - {hi[0][4]:5.1f} | "
+              f"{lo[1]:7.0f} - {hi[1]:7.0f} | {lo[2]:4.2f} - {hi[2]:4.2f} | {lo[3]:4.2f}-{hi[3]:4.2f} | {lo[4]:16.1%}")
