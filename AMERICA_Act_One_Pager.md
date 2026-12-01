@@ -5,7 +5,7 @@
 ---
 
 ## What AMERICA Act Does
-- **Universal coverage** for essential services (modeled on Medicare benefits) for all citizens, nationals and lawful residents. Visitors are billed the Trust Fund rate plus a 20% administrative fee; emergency, pregnancy‑related and communicable‑disease care is available to anyone present.
+- **Universal coverage** for essential services (modeled on Medicare benefits) for all citizens, nationals and lawful residents. A citizen living abroad is covered for emergency care here, and for other care here only with a contribution history (bracketed 40 quarters). Visitors are billed the Trust Fund rate plus a 20% administrative fee; emergency, pregnancy‑related and communicable‑disease care is available to anyone present.
 - **Hybrid model:** keep **supplemental private insurance** and **HSAs** for non‑essential services and amenities.
 - **Free choice of providers:** no networks, no prior auth for essentials; telemedicine covered, paid at 80% of the in‑person rate, with the same co‑pay as an in‑person visit.
 

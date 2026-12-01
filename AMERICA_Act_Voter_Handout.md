@@ -5,7 +5,7 @@
 
 ## The basics
 
-The AMERICA Act covers essential healthcare for every U.S. citizen, U.S. national and lawful resident. One national program pays for essential care. Your doctor gets paid. You get care. No insurance company in the middle deciding what's covered.
+The AMERICA Act covers essential healthcare for every U.S. citizen, U.S. national and lawful resident. (A citizen who lives abroad is covered for emergency care while in the U.S.; for other care here, the citizen needs a history of paying in, proposed at 40 quarters.) One national program pays for essential care. Your doctor gets paid. You get care. No insurance company in the middle deciding what's covered.
 
 Hospitals and doctors stay private; the program pays them in place of insurers. You choose who you see. What changes is who pays the bill, and how much you owe.
 
