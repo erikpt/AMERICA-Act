@@ -458,3 +458,40 @@ for s in (25, 50, 100):
             cum += bal[i]
             mon.append((opening(D) + cum) / (out[i] / 12))
         print(f"   {k:5s}: 10-yr {sum(bal):7.1f} (change {sum(bal) - r['cum'][-1]:+7.1f}); min months {min(mon):.2f}; balance 2026-30 {fmt(bal[:5])}")
+
+# ---------------------------------------------------------------- 11. Narrow reading of §25(c)(3)(A) (author decision)
+# Emergency care = ER screening and stabilization only (the admission after it is State-paid); normal §4(d) co-pays apply
+# to base-tier services, so the lost-co-pay offset is dropped; State repays its FMAP share of primary care + emergency delivery.
+print("\n=== 11. Carve-out, narrow emergency reading")
+
+
+def narrow(er_up, comm, emerg, st):
+    svc = ((MB["preventive_visits"] + MB["primary_visits"]) * PHYS + MB["er_visits"] * er_up + comm * MB["communicable_linked_all"] * er_up) * G24_26
+    dlv = BIRTHS * MCD_BIRTH * emerg * MB["birth_stay_mean_usd"] * er_up / 1e9 * G24_26
+    reimb = st * (MB["primary_visits"] * PHYS * G24_26 + dlv)
+    return svc, dlv, reimb, (svc + dlv) * (1 + ADM) - reimb
+
+
+NCASE = {"low": (1.0, 0, 0.5, 0.5), "high": (HOSP_HI, 1, 1.0, 0.1)}
+for k, a in NCASE.items():
+    svc, dlv, rb, net = narrow(*a)
+    print(f"{k:5s} 100%, 2026 $B: base tier {svc:5.1f}  emergency delivery {dlv:5.1f}  State reimbursement {rb:4.1f}  net HTF cost {net:5.1f}")
+mid = (1 + HOSP_HI) / 2, 0.5, 0.75, 0.3
+print("one-at-a-time swing in 2026 net cost (100%), from a midpoint:")
+for j, nm in enumerate(["ER price uplift 1.0-1.28", "communicable 0-all linked", "emergency share of deliveries 50-100%", "State share 50%-10%"]):
+    lo_a, hi_a = list(mid), list(mid)
+    lo_a[j], hi_a[j] = NCASE["low"][j], NCASE["high"][j]
+    print(f"   {nm:40s} {narrow(*lo_a)[3]:6.1f} -> {narrow(*hi_a)[3]:6.1f}")
+for s in (25, 50, 100):
+    r = ref.run(ref.resolve(ALL, ovr={"nj_share": s / 100}))
+    line = f"-- {s}%: Case A {r['cum'][-1]:7.1f}/{min(r['mon']):.2f}"
+    for k, a in NCASE.items():
+        net = narrow(*a)[3]
+        add = [s / 100 * net * TIDX[i] for i in range(10)]
+        bal = [r["bal"][i] - add[i] for i in range(10)]
+        cum, mon = 0.0, []
+        for i in range(10):
+            cum += bal[i]
+            mon.append((opening(D) + cum) / ((r["OUT"][i] + add[i]) / 12))
+        line += f" | narrow {k}: 10-yr {sum(bal):7.1f}, min mo {min(mon):.2f}"
+    print(line)
