@@ -369,3 +369,92 @@ for d in _D:
     _all += x
     _lo += x if d["agi"] * 1e9 / d["n"] * SCF < 2e5 else 0.0
 print(f"S2 NII base (mid case) on returns < $200k AGI: {_lo / _all:.1%} of the base")
+
+# ---------------------------------------------------------------- 10. National replacement; carve-out base tier
+print("\n=== 10a. NATIONAL REPLACEMENT: federal Medicaid/CHIP redirected everywhere; State share lost for non-joiners; outlays as D")
+CHIP_ST = ref.v("NHEP-024") / (ref.v("NHEP-018") + ref.v("NHEP-024"))      # CHIP State share, CY2024 NHE
+STSHARE = [ref.MCD[0] * (1 - ref.FED_SHARE) * ref.CIDX[i] + ref.CHIP[i] * CHIP_ST for i in range(10)]
+print(f"State share of the model's Medicaid+CHIP inflow (all States): {fmt(STSHARE)}   (CHIP State share {CHIP_ST:.3f})")
+
+
+def const_pts(bal, extra_base=None, rpp=RPP):
+    """(a) smallest constant +pts holding the bill floor; (b) constant +pts keeping reserves >= central path. Negative = room to cut."""
+    fp = floor_path(FLOORS["Bill: 0.4 PY2-6, 0.75 PY7, 1.0 PY8+"])
+    gap = [b - d for b, d in zip(bal, RD["bal"])]
+    cg, cp, path = 0.0, 0.0, []
+    for i in range(10):
+        cg += gap[i]
+        cp += rpp[i]
+        path.append(-cg / cp)
+    lo, hi = -10.0, 10.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        cr, ok = 0.0, True
+        for i in range(10):
+            cr += bal[i] + mid * rpp[i]
+            ok &= (opening(D) + cr) / (RD["OUT"][i] / 12) >= fp[i] - 1e-9
+        lo, hi = (lo, mid) if ok else (mid, hi)
+    return hi, max(path)
+
+
+S2B = {k: RES9[("S2b", k, "none")] for k in ("low", "high")}
+for s in (0, 10, 25, 50, 100):
+    for lab, add in [("", None), (" + S2b low (SENSITIVITY)", "low"), (" + S2b high (SENSITIVITY)", "high")]:
+        rev = S2B[add][1] if add else [0.0] * 10
+        rpp = RPP
+        if add:
+            ba = S2B[add][7]
+            sh = (2 * ba["bus"] + ba["nii"]) / max(ba["bus"] + ba["nii"], 1e-9) / 100
+            rpp = [RPP[i] + (ba["bus"] + ba["nii"]) * sh * WIDX[i] for i in range(10)]
+        bal = [RD["bal"][i] - s / 100 * STSHARE[i] + rev[i] for i in range(10)]
+        cum, mon = 0.0, []
+        for i in range(10):
+            cum += bal[i]
+            mon.append((opening(D) + cum) / (RD["OUT"][i] / 12))
+        pf, pp = const_pts(bal, rpp=rpp)
+        if not add:
+            print(f"-- {s}% of State funds not joining; windfall to non-joining States $B: {fmt([s / 100 * x for x in STSHARE])}")
+            print(hdr())
+        show(f"Balance{lab}", bal, tot=sum(bal))
+        show(f"Reserve months{lab}", mon, 2)
+        print(f"{'':44s}constant pts to hold 0.4 floor: {pf:+.2f}; to hold central path: {pp:+.2f}  (negative = room to cut)")
+
+print("\n=== 10b. Carve-out (State pays first) with the base tier, emergency delivery, State reimbursement and lost co-pays")
+MB = {}
+with open(ref.WORK / "data" / "carveout_base_tier_meps2024.csv") as _f:
+    for _r in _csv.DictReader(_f):
+        MB[_r["item"]] = float(_r["value"])
+G24_26 = ref.v("NHE-152") / ref.v("NB-01")                 # PHC 2026 / PHC 2024
+PHYS = 1 / ref.v("PR-25")                                  # Medicaid-to-Medicare physician fee index 0.75 -> x1.333
+HOSP_HI = 100 / ref.v("PR-26")                             # base-rate basis 78% -> x1.282 (low: 1.0, net payment ~106%)
+BIRTHS, MCD_BIRTH = 3628934, 0.40                          # CDC NCHS FastStats 2024; KFF: Medicaid finances 40% of births (2024)
+TIDX = [t / ref.TREND[0] for t in ref.TREND]
+ADM = D["admin_rate"] + D["innov_rate"]
+CP_ND = 7.08 * D["copay2026"] / 71.33                      # MEPS: co-pays of non-dual Medicaid enrollees, scaled to model co-pays
+TIER = {
+    "low": dict(svc=(MB["preventive_visits"] + MB["primary_visits"]) * PHYS + MB["er_visits"],
+                prim=MB["primary_visits"] * PHYS, emerg=0.5, hosp=1.0, st=0.50),
+    "high": dict(svc=(MB["preventive_visits"] + MB["primary_visits"]) * PHYS + (MB["er_visits"] + MB["ip_via_er_nonbirth"] + MB["communicable_linked_all"]) * HOSP_HI,
+                 prim=MB["primary_visits"] * PHYS, emerg=1.0, hosp=HOSP_HI, st=0.10),
+}
+for k, t in TIER.items():
+    deliv = BIRTHS * MCD_BIRTH * t["emerg"] * MB["birth_stay_mean_usd"] * t["hosp"] / 1e9
+    svc26, del26 = t["svc"] * G24_26, deliv * G24_26
+    reimb26 = t["st"] * (t["prim"] * G24_26 + del26)
+    net26 = (svc26 + del26) * (1 + ADM) - reimb26
+    t.update(svc26=svc26, del26=del26, reimb26=reimb26, net26=net26)
+    print(f"{k:5s} (100% not joining), 2026 $B: base tier {svc26:6.1f} + emergency delivery {del26:5.1f} (x{1 + ADM:.2f} admin/innovation) "
+          f"- State reimbursement {reimb26:5.1f} = net HTF cost {net26:6.1f}; lost co-pays {CP_ND:4.1f}")
+for s in (25, 50, 100):
+    r = ref.run(ref.resolve(ALL, ovr={"nj_share": s / 100}))
+    print(f"-- {s}%: earlier Case A 10-yr {r['cum'][-1]:7.1f}, min months {min(r['mon']):.2f}")
+    for k, t in TIER.items():
+        add_out = [s / 100 * t["net26"] * TIDX[i] for i in range(10)]
+        lost_in = [s / 100 * CP_ND * ref.CIDX[i] for i in range(10)]
+        bal = [r["bal"][i] - add_out[i] - lost_in[i] for i in range(10)]
+        out = [r["OUT"][i] + add_out[i] for i in range(10)]
+        cum, mon = 0.0, []
+        for i in range(10):
+            cum += bal[i]
+            mon.append((opening(D) + cum) / (out[i] / 12))
+        print(f"   {k:5s}: 10-yr {sum(bal):7.1f} (change {sum(bal) - r['cum'][-1]:+7.1f}); min months {min(mon):.2f}; balance 2026-30 {fmt(bal[:5])}")

@@ -1,0 +1,12 @@
+item,value,note
+persons_M,66.0248,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+adults19_64_M,32.525,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+preventive_visits,19.7368,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+primary_visits,6.5282,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+er_visits,15.6179,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+ip_via_er_nonbirth,39.5187,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+communicable_linked_all,7.8624,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+birth_stays_M,0.9278,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+birth_stay_mean_usd,10329.1353,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+birth_stays_sample_n,52,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
+wages_B,718.2759,"MEPS 2024; $B unless named; carved-out proxy = any Medicaid/CHIP 2024, no Medicare"
