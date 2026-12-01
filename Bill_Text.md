@@ -517,7 +517,7 @@ The contributions under Section 5(a) apply only to Covered Compensation paid, an
 **(c) Telehealth Training.** The Secretary shall establish national telemedicine certification for competency, privacy, and security.  
 **(d) Pipeline Development.** The Secretary shall make grants to community colleges for allied roles, prioritizing rural/underrepresented populations.  
 **(e) Graduate Medical Education Financing.** Beginning in Plan Year 2, the HTF shall pay direct and indirect GME amounts formerly paid under Medicare (42 U.S.C. § 1395ww(h) and (d)(5)(B) *[verify]*) as a separate payment outside hospital global budgets, in an aggregate amount not less than the Base Schedule Year amount increased by Core CPI. The Secretary may by rule add positions and reallocate positions among hospitals and specialties, including under Section 5(l)(4).  
-**(f) Funding.** Programs under this Section are paid from the HTF in the amounts set in the National Health Budget, within the Aggregate Outlay Cap. *[DECISION NEEDED: annual number of Corps positions and a funding level for subsections (a)–(d).]*
+**(f) Funding.** Programs under subsections (a) through (d) are paid from the HTF in the amounts set in the National Health Budget, up to **[0.1%]** of prior‑Plan‑Year HTF outlays. That amount is within the Aggregate Outlay Cap, is set aside before provider payment updates are determined, and does not raise the cap, as Section 5(j)(2) provides. The Secretary shall set the number of Corps positions each Plan Year in the National Health Budget, within that amount. GME is paid as subsection (e) provides, within the cap.
 
 ---
 
