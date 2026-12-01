@@ -201,3 +201,171 @@ for act in (0.3, 0.5, 0.7, 0.9):
         lo, hi = out
         print(f"{act:7.0%} {inb:8.0%} | {lo[5]:15.1f} | {lo[0][0]:9.1f} - {hi[0][0]:9.1f} | {lo[0][4]:5.1f} - {hi[0][4]:5.1f} | "
               f"{lo[1]:7.0f} - {hi[1]:7.0f} | {lo[2]:4.2f} - {hi[2]:4.2f} | {lo[3]:4.2f}-{hi[3]:4.2f} | {lo[4]:16.1%}")
+
+# ---------------------------------------------------------------- 9. Owner and investment-income options S0-S3 (SENSITIVITY)
+# Outside the Engine. Inputs: SOI TY2023 Table 1.4 by AGI bin (working/data/soi_ty2023_t14_sources_by_agi.csv, $ thousands),
+# SOI TY2023 partnership Table 5 (23pa05.xlsx) and SOI TY2017 S-corporation Table (17co24ccr.xlsx) ratios as constants below.
+# Bin-average method: every return in a bin is treated as the bin average (AGI, item per return), incomes scaled to 2026 by the
+# model wage factor and charged at the 2026 schedules; added income is stacked at the top of AGI. Growth: CBO wage index.
+import csv as _csv
+import math as _m
+
+_D = []
+with open(ref.WORK / "data" / "soi_ty2023_t14_sources_by_agi.csv") as _f:
+    for _r in _csv.DictReader(_f):
+        _D.append({k: (float(x) / 1e6 if k not in ("bin", "n", "p_n", "s_n") else (float(x) if k != "bin" else x)) for k, x in _r.items()})
+SCF = ref.v("DER_WS_2026") / ref.v("BEA_A034RC_2023")
+IND = [(ref.EXEMPT_2026, 0.08), (1e5, 0.095), (1e6, 0.12), (1e7, 0.15)]      # individual share, 2026 $
+PAY = [(0.0, 0.1058), (2e5, 0.1725), (5e5, 0.2125), (1e6, 0.2525)]           # Payer share, 2026 $
+
+
+def cum(x, br):
+    t = 0.0
+    for j, (lo, r) in enumerate(br):
+        hi = br[j + 1][0] if j + 1 < len(br) else _m.inf
+        if x > lo:
+            t += (min(x, hi) - lo) * r
+    return t
+
+
+def stacked(A, b, br):
+    """Charge on b stacked at the top of A (both per return, 2026 $)."""
+    b = max(0.0, min(b, A)) if A > 0 else 0.0
+    return cum(A, br) - cum(A - b, br)
+
+
+# SOI ratios (constants opened in this session):
+PT5_IND_GP, PT5_IND_LP = 110663424, 436727568          # TY2023 partnership Table 5: income allocated to individual general / limited partners ($K)
+PT1_BUS = 763792093 + 110970081                          # ordinary business income + guaranteed payments ($K, Table 5 all partners)
+PT1_PORT = 625515194 + 319951607 + 70928652 + 61874100 + 627053499 + 202599914 - 100622375 + 1324014   # portfolio + rental ($K)
+SC17_PORT, SC17_RENT, SC17_BUS = 86532218, 10689397 + 836951, 479998493                                 # TY2017 1120S ($K)
+K_P_HI = PT1_PORT / PT1_BUS                              # 2.07: all-partner separately stated / business income
+K_S = (SC17_PORT + SC17_RENT) / SC17_BUS                 # 0.20
+A_P_FLOOR = PT5_IND_GP / (PT5_IND_GP + PT5_IND_LP)       # 0.20: individual general partners' share (floor for 'active')
+
+CASES = {  # low / mid / high revenue; every non-SOI value is an ASSUMPTION
+    "low": dict(aS=0.5, aP=A_P_FLOOR, ovP=0.5, gross=False, pay_stack=False, kP=0.25),
+    "mid": dict(aS=0.7, aP=0.4, ovP=0.25, gross=True, pay_stack=False, kP=1.0),
+    "high": dict(aS=0.9, aP=0.6, ovP=0.0, gross=True, pay_stack=True, kP=K_P_HI),
+}
+ELAST = {"none": (0.0, 0.0, 0.0), "behav-mid": (-0.79, 0.10, 0.05), "behav-high": (-1.2, 0.25, 0.15)}
+# (capital-gains realization elasticity w.r.t. tax rate [CBO WP 2012-09]; business-base loss share [ASSUMPTION]; other-NII loss share [ASSUMPTION])
+BANDS9 = [("<$100k", 0, 1e5), ("$100-200k", 1e5, 2e5), ("$200-500k", 2e5, 5e5), ("$500k-1M", 5e5, 1e6), ("$1-10M", 1e6, 1e7), (">$10M", 1e7, _m.inf)]
+
+
+def bin_lo(name):
+    s = name.replace("$", "").replace(",", "")
+    if s.startswith("No"):
+        return -1.0
+    return float(s.split()[0])
+
+
+def tau0(A):   # current federal LTCG + NIIT + S0 1% (2026 $ approx), for the realization response
+    return 0.0 if A < 1e5 else 0.15 if A < 2e5 else 0.188 if A < 5e5 else 0.248
+
+
+def scen9(sid, case, el):
+    """Added 2026 revenue ($B) by band for scenario sid, net of the S0 1% charge it replaces."""
+    c, (eps, bus_loss, nii_loss) = CASES[case], ELAST[el]
+    band = {b[0]: 0.0 for b in BANDS9}
+    base_add = {"bus": 0.0, "nii": 0.0}
+    for d in _D:
+        if d["n"] <= 0 or bin_lo(d["bin"]) < 0:
+            continue                      # no-AGI bin: no positive stacking base
+        n = d["n"]
+        A = d["agi"] * 1e9 / n * SCF
+        Pn = (d["p_inc"] if c["gross"] else d["p_inc"] - d["p_loss"]) * SCF
+        Sn = (d["s_inc"] if c["gross"] else d["s_inc"] - d["s_loss"]) * SCF
+        bus = c["aS"] * Sn + c["aP"] * Pn * (1 - c["ovP"])                       # active ordinary income, $B
+        rev, one = 0.0, 0.0
+        if sid in ("S1", "S2", "S2b", "S3"):
+            nb = max(d["s_n"] * c["aS"] + d["p_n"] * c["aP"], 1.0)
+            b = bus * 1e9 / nb * (1 - bus_loss)
+            r_ind = stacked(A, b, IND)
+            r_pay = stacked(A, b, PAY) if c["pay_stack"] else cum(b, PAY)
+            rev += nb * (r_ind + r_pay) / 1e9
+            one += nb * 0.01 * max(0.0, min(b, A - 4e5)) / 1e9
+            base_add["bus"] += nb * b / 1e9
+            if sid == "S3":
+                port = (c["kP"] * c["aP"] * Pn * (1 - c["ovP"]) + K_S * c["aS"] * Sn) * 1e9 / nb * (1 - nii_loss)
+                A2 = A + 0                       # portfolio items already inside AGI; stack above the business piece
+                rev += nb * (stacked(A2, b + port, IND) - stacked(A2, b, IND)
+                             + ((stacked(A2, b + port, PAY) - stacked(A2, b, PAY)) if c["pay_stack"] else cum(b + port, PAY) - cum(b, PAY))) / 1e9
+                one += nb * 0.01 * max(0.0, min(port, A - 4e5 - b)) / 1e9 if A - 4e5 - b > 0 else 0.0
+                base_add["nii"] += nb * port / 1e9
+        if sid in ("S2", "S2b"):
+            cgp = (d["cgd"] + max(0.0, d["cg_gain"] - d["cg_loss"])) * SCF
+            oth = (d["int"] + d["div"] + (d["rr_inc"] - d["rr_loss"]) + (d["et_inc"] - d["et_loss"])
+                   + (1 - c["aS"]) * Sn + (1 - c["aP"]) * Pn) * SCF
+            mr = 0.08 if A < 1e5 else 0.095 if A < 1e6 else 0.12 if A < 1e7 else 0.15
+            cg_f = 1.0 if eps == 0 or tau0(A) == 0 else ((tau0(A) + mr - (0.01 if A > 4e5 else 0)) / tau0(A)) ** eps
+            nii = (cgp * cg_f + max(0.0, oth) * (1 - nii_loss)) * 1e9 / n
+            top = nii if sid == "S2" else max(0.0, min(nii, A - 4e5))
+            # stack on top of pay AND (S1) active business income already charged
+            Ab = A
+            rev += n * stacked(Ab, top, IND) / 1e9
+            one += n * 0.01 * max(0.0, min(nii, A - 4e5)) / 1e9      # S0 1% on NII + passive pass-through
+            base_add["nii"] += n * top / 1e9
+        for nm, lo, hi in BANDS9:
+            if lo <= A < hi:
+                band[nm] += rev - one
+    return band, base_add
+
+
+def path9(add26, base26, rate_share):
+    rev = [add26 * WIDX[i] for i in range(10)]
+    rpp = [RPP[i] + base26 * rate_share * WIDX[i] for i in range(10)]
+    cum_r, cum_p, mon = 0.0, 0.0, []
+    ratios = []
+    for i in range(10):
+        cum_r += rev[i]
+        cum_p += rpp[i]
+        ratios.append(cum_r / cum_p)
+        mon.append((RD["res"][i] + cum_r) / (RD["OUT"][i] / 12))
+    hold_path = min(ratios)                       # constant cut keeping reserves >= central path every year
+    fp = floor_path(FLOORS["Bill: 0.4 PY2-6, 0.75 PY7, 1.0 PY8+"])
+    lo, hi = -5.0, 10.0
+    for _ in range(60):                           # largest constant cut keeping the bill floor every year
+        mid = (lo + hi) / 2
+        cr, ok = 0.0, True
+        for i in range(10):
+            cr += rev[i] - mid * rpp[i]
+            ok &= (RD["res"][i] + cr) / (RD["OUT"][i] / 12) >= fp[i] - 1e-9
+        lo, hi = (mid, hi) if ok else (lo, mid)
+    return rev, sum(rev), min(mon), hold_path, lo
+
+
+print("\n=== 9. Owner / investment-income options (SENSITIVITY, not an estimate). $B, 2026 unless noted")
+print(f"SOI ratios: individual-GP share of individual partner income {A_P_FLOOR:.3f}; partnership separately-stated/business {K_P_HI:.2f}; "
+      f"S-corp separately-stated/business (TY2017) {K_S:.3f}")
+_, _b0 = scen9("S1", "mid", "none")
+print(f"{'scenario':6s} {'case':5s} {'behavior':15s} | {'add 2026':>8s} {'2035':>7s} {'10-yr':>8s} | {'min mo':>6s} | {'cut pts: hold path':>18s} {'hold 0.4 floor':>14s} | by band 2026 ({', '.join(b[0] for b in BANDS9)})")
+RES9 = {}
+for sid in ("S1", "S2", "S2b", "S3"):
+    for case in ("low", "mid", "high"):
+        for el in ELAST:
+            band, ba = scen9(sid, case, el)
+            add = sum(band.values())
+            # per-point yield: business base takes both shares (2 pts per 'point'), NII individual share only
+            share = (2 * ba["bus"] + ba["nii"]) / max(ba["bus"] + ba["nii"], 1e-9)
+            rev, tot, mmon, hold, flo = path9(add, ba["bus"] + ba["nii"], share / 100)
+            RES9[(sid, case, el)] = (add, rev, tot, mmon, hold, flo, band, ba)
+            print(f"{sid:6s} {case:5s} {el:15s} | {add:8.1f} {rev[-1]:7.1f} {tot:8.0f} | {mmon:6.2f} | {hold:18.2f} {flo:14.2f} | "
+                  + " ".join(f"{band[b[0]]:6.1f}" for b in BANDS9))
+flo0 = path9(0.0, 0.0, 0.0)[4]
+print(f"S0 (central case, no change): 10-yr 1,446.0, min months {min(RD['mon']):.2f}; largest constant cut holding the 0.4 floor = {flo0:.2f} pts")
+# share of S2 added liability under $200k AGI
+for case in ("low", "high"):
+    band = RES9[("S2", case, "none")][6]
+    t = sum(band.values())
+    print(f"S2 {case}: share of added liability on returns < $200k AGI = {(band['<$100k'] + band['$100-200k']) / t:.1%}")
+# SOI base (not liability) share of the S2 NII base under $200k AGI, 2026 $ (mid case, no behavior)
+_lo, _all = 0.0, 0.0
+for d in _D:
+    if d["n"] <= 0 or bin_lo(d["bin"]) < 0:
+        continue
+    x = (d["int"] + d["div"] + d["cgd"] + max(0.0, d["cg_gain"] - d["cg_loss"]) + d["rr_inc"] - d["rr_loss"] + d["et_inc"] - d["et_loss"]
+         + 0.3 * d["s_inc"] + 0.6 * d["p_inc"])
+    _all += x
+    _lo += x if d["agi"] * 1e9 / d["n"] * SCF < 2e5 else 0.0
+print(f"S2 NII base (mid case) on returns < $200k AGI: {_lo / _all:.1%} of the base")
