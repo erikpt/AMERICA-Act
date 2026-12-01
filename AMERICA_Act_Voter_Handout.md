@@ -5,7 +5,7 @@
 
 ## The basics
 
-The AMERICA Act covers essential healthcare for every U.S. citizen, U.S. national and lawful resident. (A citizen who lives abroad is covered for emergency care while in the U.S.; for other care here, a citizen without a history of paying in, proposed at 40 quarters, is billed at the visitor rate. In a State that has not joined the program's Medicaid Compact, people enrolled in or eligible for that State's Medicaid or CHIP stay in the State program for most care, including pregnancy care, and get a base tier from the national program: emergency care, communicable-disease care, preventive care and vaccines, and primary care.) One national program pays for essential care. Your doctor gets paid. You get care. No insurance company in the middle deciding what's covered.
+The AMERICA Act covers essential healthcare for every U.S. citizen, U.S. national and lawful resident. (A citizen who lives abroad is covered for emergency care while in the U.S.; for other care here, a citizen without a history of paying in, proposed at 40 quarters, is billed at the visitor rate. In a State that has not joined the program's Medicaid Compact, people enrolled in or eligible for that State's Medicaid or CHIP stay in the State program for most care, including pregnancy care, and get a base tier from the national program: emergency care, communicable-disease care, preventive care and vaccines, and primary care, with the same co-pays as everyone else.) One national program pays for essential care. Your doctor gets paid. You get care. No insurance company in the middle deciding what's covered.
 
 Hospitals and doctors stay private; the program pays them in place of insurers. You choose who you see. What changes is who pays the bill, and how much you owe.
 
