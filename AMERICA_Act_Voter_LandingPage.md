@@ -1,7 +1,9 @@
 # AMERICA Act
 ## Your healthcare. Guaranteed.
 
-No networks. No denials. No coverage gaps. Essential care for every American — no matter your job, income, or health history.
+No networks. No denials. Essential care for U.S. citizens, nationals and lawful residents — no matter your job, income, or health history.
+
+*In a State that has not joined the program's Medicaid Compact, Medicaid and CHIP enrollees stay in their State program, with a base tier of care (emergency-room, preventive and primary care) from the national program.*
 
 ---
 
@@ -46,7 +48,7 @@ Co-pays are based on your income — and capped at **5% of what you earn per yea
 
 ## How it's paid for
 
-The U.S. already spends more on healthcare than any country on Earth. This act stops wasting that money on insurance company overhead and redirects it to actual care — backed by a new contribution on pay shared between employers and workers, and on retirement-account income. Costs and savings are modeled estimates; the model is public.
+The U.S. already spends more on healthcare than any country on Earth. This act stops wasting that money on insurance company overhead and redirects it to actual care — backed by a new contribution on pay shared between employers and workers, on retirement-account income, and, for households above $400,000, on investment income. Costs and savings are modeled estimates; the model is public.
 
 ---
 
