@@ -17,7 +17,7 @@ const steps = [
     label: 'Launch',
     color: 'bg-steel',
     items: [
-      'Original Medicare enrollees (not Medicare Advantage), the uninsured, and employees of employers with a Year 2 start date move to the HTF',
+      'Original Medicare enrollees (not Medicare Advantage), the uninsured, and employees of the largest employers (a drafted 1,000 or more employees) move to the HTF',
       'Contributions begin',
       'Hospital global budgets begin. Employers begin paying the contribution, or a declining floor based on past health spending, on their assigned start date (provisional)',
       'Medicare premiums stay at 100%; the phase-out steps begin in Year 3',
@@ -30,7 +30,7 @@ const steps = [
     items: [
       'Medicaid/CHIP enrollees in States with a Compact (a Compact can set Year 4), Medicare Advantage, FEHB and exchange enrollees join',
       'Dental, hearing and vision become Essential Services',
-      'Employer cohorts transition on assigned dates',
+      'Employers with a drafted 100 to 999 employees transition',
       'Medicare premiums at 75%',
     ],
   },
@@ -39,8 +39,8 @@ const steps = [
     label: 'Maturing',
     color: 'bg-ink',
     items: [
-      'Long-term services and supports are scheduled to become Essential Services, once a cost estimate and certification are made',
-      'More employer cohorts transition',
+      'Earliest year long-term services and supports can become Essential Services. There is no automatic start: a cost estimate and certification must come first, and until then they stay under State Medicaid',
+      'Employers with a drafted 25 to 99 employees transition',
       'Medicare premiums at 50%',
     ],
   },
@@ -49,7 +49,7 @@ const steps = [
     label: 'Full Coverage',
     color: 'bg-accent',
     items: [
-      'Last employer cohorts and Chronic Condition Special Needs Plan enrollees transition',
+      'Employers with fewer than a drafted 25 employees and Chronic Condition Special Needs Plan enrollees transition',
       'Private coverage of Essential Services phased out',
       'Medicare premiums at 25%',
     ],
@@ -122,5 +122,7 @@ const steps = [
 <p class="mt-8 text-xs text-gray-500 max-w-3xl mx-auto text-center leading-relaxed">
   Years are Plan Years. Plan Year 1 begins at least 12 months after the bill becomes law. Each phase happens only if the required
   actuarial, budget and readiness certifications are made at least 90 days earlier; otherwise it is delayed 12 months at a time
-  (Bill Sections 7(a)(5) and 17(e)).
+  (Bill Sections 7(a)(5) and 17(e)). Employer start dates go by the employer's size in the year before enactment, largest first; the size tiers are
+  still bracketed in the draft, and any employer may choose an earlier January 1 on 180 days' notice (Section 4(f)(2)). In a State that has not
+  joined the Medicaid Compact, Medicaid and CHIP continue and their enrollees get a base tier from the HTF (Section 25(c)).
 </p>

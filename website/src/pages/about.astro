@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: 'What happens to my current insurance?',
-    a: 'The program phases in over about six years (Plan Years 1–6; no coverage changes in Year 1). Your current plan stays in place until your own start date (Plan Year 2 to 5, depending on your coverage), when the Trust Fund takes over payment for essential services. Private insurers may keep offering supplemental coverage for non-essential services.',
+    a: 'The program phases in over about six years (Plan Years 1–6; no coverage changes in Year 1). Your current plan stays in place until your own start date (Plan Year 2 to 5, depending on your coverage and, for an employer plan, your employer\'s size, with the largest employers first), when the Trust Fund takes over payment for essential services. Private insurers may keep offering supplemental coverage for non-essential services.',
   },
   {
     q: 'What if I\'m in the middle of cancer treatment or a pregnancy?',
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: 'What about small businesses? We currently pay for employee insurance.',
-    a: 'Employers pay a contribution on gross pay (10.58% of the first $200,000 per employee, higher marginal rates above that). During the transition, an employer that sponsored health benefits owes the greater of that contribution or a declining share of what it spent on health benefits before the Act (100%, 90%, 75%, 50%, 25%, then 0% over Plan Years 2–7; this is a provisional design, with the steps still bracketed in the draft). Whether this lowers or raises a given small business\'s costs depends on what it spends on premiums today; the bill does not guarantee a cost reduction.',
+    a: 'Employers pay a contribution on gross pay (10.58% of the first $200,000 per employee, higher marginal rates above that). During the transition, an employer that sponsored health benefits owes the greater of that contribution or a declining share of what it spent on health benefits before the Act (100%, 90%, 75%, 50%, 25%, then 0% over Plan Years 2–7; this is a provisional design, with the steps still bracketed in the draft). Employers move by size, largest first: in the draft\'s bracketed tiers, those with fewer than 25 employees move last, in Plan Year 5, and any employer may choose an earlier date. Owners who work in their own S corporation or partnership pay the worker and employer rates on their share of the business\'s ordinary income, not only on their salary. Whether this lowers or raises a given small business\'s costs depends on what it spends on premiums today; the bill does not guarantee a cost reduction.',
   },
   {
     q: 'Is this socialism? Government takeover?',
@@ -37,7 +37,15 @@ const faqs = [
   },
   {
     q: 'What about the national debt?',
-    a: 'The bill keeps the Trust Fund off the federal budget, and no one has yet estimated its effect on the federal debt. The author\'s model of the fund itself (built from public data, not an official or independent score) shows a small deficit in its first full year (about $26B), small surpluses afterward (thin in the fifth and sixth years), and about $1.4 trillion ahead over ten years in the central case. That assumes every State joins the Medicaid Compact and that a spending cap that trims provider payment updates starting around year six is enforced; the range runs from roughly -$17 trillion to +$14 trillion if every uncertain input goes the same way. If results fall short, the bill raises contribution rates by up to half a point at a time or cuts provider updates. See the financial overview for the full model and its limits.',
+    a: 'The bill keeps the Trust Fund off the federal budget, and no one has yet estimated its effect on the federal debt. The author\'s model of the fund itself (built from public data, not an official or independent score) shows a small deficit in its first full year (about $26B), small surpluses afterward (thin in the fifth and sixth years), and about $1.4 trillion ahead over ten years in the central case. That assumes every State joins the Medicaid Compact and that a spending cap that trims provider payment updates starting around year six is enforced; the range runs from roughly -$17 trillion to +$14 trillion if every uncertain input goes the same way. The figures do not include the bill\'s changes for business owners and investment income, which are modeled only as rough ranges. If results fall short, the bill raises contribution rates by up to half a point at a time or cuts provider updates. If reserves stay above a set level, rates step down automatically, and are restored if reserves fall again. See the financial overview for the full model and its limits.',
+  },
+  {
+    q: 'What happens to Medicaid?',
+    a: 'It depends on your State. Joining the bill\'s Medicaid Compact is voluntary. In a State that joins, the Trust Fund takes over essential services from Medicaid and CHIP, and the State pays a contribution based on what it spent before. In a State that does not join, Medicaid and CHIP continue. People enrolled in or eligible for them stay with the State program for the services it covered when the bill became law, and the Trust Fund pays a base tier for them: emergency-room screening and stabilization, communicable-disease care, preventive services and vaccines, and primary care, at the normal co-pays. The State reimburses the Trust Fund for its share of primary care and emergency deliveries; an amount still unpaid after notice and 180 days is recovered, dollar for dollar, from other federal payments to that State. No other federal payment is reduced or conditioned because a State has not joined.',
+  },
+  {
+    q: 'I am a U.S. citizen living abroad. Am I covered?',
+    a: 'For emergency, pregnancy-related and communicable-disease care while you are in the United States, yes, with the normal co-pays. For other care here, it depends on your contribution history: the draft sets the test at 40 quarters of paying in (the number is still bracketed). If you do not meet it, the Trust Fund pays the provider and bills you at the visitor rate, which is the Trust Fund rate plus 20%. Those charges do not count toward the 5% co-pay cap. The test stops applying, with no waiting period, if you move back.',
   },
   {
     q: 'Can I still buy private insurance?',
@@ -82,7 +90,7 @@ const faqs = [
           {
             title: 'Progressive funding',
             icon: 'chart',
-            body: 'Contributions on gross pay (W-2 and 1099 alike) with no income cap: workers pay 8% to 15% on marginal brackets above about 105% of the poverty line (nothing below), and employers pay 10.58% to 25.25%. Retirees pay on pension and retirement-account income. Existing Medicare funding, and Medicaid funding in States that join, is redirected.',
+            body: 'Contributions on gross pay (W-2 and 1099 alike) with no income cap: workers pay 8% to 15% on marginal brackets above about 105% of the poverty line (nothing below), and employers pay 10.58% to 25.25%. Owners who work in their own S corporation or partnership pay the same rates on their share of its ordinary income. Households above a bracketed $400,000 AGI pay the worker rates on investment income above $25,000. Retirees pay on pension and retirement-account income. Existing Medicare funding, and Medicaid funding in States that join, is redirected.',
           },
           {
             title: 'Anti-fraud & transparency',
