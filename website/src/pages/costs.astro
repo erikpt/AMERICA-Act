@@ -126,7 +126,7 @@ import SurplusChart from '../components/SurplusChart.astro';
         <p>† Hospital inpatient co-pay is per day, capped at $500/year for the two lower tiers (the cap is doubled and tripled with the co-pays in the two higher tiers).</p>
         <p>‡ Rx co-pay is the scheduled amount <em>or</em> the amount the HTF pays for the prescription, whichever is lower. Labs are $10 per order in the second tier (doubled or tripled above) and $0 in the lowest tier.</p>
         <p>§ The lenses co-pay applies to basic lenses, bifocals, and trifocals (Section 4(d)). Upgraded lenses and frames are not covered.</p>
-        <p>¶ Beginning in Plan Year 3, the Medical Advisory Committee recommends a short list of chronic conditions (the draft says not more than 10; the number is still undecided). Protocol care for listed conditions carries no co-pay, subject to cost certification by the Chief Actuary and the spending cap.</p>
+        <p>¶ Beginning in Plan Year 3, the Medical Advisory Committee recommends a short list of chronic conditions (the draft says not more than 10; the number is still bracketed) and the Secretary adopts it by rule. Protocol care for listed conditions carries no co-pay. Each addition must be cost-certified by the Chief Actuary and fit under the spending cap, and the whole list may not cost more than a drafted 0.15% of the Trust Fund's prior-year outlays. If the certified cost goes over that limit, the Secretary removes conditions, lowest-ranked first, until it is back within the limit (§ 4(d)(7)).</p>
       </div>
 
       <!-- OOP cap callout -->
@@ -156,7 +156,7 @@ import SurplusChart from '../components/SurplusChart.astro';
         The U.S. already spends more on healthcare per person than other wealthy countries —
         including countries that cover everyone. The bill's own finding is that private insurers' net cost
         (administration, other non-benefit costs, and profit) was about $176.5 billion in 2024. This act
-        redirects existing Medicare spending, and Medicaid spending in States that join, and replaces premiums with a contribution on pay shared by workers and employers.
+        redirects existing Medicare spending, and Medicaid spending in States that join, and replaces premiums with a contribution on pay shared by workers and employers. Owners who work in their own S corporation or partnership pay the same rates on their business income, and high-income households pay on investment income.
       </p>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -171,7 +171,7 @@ import SurplusChart from '../components/SurplusChart.astro';
               label: 'Contributions',
               amount: '~$2.6T in 2026',
               color: 'bg-accent',
-              detail: 'Contributions on pay from employers (marginal rates of 10.58% to 25.25%, about 11.9% of pay on average) and workers (marginal rates of 8% to 15%, about 6.9% on average), plus self-employed contributions, a 1% charge on investment income of households above $400,000 AGI, and retiree contributions. No income cap. Each worker pays nothing on the first $16,758 of pay (2026).',
+              detail: 'Contributions on pay from employers (marginal rates of 10.58% to 25.25%, about 11.9% of pay on average) and workers (marginal rates of 8% to 15%, about 6.9% on average), plus self-employed and retiree contributions. No income cap. Each worker pays nothing on the first $16,758 of pay (2026). The modeled figure still counts an earlier 1% charge on investment and pass-through income of households above $400,000 AGI (about $26B). The bill has since replaced that charge: active owners of S corporations and partnerships pay the worker and employer rates on their wages, guaranteed payments and share of the business\'s ordinary income, and households with AGI above a bracketed $400,000 pay the worker rates (9.5%, 12% or 15%, depending on AGI) on net investment income above $25,000, up to the amount of AGI over $400,000. Those changes are not in the modeled figure; see the range under the 10-year trajectory below.',
             },
             {
               label: 'Medicare Realignment',
@@ -183,7 +183,7 @@ import SurplusChart from '../components/SurplusChart.astro';
               label: 'Medicaid & CHIP Realignment',
               amount: '~$1.1T in 2026',
               color: 'bg-gold',
-              detail: 'Federal and State Medicaid and CHIP funds for States that join a voluntary State Participation Compact. The model assumes every State joins; a State that does not join keeps its own program, and the bill covers any resulting shortfall with an automatic increase in contribution rates.',
+              detail: 'Federal and State Medicaid and CHIP funds for States that join a voluntary State Participation Compact. The model assumes every State joins. In a State that does not join, Medicaid and CHIP continue and pay for their own enrollees; the Trust Fund pays those people only a base tier (emergency screening and stabilization, communicable-disease, preventive and primary care, at the normal co-pays) plus any essential service the State plan did not cover, and the State reimburses its share of primary care and emergency deliveries within 90 days of each quarterly bill (an amount still unpaid after notice and 180 days to cure is recovered, dollar for dollar, from other federal payments to that State). The bill meets any resulting shortfall with an automatic increase in contribution rates (up to a bracketed 1.5 points) and then with the spending cap, not from the general fund. The base tier is not in the central model.',
             },
             {
               label: 'Employer transition floor',
@@ -228,7 +228,7 @@ import SurplusChart from '../components/SurplusChart.astro';
         In the author's central-case model, the fund runs a small operating deficit in 2026
         (about $26B), covered by opening reserves (the Medicare Hospital Insurance Trust Fund balance) and a startup appropriation of up to $20 billion, which the model assumes is fully available as reserves.
         It turns positive in 2027, runs thin in 2029 and 2030 (about +$12B and +$4B), and reaches about $497B a year by 2035, a cumulative balance of about
-        $1.4 trillion over ten years. This depends on the bill's spending cap actually being enforced; without it the ten-year result is about -$0.9 trillion. It also assumes every State joins the Medicaid Compact, and the model does not include the added cost of dental, hearing, vision and long-term care benefits. This is a modeled estimate from public data, not an official score.
+        $1.4 trillion over ten years. This depends on the bill's spending cap actually being enforced; without it the ten-year result is about -$0.9 trillion. It also assumes every State joins the Medicaid Compact, and the model does not include the added cost of dental, hearing, vision and long-term care benefits. It also does not include the bill's changes for business owners and investment income, or the automatic rate reduction. Those are modeled only as a sensitivity range, not an estimate: added revenue of about $361 billion to $560 billion in 2026 and $4.3 trillion to $6.7 trillion over ten years, before any behavioral response. This is a modeled estimate from public data, not an official score.
       </p>
 
       <SurplusChart />
@@ -258,7 +258,7 @@ import SurplusChart from '../components/SurplusChart.astro';
       <h2 class="text-2xl font-bold mb-4">Built-in guardrails against waste</h2>
       <p class="text-mist mb-8 max-w-xl mx-auto leading-relaxed">
         The Trust Fund's own administrative costs are capped at 7% of its total outlays. If it goes over, the excess is deducted from the next year's administrative budget and HHS must submit a corrective plan within 90 days.
-        Spending targets for hospitals, primary care, long-term care, and drugs direct required cuts to provider payment updates first to any sector that overshoots its target, after the Innovation Fund and part of the Community Health &amp; Equity Fund are cut. Large drug makers pay back a capped share of drug-spending overruns (thresholds still undecided).
+        Spending targets for hospitals, primary care, long-term care, and drugs direct required cuts to provider payment updates first to any sector that overshoots its target, after the Innovation Fund and part of the Community Health &amp; Equity Fund are cut. If drug and device spending runs more than 2% over its target, manufacturers with more than $100 million in sales to the Trust Fund pay back their share of the excess, up to 10% of those sales. If reserves stay above a bracketed 1.5 months of outlays for two years in a row, contribution rates step down automatically, by up to a bracketed 0.25 point a year and not before Plan Year 8; they are restored the same way if reserves later fall below 1.25 months.
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {[

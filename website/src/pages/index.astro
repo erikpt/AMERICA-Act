@@ -36,6 +36,9 @@ import Icon from '../components/Icon.astro';
           See what you pay
         </a>
       </div>
+      <p class="text-xs text-mist max-w-2xl mx-auto mt-8 leading-relaxed">
+        Two limits. In a State that does not join the bill's Medicaid Compact, people enrolled in or eligible for that State's Medicaid or CHIP stay in the State program for most care and get a base tier from the national program. A citizen who lives abroad without a history of paying in is billed at the visitor rate for non-emergency care here. <a href="/coverage#who-is-covered" class="underline hover:text-white">Who is covered →</a>
+      </p>
     </div>
   </section>
 
@@ -94,7 +97,7 @@ import Icon from '../components/Icon.astro';
           {
             icon: 'pill',
             title: 'No co-pays for some chronic care',
-            body: 'Starting in Plan Year 3, a short list of chronic conditions (the draft says no more than 10, for example insulin-dependent diabetes, end-stage renal disease and heart failure) has no co-pay for the services in a published care protocol. The Medical Advisory Committee recommends the list and the Secretary adopts it.',
+            body: 'Starting in Plan Year 3, a short list of chronic conditions (the draft says no more than 10, for example insulin-dependent diabetes, end-stage renal disease and heart failure) has no co-pay for the services in a published care protocol. The Medical Advisory Committee recommends the list and the Secretary adopts it by rule. The list\'s total cost is limited (the draft says 0.15% of the Trust Fund\'s prior-year spending), and conditions come off the list, lowest-ranked first, if the cost goes over that limit.',
           },
         ].map(({ icon, title, body }) => (
           <div class="bg-white rounded-lg p-6 border border-gray-200 hover:border-accent/40 transition-shadow">
@@ -169,7 +172,7 @@ import Icon from '../components/Icon.astro';
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">How it works</h2>
       <p class="text-gray-500 text-center mb-10 max-w-xl mx-auto">
-        Contributions from workers, employers, retirees and high earners, plus realigned Medicare, Medicaid and ACA federal funds, flow into
+        Contributions from workers, employers, working business owners, retirees and high-income households with investment income, plus realigned Medicare, Medicaid (in States that join) and ACA federal funds, flow into
         one fund — which pays providers directly.
       </p>
       <HowItWorks />
@@ -181,7 +184,7 @@ import Icon from '../components/Icon.astro';
     <div class="max-w-5xl mx-auto">
       <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center mb-4">Phased in over 6 plan years</h2>
       <p class="text-gray-500 text-center mb-12 max-w-xl mx-auto">
-        No overnight disruption. Plan Year 1 starts at least a year after the bill becomes law and is setup only. Your current coverage continues until your own start date, set by the type of coverage you have now.
+        No overnight disruption. Plan Year 1 starts at least a year after the bill becomes law and is setup only. Your current coverage continues until your own start date, set by the type of coverage you have now and, for employer coverage, by the size of your employer (largest first).
         If you're in active treatment, you can keep your current providers for 12 months after your coverage starts. Dates can move back a year at a time if required budget and readiness certifications are not made.
       </p>
       <Timeline />

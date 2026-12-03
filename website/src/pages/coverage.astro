@@ -70,7 +70,7 @@ const coverageItems = [
     ],
   },
   {
-    category: 'Long-Term Care (from Plan Year 4, after a required cost certification)',
+    category: 'Long-Term Care (no earlier than Plan Year 4; no automatic start)',
     icon: 'home',
     services: [
       'Home- and community-based services such as personal care, respite and adult day health',
@@ -102,13 +102,20 @@ const coverageItems = [
       <p class="text-mist text-lg max-w-2xl leading-relaxed">
         Essential care covers what you'd expect — and some things you might not have today.
         Mental health, dental, vision, hearing, and prescription drugs are part of the core benefit —
-        not add-ons, not extras. (Dental, hearing, and vision begin in Plan Year 3; long-term care in Plan Year 4.)
+        not add-ons, not extras. (Dental, hearing, and vision begin in Plan Year 3. Long-term care begins no earlier than Plan Year 4, and only after a required cost estimate and certification; there is no automatic start date, and until then it stays under State Medicaid.)
       </p>
       <p class="text-mist text-base max-w-2xl leading-relaxed mt-4">
         Nothing changes in Plan Year 1, which is setup. Coverage starts on a date set by your current coverage
         (see the timeline on the home page), and the benefits below apply from your own start date.
         The list below gives examples. The official list is the Benefit Schedule the Secretary publishes, which starts from
         Medicare's coverage and is reviewed by the Medical Advisory Committee.
+      </p>
+      <p id="who-is-covered" class="text-mist text-base max-w-2xl leading-relaxed mt-4">
+        Who is covered: U.S. citizens, nationals and lawful residents. Anyone present in the country gets emergency,
+        pregnancy-related and communicable-disease care. A citizen who lives abroad is covered for that care while here;
+        for other care here, one without a history of paying in (a drafted 40 quarters) is billed at the visitor rate,
+        which is the Trust Fund rate plus 20%, and those charges do not count toward the 5% co-pay cap.
+        In a State that has not joined the Medicaid Compact, Medicaid and CHIP work differently (see "What stays unchanged" below).
       </p>
     </div>
   </section>
@@ -172,6 +179,7 @@ const coverageItems = [
         <ul class="space-y-3 text-sm text-gray-600">
           {[
             { title: 'VA, TRICARE and Indian Health Service', body: 'These programs remain operational. Beneficiaries may opt to integrate with the Trust Fund under agreements between those agencies and HHS, which will state which program pays first. The Secretary must consult tribal governments before implementing the Act for IHS-eligible individuals.' },
+            { title: 'Medicaid and CHIP in a State that does not join', body: 'Joining the Medicaid Compact is a State\'s choice. In a State that joins, the Trust Fund takes over essential services from Medicaid and CHIP. In a State that does not, Medicaid and CHIP continue, and people enrolled in or eligible for them (under the State\'s rules on the date the bill becomes law) stay with the State program for the services it covered then, including hospital admissions and non-emergency pregnancy care. The Trust Fund pays a base tier for them: emergency-room screening and stabilization, communicable-disease care, preventive services and vaccines, and primary care, at the normal co-pays, plus any essential service the State plan did not cover. They still pay the individual contribution. People who also have Medicare, or whose coverage comes from an employer, an exchange plan or a federal employee plan, get full Trust Fund coverage. A State can join later, on 365 days\' notice.' },
             { title: 'HSAs', body: 'Health Savings Accounts are preserved and can be used for co-pays, non-essential services and other qualified expenses.' },
             { title: 'Private supplemental plans', body: 'Insurers can offer plans covering extras, upgrades, and elective services.' },
           ].map(({ title, body }) => (

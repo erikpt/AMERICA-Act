@@ -2,6 +2,7 @@
 // Modeled HTF inflows in 2026 (Plan Year 2, first full-scope year), $B, central case. Total $5,378.8B.
 // Source: Review/Excel/HTF_Model.xlsx Summary, Scenario D (see Review/working/public_facts.md).
 // Contributions = payer 1,532.2 + individual 892.2 + 1% non-wage 26.0 + self-employed 118.6 + retiree 0.
+// The bill has replaced the 1% non-wage charge (Section 5(a)(2)(B)-(C)); the model's central case still has it, so the chart does too.
 // Medicare = HI payroll 419.6 + Parts B/D general revenue 662.1 + premiums/clawback/HI benefit tax 262.5.
 // Medicaid + CHIP 1,095.0 | Employer MOE above payer share 183.6 | ACA credits 112.3 | Co-pays 74.7
 ---
@@ -21,7 +22,7 @@
     type: 'doughnut',
     data: {
       labels: [
-        'Contributions (payer, individual, self-employed, 1% non-wage)',
+        'Contributions (payer, individual, self-employed, and the earlier 1% investment charge)',
         'Medicare Realignment',
         'Medicaid & CHIP Realignment',
         'Employer transition floor',
